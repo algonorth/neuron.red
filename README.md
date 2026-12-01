@@ -6,7 +6,7 @@
 
 ---
 
-## Features
+## Features 
 
 - **Pure Binaural Beats (Headphones):** Symmetrical stereo synthesis (`carrier - beat/2` left, `carrier + beat/2` right) routed through an explicit 2-channel discrete stereo bus (`channelInterpretation = 'discrete'`) with no shared stereo compressor or reverb to introduce cross-channel AM pumping.
 - **Study-Grade Isochronic Tones (Speakers & Headphones):** Audio-rate triangle LFO driving a 2048-point odd-symmetric raised-cosine (Hann) `WaveShaperNode` (`4×` oversampled), locking in **100% modulation depth** (true silence to peak), an exact **50% duty cycle**, and smooth **10–30 ms click-free ramps**.
