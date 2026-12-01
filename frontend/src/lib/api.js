@@ -38,13 +38,21 @@ function getCookie(name) {
 	return match ? decodeURIComponent(match[2]) : null;
 }
 
+// Accounts/backend API are disabled in static-only builds (when VITE_API_BASE
+// is unset). Set VITE_API_BASE (e.g. https://api.neuron.red or
+// http://localhost:8180 for local Sail dev) to enable login and accounts.
+/** @returns {boolean} */
+export function isAuthEnabled() {
+	return Boolean(import.meta.env.VITE_API_BASE?.trim());
+}
+
 // Exported for unit tests.
 /** @returns {string} */
 export function resolveApiBase() {
-	// Build-time override for production/staging builds — set VITE_API_BASE
-	// in frontend/.env (see .env.example). Unset in dev, where the defaults
-	// below match the Sail backend on http://localhost:8180 (APP_PORT,
-	// separate from rusti.red on :80 and calico.red on :8190).
+	// Build-time override for production/staging/dev API builds — set
+	// VITE_API_BASE in frontend/.env (see .env.example). When unset, the app
+	// runs in static-only mode (see isAuthEnabled); the defaults below remain
+	// for direct API/emulator callers and unit tests.
 	if (import.meta.env.VITE_API_BASE) return import.meta.env.VITE_API_BASE;
 	// The Android emulator reaches the host machine via 10.0.2.2.
 	if (Capacitor.getPlatform() === 'android') return 'http://10.0.2.2:8180';
@@ -321,6 +329,12 @@ export async function apiFetch(path, options = {}, fetchFn = fetch) {
 // can track the request (and to silence its window.fetch warning in dev).
 /** @param {typeof fetch} [fetchFn] */
 export async function fetchCurrentUser(fetchFn = fetch) {
+	if (!isAuthEnabled()) {
+		authState.user = null;
+		authState.loaded = true;
+		return;
+	}
+
 	try {
 		const res = await apiFetch('/api/user', {}, fetchFn);
 		if (res.ok) {

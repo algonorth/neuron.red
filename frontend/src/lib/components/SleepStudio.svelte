@@ -30,6 +30,7 @@
 		togglePlayback,
 		wakeScreen
 	} from '#lib/stores/sleep.svelte.js';
+	import { isAuthEnabled } from '#lib/api.js';
 	import { authState } from '#lib/stores/auth.svelte.js';
 	import AccountMenu from '#lib/components/AccountMenu.svelte';
 	import AboutWaves from '#lib/components/AboutWaves.svelte';
@@ -178,7 +179,7 @@
 				About
 			</a>
 
-			{#if !authState.user}
+			{#if isAuthEnabled() && !authState.user}
 				<a
 					href="/login"
 					onclick={(e) => e.stopPropagation()}

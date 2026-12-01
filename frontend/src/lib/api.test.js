@@ -17,7 +17,16 @@ vi.mock('$app/navigation', () => ({
 	goto: vi.fn()
 }));
 
-import { ApiError, apiFetch, asApiError, logout, parseError, resolveApiBase } from './api.js';
+import {
+	ApiError,
+	apiFetch,
+	asApiError,
+	fetchCurrentUser,
+	isAuthEnabled,
+	logout,
+	parseError,
+	resolveApiBase
+} from './api.js';
 import { authState } from './stores/auth.svelte.js';
 
 beforeEach(() => {
@@ -42,6 +51,36 @@ describe('resolveApiBase', () => {
 
 	it('defaults to the Sail backend on web', () => {
 		expect(resolveApiBase()).toBe('http://localhost:8180');
+	});
+});
+
+describe('isAuthEnabled & static-only mode', () => {
+	afterEach(() => {
+		authState.user = null;
+		authState.loaded = false;
+	});
+
+	it('disables auth when VITE_API_BASE is unset or blank', () => {
+		vi.stubEnv('VITE_API_BASE', '');
+		expect(isAuthEnabled()).toBe(false);
+		vi.stubEnv('VITE_API_BASE', '   ');
+		expect(isAuthEnabled()).toBe(false);
+	});
+
+	it('enables auth when VITE_API_BASE is configured', () => {
+		vi.stubEnv('VITE_API_BASE', 'https://api.neuron.red');
+		expect(isAuthEnabled()).toBe(true);
+	});
+
+	it('skips the /api/user fetch when auth is disabled', async () => {
+		vi.stubEnv('VITE_API_BASE', '');
+		const fetchSpy = vi.fn();
+
+		await fetchCurrentUser(fetchSpy);
+
+		expect(fetchSpy).not.toHaveBeenCalled();
+		expect(authState.user).toBeNull();
+		expect(authState.loaded).toBe(true);
 	});
 });
 

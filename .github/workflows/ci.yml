@@ -98,8 +98,3 @@ jobs:
 
             - name: Build
               run: npm run build
-              env:
-                  # The vite config fails production builds that would silently
-                  # fall back to http://localhost — this is the one build where
-                  # that fallback is intentional.
-                  ALLOW_DEFAULT_API_BASE: '1'
