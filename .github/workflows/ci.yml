@@ -84,7 +84,7 @@ jobs:
               run: npm ci
 
             # Gating, production deps only: the runtime surface is tiny
-            # (capacitor + preline); dev-dep advisories are Dependabot's job.
+            # (capacitor); dev-dep advisories are Dependabot's job.
             - name: Audit dependencies
               run: npm audit --omit=dev --audit-level=high
 
@@ -107,9 +107,7 @@ jobs:
 
             - name: Prepare GitHub Pages SPA files
               if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-              run: |
-                  cp build/index.html build/404.html
-                  touch build/.nojekyll
+              run: touch build/.nojekyll
 
             - name: Upload GitHub Pages artifact
               if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

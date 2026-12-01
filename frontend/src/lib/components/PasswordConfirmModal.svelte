@@ -1,4 +1,6 @@
 <script>
+	import { tick } from 'svelte';
+	import { fade, fly } from 'svelte/transition';
 	import { asApiError } from '#lib/api.js';
 
 	/**
@@ -24,13 +26,32 @@
 		onConfirm
 	} = $props();
 
+	let open = $state(false);
 	let password = $state('');
 	let error = $state('');
 	let submitting = $state(false);
+	let triggerBtn = $state(/** @type {HTMLButtonElement | undefined} */ (undefined));
+	let passwordInput = $state(/** @type {HTMLInputElement | undefined} */ (undefined));
+
+	async function openModal() {
+		error = '';
+		password = '';
+		open = true;
+		await tick();
+		passwordInput?.focus();
+	}
 
 	function close() {
-		const el = document.getElementById(id);
-		if (el) window.HSOverlay?.close(el);
+		if (submitting) return;
+		open = false;
+		password = '';
+		error = '';
+		triggerBtn?.focus();
+	}
+
+	/** @param {KeyboardEvent} e */
+	function handleKeydown(e) {
+		if (e.key === 'Escape' && open) close();
 	}
 
 	/** @param {SubmitEvent} e */
@@ -40,8 +61,9 @@
 		submitting = true;
 		try {
 			await onConfirm(password);
+			open = false;
 			password = '';
-			close();
+			triggerBtn?.focus();
 		} catch (err) {
 			const e = asApiError(err);
 			error = e.message;
@@ -51,38 +73,62 @@
 	}
 </script>
 
-<button type="button" data-hs-overlay={`#${id}`} class={triggerClass}>
+<svelte:window onkeydown={handleKeydown} />
+
+<button
+	bind:this={triggerBtn}
+	type="button"
+	onclick={openModal}
+	aria-haspopup="dialog"
+	aria-expanded={open}
+	aria-controls={id}
+	class={triggerClass}
+>
 	{triggerLabel}
 </button>
 
-<div
-	{id}
-	class="hs-overlay pointer-events-none fixed start-0 top-0 z-80 hidden size-full overflow-x-hidden overflow-y-auto"
->
+{#if open}
 	<div
-		class="m-3 mt-0 opacity-0 transition-all ease-out sm:mx-auto sm:w-full sm:max-w-md hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500"
+		{id}
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby={`${id}-title`}
+		aria-describedby={description ? `${id}-description` : undefined}
+		class="fixed inset-0 z-80 flex items-start justify-center overflow-y-auto p-3 pt-7 sm:p-6 sm:pt-14"
 	>
 		<div
-			class="pointer-events-auto flex flex-col rounded-2xl border border-ink-700/60 bg-ink-900 shadow-2xl shadow-black/40"
+			transition:fade={{ duration: 150 }}
+			class="fixed inset-0 bg-black/60 backdrop-blur-[2px]"
+			onclick={close}
+			aria-hidden="true"
+		></div>
+
+		<div
+			transition:fly={{ y: -12, duration: 180 }}
+			class="relative z-10 flex w-full max-w-md flex-col rounded-2xl border border-ink-700/60 bg-ink-900 shadow-2xl shadow-black/40"
 		>
 			<div class="flex items-center justify-between border-b border-ink-800 px-5 py-4">
-				<h3 class="font-semibold tracking-tight text-ink-100">{title}</h3>
+				<h3 id={`${id}-title`} class="font-semibold tracking-tight text-ink-100">{title}</h3>
 				<button
 					type="button"
-					class="flex size-8 items-center justify-center rounded-lg text-ink-400 hover:bg-ink-800 hover:text-ink-200"
-					data-hs-overlay={`#${id}`}
+					onclick={close}
+					disabled={submitting}
+					class="flex size-8 items-center justify-center rounded-lg text-ink-400 hover:bg-ink-800 hover:text-ink-200 disabled:opacity-50"
 					aria-label="Close"
 				>
 					&times;
 				</button>
 			</div>
 			<form onsubmit={handleSubmit} class="space-y-4 p-5">
-				{#if description}<p class="text-sm text-ink-400">{description}</p>{/if}
+				{#if description}
+					<p id={`${id}-description`} class="text-sm text-ink-400">{description}</p>
+				{/if}
 				<div>
 					<label for={`${id}-password`} class="mb-1.5 block text-sm font-medium text-ink-200">
 						Current password
 					</label>
 					<input
+						bind:this={passwordInput}
 						id={`${id}-password`}
 						type="password"
 						autocomplete="current-password"
@@ -95,8 +141,9 @@
 				<div class="flex justify-end gap-2 pt-1">
 					<button
 						type="button"
-						data-hs-overlay={`#${id}`}
-						class="rounded-lg border border-ink-700 px-4 py-2 text-sm font-medium text-ink-200 hover:bg-ink-800"
+						onclick={close}
+						disabled={submitting}
+						class="rounded-lg border border-ink-700 px-4 py-2 text-sm font-medium text-ink-200 hover:bg-ink-800 disabled:opacity-50"
 					>
 						Cancel
 					</button>
@@ -115,4 +162,4 @@
 			</form>
 		</div>
 	</div>
-</div>
+{/if}

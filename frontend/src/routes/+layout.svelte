@@ -1,8 +1,8 @@
 <script lang="ts">
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
-	import { afterNavigate } from '$app/navigation';
 	import { onMount, type Snippet } from 'svelte';
+	import { fetchCurrentUser } from '#lib/api.js';
 	import { authState } from '#lib/stores/auth.svelte.js';
 	import AppShell from '#lib/components/AppShell.svelte';
 	import { initNative } from '#lib/client/native.js';
@@ -11,13 +11,12 @@
 
 	let { children }: { children: Snippet } = $props();
 
-	// authState.user is already resolved by +layout.js's load() by the time
-	// this ever mounts, so no fetch here.
 	onMount(() => {
-		// Init here (not just afterNavigate) so Preline's dropdown/modal JS
-		// is guaranteed to run against the first paint, not just later
-		// client-side navigations.
-		window.HSStaticMethods?.autoInit();
+		// On prerendered routes (like /), +layout.js's load() ran at build time
+		// without hitting the API; resolve auth state on the client if needed.
+		if (!authState.loaded) {
+			void fetchCurrentUser();
+		}
 
 		// Resolve the saved theme (app.html already applied it pre-paint)
 		// and follow the OS while it's set to System.
@@ -26,12 +25,6 @@
 
 		// Status bar / splash / back button; no-op on the web.
 		initNative();
-	});
-
-	afterNavigate(({ shallow, type }) => {
-		if (shallow && type === 'goto') return;
-
-		window.HSStaticMethods?.autoInit();
 	});
 </script>
 

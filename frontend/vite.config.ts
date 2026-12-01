@@ -22,9 +22,10 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// Static SPA build: GitHub Pages and Capacitor package the build/
-			// directory and use index.html as the client-side routing fallback.
-			adapter: adapter({ fallback: 'index.html' })
+			// Static build: `/` is prerendered to build/index.html for instant first
+			// paint, while dynamic/auth SPA routes fall back to build/404.html on
+			// GitHub Pages (Capacitor boots from index.html and routes client-side).
+			adapter: adapter({ fallback: '404.html' })
 		}),
 		svelteTesting()
 	],
