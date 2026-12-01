@@ -1,0 +1,220 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-09-25T20:31:10Z"
+  },
+  "title": "Marquette v3",
+  "namespace": "Maquette",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Icons",
+    "Marks"
+  ],
+  "assetGroups": {
+    "Icons": {
+      "name": "Icons",
+      "tile": "s",
+      "order": [
+        "plus.svg",
+        "minus.svg",
+        "x.svg",
+        "check.svg",
+        "edit.svg",
+        "trash.svg",
+        "undo.svg",
+        "download.svg",
+        "search.svg",
+        "chevron-down.svg",
+        "chevron-right.svg",
+        "arrow-left.svg",
+        "arrow-right.svg",
+        "arrow-up-right.svg",
+        "layers.svg",
+        "history.svg",
+        "help.svg",
+        "settings.svg",
+        "users.svg",
+        "user-plus.svg",
+        "laptop.svg",
+        "monitor.svg",
+        "box.svg",
+        "archive.svg"
+      ],
+      "files": {
+        "plus.svg": {
+          "name": "plus.svg",
+          "blob": "c711c910f92a018e5bedb0e2629f0260",
+          "size": 270,
+          "type": "image/svg+xml"
+        },
+        "minus.svg": {
+          "name": "minus.svg",
+          "blob": "6f42620dfd8a8e8aa37a29f1be9c91a9",
+          "size": 226,
+          "type": "image/svg+xml"
+        },
+        "x.svg": {
+          "name": "x.svg",
+          "blob": "90f5ae04957b2866a479378e97163e25",
+          "size": 238,
+          "type": "image/svg+xml"
+        },
+        "check.svg": {
+          "name": "check.svg",
+          "blob": "b9aec60f62b0a2c94aa733c4192657d4",
+          "size": 227,
+          "type": "image/svg+xml"
+        },
+        "edit.svg": {
+          "name": "edit.svg",
+          "blob": "ca726a67f04693e41d938d04212bfae6",
+          "size": 275,
+          "type": "image/svg+xml"
+        },
+        "trash.svg": {
+          "name": "trash.svg",
+          "blob": "18d1914c1f1690ab6c10052f0b9061ba",
+          "size": 321,
+          "type": "image/svg+xml"
+        },
+        "undo.svg": {
+          "name": "undo.svg",
+          "blob": "237889e064302bfa462ce1f97e5a61c9",
+          "size": 262,
+          "type": "image/svg+xml"
+        },
+        "download.svg": {
+          "name": "download.svg",
+          "blob": "816f240e9b809c9326d573917396fe8f",
+          "size": 332,
+          "type": "image/svg+xml"
+        },
+        "search.svg": {
+          "name": "search.svg",
+          "blob": "0f771956a6fe96a2c20ea7ebce4a03f6",
+          "size": 253,
+          "type": "image/svg+xml"
+        },
+        "chevron-down.svg": {
+          "name": "chevron-down.svg",
+          "blob": "6f19e4afafba5522bd669cc37852d2b1",
+          "size": 227,
+          "type": "image/svg+xml"
+        },
+        "chevron-right.svg": {
+          "name": "chevron-right.svg",
+          "blob": "6b1b8faa00134b98dcb44fee29eba034",
+          "size": 227,
+          "type": "image/svg+xml"
+        },
+        "arrow-left.svg": {
+          "name": "arrow-left.svg",
+          "blob": "e7afa66733170732409dcf69a4fccd63",
+          "size": 240,
+          "type": "image/svg+xml"
+        },
+        "arrow-right.svg": {
+          "name": "arrow-right.svg",
+          "blob": "31a1ea74faf15ae4383b6bf1b13aadd4",
+          "size": 239,
+          "type": "image/svg+xml"
+        },
+        "arrow-up-right.svg": {
+          "name": "arrow-up-right.svg",
+          "blob": "b2b95563a7d9ba920c97d432703ef7a0",
+          "size": 236,
+          "type": "image/svg+xml"
+        },
+        "layers.svg": {
+          "name": "layers.svg",
+          "blob": "00c2d2e2fed444203fef837ec7f7a089",
+          "size": 329,
+          "type": "image/svg+xml"
+        },
+        "history.svg": {
+          "name": "history.svg",
+          "blob": "53e3b1f91ed8278bae204fba7506d8c4",
+          "size": 282,
+          "type": "image/svg+xml"
+        },
+        "help.svg": {
+          "name": "help.svg",
+          "blob": "6459c7392ad0443f2bbe56c0c5cabd44",
+          "size": 321,
+          "type": "image/svg+xml"
+        },
+        "settings.svg": {
+          "name": "settings.svg",
+          "blob": "260bc50a5eb01f1d293f6bef2a9fa6d6",
+          "size": 574,
+          "type": "image/svg+xml"
+        },
+        "users.svg": {
+          "name": "users.svg",
+          "blob": "be689dc15b25b9c115135659adc51034",
+          "size": 365,
+          "type": "image/svg+xml"
+        },
+        "user-plus.svg": {
+          "name": "user-plus.svg",
+          "blob": "f6607d29ccd81593e72e1146f2492210",
+          "size": 367,
+          "type": "image/svg+xml"
+        },
+        "laptop.svg": {
+          "name": "laptop.svg",
+          "blob": "ed2e31caf8cf6db0388baa4b4d68b1eb",
+          "size": 267,
+          "type": "image/svg+xml"
+        },
+        "monitor.svg": {
+          "name": "monitor.svg",
+          "blob": "92ce11adc9dea6a8d8d1760011a70f4f",
+          "size": 272,
+          "type": "image/svg+xml"
+        },
+        "box.svg": {
+          "name": "box.svg",
+          "blob": "8adbbf35c7442a1f0b3f64188a70c5be",
+          "size": 381,
+          "type": "image/svg+xml"
+        },
+        "archive.svg": {
+          "name": "archive.svg",
+          "blob": "c0aa0fc40bbbbb054e3b614835354087",
+          "size": 320,
+          "type": "image/svg+xml"
+        }
+      }
+    },
+    "Marks": {
+      "name": "Marks",
+      "tile": "m",
+      "order": [
+        "app-mark.svg"
+      ],
+      "files": {
+        "app-mark.svg": {
+          "name": "app-mark.svg",
+          "blob": "73767b878bf0aa34ecc20f5e3b3a961c",
+          "size": 541,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Howard Kim",
+    "at": "2026-11-21T12:13:01Z",
+    "via": "Claude Code",
+    "note": "A panel says how it stands once, in the line under its name; the body never opens with a line that repeats it."
+  }
+}

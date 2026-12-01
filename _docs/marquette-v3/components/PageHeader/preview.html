@@ -1,0 +1,29 @@
+<!-- @dsCard group="Layout" height=250 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PageHeader</title>
+<style>
+.mq-spark-range i { font-style: normal; } #stats { cursor: pointer; }
+</style></head>
+<body>
+<div class="mq-page">
+  <div class="mq-pagehead">
+    <div>
+      <div class="mq-label">Last transfer Aug 11, 2026</div>
+      <h2 class="mq-display">Asset <em>transfers</em></h2>
+      <p class="mq-body">Record of all asset assignments, transfers and returns.</p>
+    </div>
+    <div class="mq-stats" id="stats" title="Click to replay">
+      <div class="mq-stat mq-stat--spark"><b>18</b><span>Transfers</span><i class="mq-spark is-growing" role="img" aria-label="Transfers per month, October 2025 to September 2026"><i style="--h:50.0%;--i:0"></i><i style="--h:83.3%;--i:1"></i><i style="--h:33.3%;--i:2"></i><i style="--h:66.7%;--i:3"></i><i style="--h:100.0%;--i:4"></i><i style="--h:50.0%;--i:5"></i><i style="--h:16.7%;--i:6"></i><i style="--h:33.3%;--i:7"></i><i style="--h:16.7%;--i:8"></i><i style="--h:0.0%;--i:9" class="is-zero"></i><i style="--h:16.7%;--i:10"></i><i style="--h:16.7%;--i:11"></i></i><span class="mq-spark-range" aria-hidden="true"><i>Oct</i><i>Sep</i></span></div>
+      <div class="mq-stat"><b>11</b><span>Assets</span></div>
+      <div class="mq-stat"><b>10</b><span>Assigned</span></div>
+      <div class="mq-stat"><b>1</b><span>Returned</span></div>
+    </div>
+  </div>
+</div>
+<script>
+function play(el, cls) { if (cls) el.classList.remove(cls); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (cls) el.classList.add(cls); }   /* restart a motion */
+document.getElementById('stats').addEventListener('click', () => play(document.querySelector('.mq-spark'), 'is-growing'));
+</script>
+</body>
+</html>

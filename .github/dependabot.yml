@@ -1,0 +1,28 @@
+version: 2
+updates:
+    # Minor+patch updates arrive grouped (one PR per ecosystem per week);
+    # majors arrive solo so breaking bumps get individual attention.
+    - package-ecosystem: npm
+      directory: /frontend
+      schedule:
+          interval: weekly
+          day: monday
+      groups:
+          minor-and-patch:
+              update-types: [minor, patch]
+      open-pull-requests-limit: 5
+
+    - package-ecosystem: composer
+      directory: /backend
+      schedule:
+          interval: weekly
+          day: monday
+      groups:
+          minor-and-patch:
+              update-types: [minor, patch]
+      open-pull-requests-limit: 5
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: monthly

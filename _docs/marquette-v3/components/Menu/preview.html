@@ -1,0 +1,34 @@
+<!-- @dsCard group="Overlays" height=340 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Menu</title>
+<style>
+.demo { padding: 20px 24px; display: grid; justify-items: start; gap: 8px; min-height: 300px; align-content: start; }
+#trigger { padding-left: 7px; gap: 10px; }
+.mq-menu[hidden] { display: none; }
+</style></head>
+<body>
+<div class="demo">
+  <button type="button" class="mq-btn" id="trigger" aria-haspopup="true" aria-expanded="true" aria-controls="menu"><span class="mq-menu-badge" style="background:var(--accent);color:var(--on-accent);border-color:transparent">1</span>1st Floor<span class="mq-caret"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+  <div class="mq-menu is-open" id="menu" role="menu" aria-label="Switch floor">
+    <div class="mq-menu-group">DHS Admin Building</div>
+    <button type="button" class="mq-menu-item" role="menuitem"><span class="mq-menu-badge">2</span>2nd Floor<span class="mq-menu-hint">0</span></button>
+    <button type="button" class="mq-menu-item" role="menuitem" aria-current="true"><span class="mq-menu-badge">1</span>1st Floor<span class="mq-menu-hint">7</span></button>
+    <div class="mq-menu-group">Annex</div>
+    <button type="button" class="mq-menu-item" role="menuitem"><span class="mq-menu-badge">1</span>Ground Floor<span class="mq-menu-hint">0</span></button>
+    <hr class="mq-menu-sep">
+    <button type="button" class="mq-menu-item" role="menuitem"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>All spaces</button>
+    <button type="button" class="mq-menu-item" role="menuitem"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New floor</button>
+  </div>
+</div>
+<script>
+function play(el, cls) { if (cls) el.classList.remove(cls); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (cls) el.classList.add(cls); }   /* restart a motion */
+const t = document.getElementById('trigger'), m = document.getElementById('menu');
+t.addEventListener('click', () => {
+  const open = t.getAttribute('aria-expanded') !== 'true';
+  t.setAttribute('aria-expanded', String(open)); m.hidden = !open;
+  if (open) play(m, 'is-open');
+});
+</script>
+</body>
+</html>

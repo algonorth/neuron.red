@@ -1,0 +1,36 @@
+<!-- @dsCard group="Inputs" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SearchField</title>
+<style>
+.demo { padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+input[type=search]::-webkit-search-cancel-button { display: none; }
+</style></head>
+<body>
+<div class="demo">
+  <label class="mq-search" style="flex: 1 1 280px; max-width: 400px">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="s1" placeholder="Search items, tags, people or notes" autocomplete="off" aria-label="Search transfers">
+    <span class="mq-kbd" aria-hidden="true">/</span>
+    <button type="button" class="mq-iconbtn mq-search-clear" aria-label="Clear search" title="Clear search (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </label>
+  <label class="mq-search has-text" style="flex: 1 1 280px; max-width: 400px">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="s2" value="latitude" autocomplete="off" aria-label="Search people">
+    <span class="mq-kbd" aria-hidden="true">/</span>
+    <button type="button" class="mq-iconbtn mq-search-clear" aria-label="Clear search" title="Clear search (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </label>
+</div>
+<script>
+document.querySelectorAll('.mq-search').forEach(box => {
+  const input = box.querySelector('input'), sync = () => box.classList.toggle('has-text', !!input.value);
+  input.addEventListener('input', sync);
+  input.addEventListener('keydown', e => { if (e.key === 'Escape' && input.value) { input.value = ''; sync(); } });
+  box.querySelector('.mq-search-clear').addEventListener('click', e => { e.preventDefault(); input.value = ''; sync(); input.focus(); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); document.getElementById('s1').focus(); }
+});
+</script>
+</body>
+</html>

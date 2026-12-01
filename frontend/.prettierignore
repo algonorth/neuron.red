@@ -1,0 +1,14 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# Miscellaneous
+/static/
+
+# Native trees are generated/managed by Capacitor tooling (cap sync copies
+# build/ into them; capacitor-assets rewrites resources) — never format them.
+/android/
+/ios/

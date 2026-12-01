@@ -1,0 +1,19 @@
+<!-- @dsCard group="Inputs" height=110 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Switch</title>
+<style>
+.demo { padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+</style></head>
+<body>
+<div class="demo">
+  <div class="mq-check" style="max-width: 420px; justify-content: space-between; width: 100%">
+    <span id="sw-name">Single-key shortcuts<small id="sw-desc">Turn off if you use speech input or screen-reader quick keys.</small></span>
+    <button type="button" class="mq-switch" role="switch" aria-checked="true" aria-labelledby="sw-name" aria-describedby="sw-desc"></button>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.mq-switch').forEach(s => s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'))));
+</script>
+</body>
+</html>

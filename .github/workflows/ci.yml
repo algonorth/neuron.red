@@ -1,0 +1,105 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    backend:
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: backend
+        services:
+            pgsql:
+                image: postgres:18-alpine
+                env:
+                    POSTGRES_DB: testing
+                    POSTGRES_USER: sail
+                    POSTGRES_PASSWORD: password
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd "pg_isready -q -d testing -U sail"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 10
+        # Real environment variables outrank .env, so the job is immune to
+        # whatever DB defaults .env.example carries.
+        env:
+            DB_CONNECTION: pgsql
+            DB_HOST: 127.0.0.1
+            DB_PORT: '5432'
+            DB_DATABASE: testing
+            DB_USERNAME: sail
+            DB_PASSWORD: password
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.5'
+                  extensions: pdo_pgsql, gd, exif
+                  coverage: none
+
+            - name: Install dependencies
+              run: composer install --no-interaction --no-progress --prefer-dist
+
+            # Gating: composer advisories are rare and high-signal. Dev-dep
+            # noise is Dependabot's job, not CI's.
+            - name: Audit dependencies
+              run: composer audit
+
+            - name: Prepare environment
+              run: |
+                  cp .env.example .env
+                  php artisan key:generate
+
+            - name: Pint (format check)
+              run: ./vendor/bin/pint --test
+
+            - name: Tests
+              run: php artisan test
+
+    frontend:
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: frontend
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version-file: frontend/.nvmrc
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+
+            - name: Install dependencies
+              run: npm ci
+
+            # Gating, production deps only: the runtime surface is tiny
+            # (capacitor + preline); dev-dep advisories are Dependabot's job.
+            - name: Audit dependencies
+              run: npm audit --omit=dev --audit-level=high
+
+            - name: svelte-check
+              run: npm run check
+
+            - name: Lint
+              run: npm run lint
+
+            - name: Unit tests
+              run: npm run test
+
+            - name: Build
+              run: npm run build
+              env:
+                  # The vite config fails production builds that would silently
+                  # fall back to http://localhost — this is the one build where
+                  # that fallback is intentional.
+                  ALLOW_DEFAULT_API_BASE: '1'

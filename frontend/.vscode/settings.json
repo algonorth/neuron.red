@@ -1,0 +1,8 @@
+{
+	"files.associations": {
+		"*.css": "tailwindcss"
+	},
+	"svelte.plugin.ts.enable": false,
+	"svelte.plugin.typescript.diagnostics.enable": false,
+	"javascript.validate.enable": false
+}

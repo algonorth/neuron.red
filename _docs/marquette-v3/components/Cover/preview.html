@@ -1,0 +1,52 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marquette v3</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; height: 288px; overflow: hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .ink { fill: var(--ink); }
+  .sheet { fill: var(--model-top); }
+  .blk { rx: var(--radius-xl); }
+  .face { fill: var(--model-top); }
+  .face.hot { fill: var(--model-hot); }
+  .side-l { fill: var(--model-left); }
+  .side-r { fill: var(--model-right); }
+  .grid { fill: none; stroke: var(--model-grid); stroke-width: 1; }
+  .rim { fill: none; stroke: var(--model-cap); stroke-width: 1.5; stroke-linejoin: round; }
+  .pin { fill: var(--data-blue); stroke: var(--model-top); stroke-width: 2.5; }
+  /* name and tagline in flow, pinned by the block's bottom edge */
+  .words { position: absolute; left: var(--space-8); bottom: var(--space-8); max-width: 440px; }
+  .name { margin: 0; font-size: 84px; line-height: .95; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+  .tag { margin: var(--space-3) 0 0 3px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      ink 248x264 bleeding off the top and right edges (radius-xl) · model-top sheet 208x168 (radius-xl) · model-hot on one plate (the tint for relief) · data-blue once, as the pin: colour is data, and data is small — together about 40% of 960x288
+  arrangement one ink slab off the top-right with a white sheet beside it, as a card sits beside the building model on the overview; bottoms of the sheet and plates share one line space-6 above the edge
+  pattern     a literal motif: three exploded isometric floor plates (model-top faces, model-left and model-right sides, model-cap rims, a model-grid floor), the white study model the system is named for, stood on the ink so they read as forms on paper
+  scales      sheet inset space-6 from the box, gutter space-6 to the slab; plate pitch 56 (7 x space-2), plate half-depth 44, rim 1.5; corners radius-xl
+-->
+<rect class="ink blk" x="256" y="-24" width="248" height="264" rx="24"/>
+<rect class="sheet blk" x="24" y="96" width="208" height="168" rx="24"/>
+<path class="side-l" d="M280 206L368 250L368 260L280 216Z"/><path class="side-r" d="M368 250L456 206L456 216L368 260Z"/><path class="face" d="M368 162L456 206L368 250L280 206Z"/><path class="grid" d="M302.0 195.0L390.0 239.0M434.0 195.0L346.0 239.0M324.0 184.0L412.0 228.0M412.0 184.0L324.0 228.0M346.0 173.0L434.0 217.0M390.0 173.0L302.0 217.0"/><path class="rim" d="M368 162L456 206L368 250L280 206Z"/><path class="side-l" d="M280 150L368 194L368 204L280 160Z"/><path class="side-r" d="M368 194L456 150L456 160L368 204Z"/><path class="face hot" d="M368 106L456 150L368 194L280 150Z"/><path class="grid" d="M302.0 139.0L390.0 183.0M434.0 139.0L346.0 183.0M324.0 128.0L412.0 172.0M412.0 128.0L324.0 172.0M346.0 117.0L434.0 161.0M390.0 117.0L302.0 161.0"/><path class="rim" d="M368 106L456 150L368 194L280 150Z"/><path class="side-l" d="M280 94L368 138L368 148L280 104Z"/><path class="side-r" d="M368 138L456 94L456 104L368 148Z"/><path class="face" d="M368 50L456 94L368 138L280 94Z"/><path class="grid" d="M302.0 83.0L390.0 127.0M434.0 83.0L346.0 127.0M324.0 72.0L412.0 116.0M412.0 72.0L324.0 116.0M346.0 61.0L434.0 105.0M390.0 61.0L302.0 105.0"/><path class="rim" d="M368 50L456 94L368 138L280 94Z"/>
+<ellipse class="pin" cx="368" cy="94" rx="11" ry="5.5"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Marquette v3</h1>
+<p class="tag">White forms on warm paper, drawn in ink; blue-black at dusk.</p>
+</div>
+</div>
+</body>
+</html>

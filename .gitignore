@@ -1,0 +1,48 @@
+# ==========================================
+# 1. BACKEND (Laravel 13) SPECIFIC RULES
+# ==========================================
+backend/*.log
+backend/.env
+backend/.env.backup
+backend/.env.production
+backend/.phpactor.json
+backend/.phpunit.result.cache
+backend//.codex
+backend//.cursor/
+backend//.idea
+backend//.nova
+backend//.phpunit.cache
+backend//.vscode
+backend//.zed
+backend/auth.json
+backend/node_modules
+backend/public/build
+backend/public/fonts-manifest.dev.json
+backend/public/hot
+backend/public/storage
+backend/storage/*.key
+backend/storage/pail
+backend/vendor
+backend/_ide_helper.php
+backend/Homestead.json
+backend/Homestead.yaml
+
+# ==========================================
+# 2. FRONTEND (SvelteKit + Capacitor) RULES
+# ==========================================
+frontend/.svelte-kit/
+frontend/build/
+frontend/node_modules/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# ==========================================
+# 3. GLOBAL SYSTEM OVERRIDES
+# ==========================================
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Machine-local Claude context (E2E credentials etc.) — never tracked
+CLAUDE.local.md

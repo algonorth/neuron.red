@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+@import '../node_modules/preline/variants.css';
+@source '../node_modules/preline/dist/*.js';
+
+/* Make dark: variants respond to a .dark class instead of OS preference */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens — two themes over one scale (Maquette v3 roles).
+ *
+ * Components are written against the ink-* / lynx-* scale; each theme
+ * remaps that scale, so no component carries per-theme classes.
+ *
+ * Dusk (dark, the default — `.dark` on <html>): "Lynx at dusk".
+ *   ink-*  cool, blue-cast darks (page, cards, borders, text)
+ *   lynx-* amber accent — the lynx's eye. Used for primary actions,
+ *          focus rings, and links. Spend it sparingly.
+ * Paper (light — no `.dark`): Maquette as published. Warm paper page,
+ * white surfaces, near-black ink; the accent IS ink, and the one hue
+ * outside data is the ink-blue link.
+ *
+ * Role map (scale → Maquette role):
+ *   ink-950 page · ink-900 surface · ink-800 surface-2/hover/hairline
+ *   ink-700 line-2 (control borders) · ink-500/400 ink-3 · ink-300 ink-2
+ *   ink-200 strong secondary text · ink-100 ink
+ *   field text-field fill · lynx-500 accent/focus · lynx-400 accent-hover · lynx-300/200 text
+ *   on an accent-soft wash · link / link-hover running-text links
+ */
+@theme {
+	--color-ink-950: #0a0e16;
+	--color-ink-900: #0e141f;
+	--color-ink-800: #16202f;
+	--color-ink-700: #24324a;
+	--color-ink-500: #5d6f88;
+	--color-ink-400: #8b9bb0;
+	--color-ink-300: #a9b6c8;
+	--color-ink-200: #c9d4e3;
+	--color-ink-100: #e9eef6;
+
+	--color-lynx-200: #fbe0ac;
+	--color-lynx-300: #f8cd7a;
+	--color-lynx-400: #f0b654;
+	--color-lynx-500: #e39d2f;
+	--color-lynx-600: #c78421;
+
+	--color-link: #f0b654;
+	--color-link-hover: #f8cd7a;
+
+	/* Text-field fill: recessed to the page in Dusk, white in Paper. */
+	--color-field: #0a0e16;
+}
+
+/* Paper. :root:not(.dark) outranks @theme's :root, so these win. */
+:root:not(.dark) {
+	color-scheme: light;
+
+	--color-ink-950: #f4f3ef;
+	--color-ink-900: #ffffff;
+	--color-ink-800: #edece8;
+	--color-ink-700: #dad9d5;
+	--color-ink-500: #656b76;
+	--color-ink-400: #656b76;
+	--color-ink-300: #4f5663;
+	--color-ink-200: #2b303b;
+	--color-ink-100: #14171f;
+
+	--color-lynx-200: #14171f;
+	--color-lynx-300: #14171f;
+	--color-lynx-400: #2b303b;
+	--color-lynx-500: #14171f;
+	--color-lynx-600: #000000;
+
+	--color-link: #2b4f9e;
+	--color-link-hover: #14171f;
+	--color-field: #ffffff;
+
+	/* Status text must hold 4.5:1 on white: Maquette danger / success. */
+	--color-red-400: #d92d20;
+	--color-emerald-400: #1a7f4b;
+
+	/* Ink-tinted shadows and scrims instead of pure black. */
+	--color-black: #14171f;
+}
+
+.dark {
+	color-scheme: dark;
+}
+
+/* Red-Shift (zero-blue-light bedroom mode). Placed after :root:not(.dark)
+   so toggling Red-Shift overrides any palette into obsidian + warm ember
+   with zero per-component classes. */
+:root[data-night-shift='red'] {
+	color-scheme: dark;
+
+	--color-ink-950: #050202;
+	--color-ink-900: #0c0505;
+	--color-ink-800: #180a09;
+	--color-ink-700: #2e1512;
+	--color-ink-500: #874b3f;
+	--color-ink-400: #a65e4f;
+	--color-ink-300: #c27867;
+	--color-ink-200: #dc9988;
+	--color-ink-100: #f2c2b3;
+
+	--color-lynx-200: #ffbfa9;
+	--color-lynx-300: #f29073;
+	--color-lynx-400: #e06a4a;
+	--color-lynx-500: #c94e31;
+	--color-lynx-600: #9f3920;
+
+	--color-link: #e06a4a;
+	--color-link-hover: #f29073;
+	--color-field: #050202;
+}
+
+@layer base {
+	body {
+		background-color: var(--color-ink-950);
+		color: var(--color-ink-100);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	/* Theme switches cross-fade (Maquette: ease-soft for theme changes).
+	   Set only for the switch itself by theme.svelte.js, so ordinary
+	   hovers keep their own timing. */
+	:root.theme-switching,
+	:root.theme-switching * {
+		transition:
+			background-color 220ms cubic-bezier(0.4, 0, 0.2, 1),
+			border-color 220ms cubic-bezier(0.4, 0, 0.2, 1),
+			color 220ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+	}
+
+	/* Focus = sight. Amber focus ring on anything interactive that
+	   doesn't already draw its own (inputs use the forms plugin ring). */
+	:where(a, button, [role='menuitem'], summary):focus-visible {
+		outline: 2px solid var(--color-lynx-500);
+		outline-offset: 2px;
+		border-radius: 0.25rem;
+	}
+
+	/* Sleep-friendly tactile range sliders (large touch target, low glare). */
+	input[type='range'].sleep-slider {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 100%;
+		height: 1.75rem;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	input[type='range'].sleep-slider::-webkit-slider-runnable-track {
+		height: 0.375rem;
+		border-radius: 9999px;
+		background: var(--color-ink-800);
+		border: 1px solid color-mix(in srgb, var(--color-ink-700) 65%, transparent);
+	}
+
+	input[type='range'].sleep-slider::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 1.125rem;
+		height: 1.125rem;
+		margin-top: -0.4375rem;
+		border-radius: 9999px;
+		background: var(--color-lynx-500);
+		border: 2px solid var(--color-ink-950);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-lynx-400) 45%, transparent);
+		transition:
+			transform 150ms ease,
+			background-color 150ms ease;
+	}
+
+	input[type='range'].sleep-slider:hover::-webkit-slider-thumb,
+	input[type='range'].sleep-slider:active::-webkit-slider-thumb {
+		background: var(--color-lynx-400);
+		transform: scale(1.1);
+	}
+
+	input[type='range'].sleep-slider::-moz-range-track {
+		height: 0.375rem;
+		border-radius: 9999px;
+		background: var(--color-ink-800);
+		border: 1px solid color-mix(in srgb, var(--color-ink-700) 65%, transparent);
+	}
+
+	input[type='range'].sleep-slider::-moz-range-thumb {
+		width: 1.125rem;
+		height: 1.125rem;
+		border-radius: 9999px;
+		background: var(--color-lynx-500);
+		border: 2px solid var(--color-ink-950);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-lynx-400) 45%, transparent);
+		transition:
+			transform 150ms ease,
+			background-color 150ms ease;
+	}
+
+	input[type='range'].sleep-slider:focus-visible {
+		outline: none;
+	}
+
+	input[type='range'].sleep-slider:focus-visible::-webkit-slider-thumb {
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-lynx-500) 45%, transparent);
+	}
+
+	input[type='range'].sleep-slider:focus-visible::-moz-range-thumb {
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-lynx-500) 45%, transparent);
+	}
+}

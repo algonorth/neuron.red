@@ -1,0 +1,44 @@
+<!-- @dsCard group="Inputs" height=380 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Field</title>
+<style>
+.demo { max-width: 560px; margin: 0 auto; padding: 24px; display: grid; gap: 18px; background: var(--surface); }
+.mq-code-input { font-feature-settings: 'tnum' 1, 'zero' 1; text-transform: uppercase; }
+</style></head>
+<body>
+<div class="demo">
+  <div class="mq-fieldrow">
+    <div class="mq-field">
+      <label for="f-tag">Asset tag <span class="mq-req" aria-hidden="true">*</span></label>
+      <input class="mq-input mq-code-input" id="f-tag" value="LT-0001" aria-describedby="f-tag-help">
+      <p class="mq-help" id="f-tag-help">Known tag: Dell Latitude 5540, held by Aimee Heater.</p>
+    </div>
+    <div class="mq-field">
+      <label for="f-item">Item <span class="mq-req" aria-hidden="true">*</span></label>
+      <input class="mq-input" id="f-item" placeholder="e.g. Dell Latitude 5540">
+    </div>
+  </div>
+  <div class="mq-fieldrow">
+    <div class="mq-field">
+      <label for="f-to">To <span class="mq-req" aria-hidden="true">*</span></label>
+      <span class="mq-select"><select class="mq-input" id="f-to"><option value="">Choose who receives it</option><option>Derek Hollins</option><option>Theresa Banks</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+    </div>
+    <div class="mq-field is-invalid">
+      <label for="f-date">Date <span class="mq-req" aria-hidden="true">*</span></label>
+      <input class="mq-input" id="f-date" type="date" value="2026-10-02" aria-invalid="true" aria-describedby="f-date-err">
+      <p class="mq-error" id="f-date-err">Pick today or an earlier date.</p>
+    </div>
+  </div>
+  <div class="mq-field">
+    <label for="f-notes">Notes</label>
+    <textarea class="mq-input" id="f-notes" placeholder="Optional"></textarea>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.mq-field.is-invalid .mq-input').forEach(x => x.addEventListener('input', () => {
+  const f = x.closest('.mq-field'); f.classList.remove('is-invalid'); x.removeAttribute('aria-invalid'); f.querySelector('.mq-error')?.remove();
+}, { once: true }));
+</script>
+</body>
+</html>

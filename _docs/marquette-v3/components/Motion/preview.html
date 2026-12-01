@@ -1,0 +1,84 @@
+<!-- @dsCard group="Foundations" height=760 page -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Motion</title>
+<style>
+.wrap { padding: 20px; display: grid; gap: 16px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.cell { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; cursor: pointer; }
+.cell:hover { border-color: var(--line-2); }
+.cell header { display: grid; gap: 2px; padding: 12px 14px 0; }
+.cell header b { font: 600 13px var(--font-sans); }
+.cell header span { font: 500 12px var(--font-sans); color: var(--ink-3); }
+.stage { position: relative; display: grid; place-items: center; height: 132px; margin: 10px; border-radius: var(--radius-sm); background: var(--page); overflow: hidden; }
+.rise { align-content: center; gap: 6px; padding: 14px; place-items: stretch; }
+.blk { height: 14px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line); }
+.blk.h { width: 60%; background: var(--ink); border: 0; } .blk.c { height: 44px; }
+.mini-btn { position: absolute; top: 22px; left: 24px; width: 64px; height: 18px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line-2); }
+.mini-menu { position: absolute; top: 46px; left: 24px; width: 110px; padding: 6px; display: grid; gap: 5px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-3); }
+.mini-menu i, .mini-dialog i, .mini-list i { display: block; height: 8px; border-radius: 3px; background: var(--hover); }
+.scrimmed { background: color-mix(in srgb, var(--page) 70%, var(--ink) 12%); }
+.mini-dialog { width: 120px; padding: 12px; display: grid; gap: 7px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-3); }
+.mini-dialog i.b { width: 40px; height: 14px; justify-self: end; background: var(--ink); }
+.split { place-items: stretch; grid-template-columns: 1fr auto; gap: 8px; padding: 10px; }
+.mini-list { display: grid; align-content: start; gap: 8px; padding: 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.mini-panel { width: 64px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-3); }
+.rows { place-items: stretch; align-content: center; padding: 12px; gap: 0; }
+.row { height: 28px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.row:last-child { border-bottom: 0; }
+.stage .mq-filter select { min-width: 150px; }
+.mq-fadein { animation: mq-fade var(--dur-base) var(--ease-soft); }
+.mq-dlg { animation: mq-dialog var(--dur-slow) var(--ease-out); }
+.mq-slidein { animation: mq-slide var(--dur-slow) var(--ease-out) both; }
+.stage .mq-toast:not(.mq-toastin) { animation: none; }
+.stage .mq-toast.mq-toastin { animation: mq-toast var(--dur-slow) var(--ease-out); }
+.wrap.calm { --mq-travel: 0; --dur-base: 150ms; --dur-slow: 150ms; --dur-enter: 150ms; }
+.wrap.calm .mq-enter > * { animation-delay: 0ms; }
+.wrap.calm .mq-spark > i { animation: none !important; }
+</style></head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="top">
+    <button type="button" class="mq-btn mq-btn--sm mq-btn--primary" id="all"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Play all</button>
+    <label class="mq-check"><button type="button" class="mq-switch" role="switch" aria-checked="false" id="calm" aria-labelledby="calm-l"></button><span id="calm-l">Preview reduced motion<small>Movement becomes a plain fade.</small></span></label>
+  </div>
+  <div class="grid">
+    <article class="cell" data-play="rise"><header><b>rise</b><span>A view's first render</span></header>
+      <div class="stage rise mq-enter" data-cls="mq-enter"><div class="blk h"></div><div class="blk t"></div><div class="blk c"></div></div></article>
+    <article class="cell" data-play="pop"><header><b>pop</b><span>Menus, popovers, results</span></header>
+      <div class="stage"><div class="mini-btn"></div><div class="mini-menu mq-pop" data-cls="mq-pop"><i></i><i></i><i></i></div></div></article>
+    <article class="cell" data-play="dialog"><header><b>dialog</b><span>Dialogs over a blurred scrim</span></header>
+      <div class="stage scrimmed" data-cls="mq-fadein"><div class="mini-dialog" data-cls="mq-dlg"><i></i><i></i><i class="b"></i></div></div></article>
+    <article class="cell" data-play="slide"><header><b>slide</b><span>Panels, from the edge they live on</span></header>
+      <div class="stage split"><div class="mini-list"><i></i><i></i><i></i><i></i></div><div class="mini-panel" data-cls="mq-slidein"></div></div></article>
+    <article class="cell" data-play="toast"><header><b>toast</b><span>A change confirmed</span></header>
+      <div class="stage"><div class="mq-toast" data-cls="mq-toastin"><span>Wall added.</span><button type="button" class="mq-toast-act" tabindex="-1">Undo</button></div></div></article>
+    <article class="cell" data-play="lit"><header><b>lit</b><span>The row that just changed</span></header>
+      <div class="stage rows"><div class="row"></div><div class="row" data-cls="mq-lit"></div><div class="row"></div></div></article>
+    <article class="cell" data-play="ring"><header><b>ring</b><span>A control changed from elsewhere</span></header>
+      <div class="stage"><div class="mq-filter is-on mq-data-blue" data-cls="is-flash"><span class="mq-filter-dot"></span><select tabindex="-1" aria-label="Division"><option>AAA</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div></article>
+    <article class="cell" data-play="draw"><header><b>draw</b><span>Charts and histories, first render</span></header>
+      <div class="stage"><i class="mq-spark is-growing" data-cls="is-growing" style="height:56px;gap:6px"><i style="--h:40%;--i:0"></i><i style="--h:70%;--i:1"></i><i style="--h:30%;--i:2"></i><i style="--h:55%;--i:3"></i><i style="--h:100%;--i:4"></i><i style="--h:45%;--i:5"></i><i style="--h:20%;--i:6"></i><i style="--h:35%;--i:7"></i></i></div></article>
+  </div>
+</div>
+<script>
+function play(el, cls) { if (cls) el.classList.remove(cls); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (cls) el.classList.add(cls); }   /* restart a motion */
+function run(cell) {
+  cell.querySelectorAll('[data-cls]').forEach(el => play(el, el.dataset.cls));
+}
+document.querySelectorAll('.cell').forEach(c => {
+  c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', 'Play ' + c.dataset.play);
+  c.addEventListener('click', () => run(c));
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(c); } });
+});
+document.getElementById('all').addEventListener('click', () => document.querySelectorAll('.cell').forEach((c, i) => setTimeout(() => run(c), i * 90)));
+const calm = document.getElementById('calm');
+calm.addEventListener('click', () => {
+  const on = calm.getAttribute('aria-checked') !== 'true';
+  calm.setAttribute('aria-checked', String(on));
+  document.getElementById('wrap').classList.toggle('calm', on);
+});
+</script>
+</body>
+</html>

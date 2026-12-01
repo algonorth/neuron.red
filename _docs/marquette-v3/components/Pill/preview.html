@@ -1,0 +1,22 @@
+<!-- @dsCard group="Data" height=170 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Pill</title>
+<style>
+.demo { padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.demo { flex-direction: column; align-items: flex-start; gap: 14px; } .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+</style></head>
+<body>
+<div class="demo">
+  <div class="line"><button type="button" class="mq-pill mq-data-blue" aria-pressed="false">AAA</button> <button type="button" class="mq-pill mq-data-yellow" aria-pressed="false">BH/DS</button> <button type="button" class="mq-pill mq-data-orange" aria-pressed="true">WCCB</button> <button type="button" class="mq-pill mq-data-green" aria-pressed="false">DCRP</button> <button type="button" class="mq-pill mq-data-berry" aria-pressed="false">VA&amp;S</button> <button type="button" class="mq-pill mq-data-lilac" aria-pressed="false">Admin Division</button></div>
+  <div class="line"><span class="mq-keyed"><span class="mq-dot mq-data-blue"></span>AAA <b>2</b></span> <span class="mq-keyed"><span class="mq-dot mq-data-yellow"></span>BH/DS <b>1</b></span> <span class="mq-keyed"><span class="mq-dot mq-data-orange"></span>WCCB <b>1</b></span> <span class="mq-keyed"><span class="mq-dot mq-data-green"></span>DCRP <b>1</b></span> <span class="mq-keyed"><span class="mq-dot mq-data-berry"></span>VA&amp;S <b>1</b></span> <span class="mq-keyed"><span class="mq-dot mq-data-lilac"></span>Admin Division <b>1</b></span></div>
+  <div class="line"><span class="mq-code">LT-0003</span><span class="mq-code mq-code--chip">MON-0002</span><span class="mq-now">Now</span></div>
+</div>
+<script>
+document.querySelectorAll('button.mq-pill').forEach(p => p.addEventListener('click', () => {
+  const on = p.getAttribute('aria-pressed') !== 'true';
+  document.querySelectorAll('button.mq-pill').forEach(x => x.setAttribute('aria-pressed', String(on && x === p)));
+}));
+</script>
+</body>
+</html>

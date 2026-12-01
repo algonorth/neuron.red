@@ -1,0 +1,28 @@
+<!-- @dsCard group="Layout" height=330 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Toolbar</title>
+<style>
+.scroller { height: 330px; overflow-y: auto; padding: 0 20px 20px; }
+.scroller:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+</style></head>
+<body>
+<div class="scroller" id="scroller" tabindex="0" aria-label="Scroll to see the toolbar stick">
+  <div class="mq-toolbar" id="tb">
+    <div class="mq-toolbar-in">
+      <label class="mq-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search items, tags, people or notes" aria-label="Search transfers"><span class="mq-kbd" aria-hidden="true">/</span></label>
+      <button type="button" class="mq-btn mq-btn--primary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add transfer</button>
+      <button type="button" class="mq-btn mq-push"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="mq-btn-label">Export CSV</span></button>
+    </div>
+  </div>
+  <section class="mq-card">
+    <div class="mq-card-head"><h3>Transfers</h3><span class="mq-count">18</span><span class="mq-card-aside">Scroll me</span></div>
+    <ul class="mq-list"><li class="mq-row"><span class="mq-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg></span><span class="mq-row-text"><span class="mq-row-name">Lenovo ThinkPad T14</span><span class="mq-row-meta"><span class="mq-code">LT-0003</span></span></span><span class="mq-row-trail mq-meta">Aug 11</span></li><li class="mq-row"><span class="mq-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg></span><span class="mq-row-text"><span class="mq-row-name">Dell Latitude 5540</span><span class="mq-row-meta"><span class="mq-code">LT-0001</span></span></span><span class="mq-row-trail mq-meta">Jul 15</span></li><li class="mq-row"><span class="mq-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg></span><span class="mq-row-text"><span class="mq-row-name">Dell Latitude 5550</span><span class="mq-row-meta"><span class="mq-code">LT-0004</span></span></span><span class="mq-row-trail mq-meta">Jun 24</span></li><li class="mq-row"><span class="mq-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M7 9V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></svg></span><span class="mq-row-text"><span class="mq-row-name">Cisco IP Phone 8845</span><span class="mq-row-meta"><span class="mq-code">PH-0002</span></span></span><span class="mq-row-trail mq-meta">May 19</span></li><li class="mq-row"><span class="mq-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg></span><span class="mq-row-text"><span class="mq-row-name">Lenovo ThinkPad T14</span><span class="mq-row-meta"><span class="mq-code">LT-0003</span></span></span><span class="mq-row-trail mq-meta">May 6</span></li><li class="mq-row"><span class="mq-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span><span class="mq-row-text"><span class="mq-row-name">Dell 24" Monitor</span><span class="mq-row-meta"><span class="mq-code">MON-0002</span></span></span><span class="mq-row-trail mq-meta">Apr 14</span></li></ul>
+  </section>
+</div>
+<script>
+const sc = document.getElementById('scroller'), tb = document.getElementById('tb');
+sc.addEventListener('scroll', () => tb.classList.toggle('is-stuck', sc.scrollTop > 2), { passive: true });
+</script>
+</body>
+</html>

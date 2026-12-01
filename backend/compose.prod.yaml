@@ -1,0 +1,114 @@
+# Production stack: nginx → php-fpm app, queue worker, scheduler, Postgres.
+# Dev uses compose.yaml (Sail) — this file is deployment-only.
+#
+# From backend/ on the server (compose reads ./.env both for ${...}
+# interpolation below and, via env_file, for the app containers):
+#
+#   docker compose -f compose.prod.yaml up -d --build
+#
+# Migrations run automatically on app start (AUTO_MIGRATE). Terminate TLS in
+# front of `web` (Caddy/Traefik/cloud LB) and set the SESSION_SECURE_COOKIE /
+# SANCTUM_STATEFUL_DOMAINS / CORS values documented in .env.example.
+name: backend-prod
+
+services:
+    app:
+        build:
+            context: .
+            target: app
+        restart: unless-stopped
+        env_file: .env
+        environment:
+            AUTO_MIGRATE: 'true'
+        volumes:
+            - 'storage-data:/var/www/html/storage'
+            - 'storage-public:/var/www/html/storage/app/public'
+        depends_on:
+            pgsql:
+                condition: service_healthy
+        networks:
+            - prod
+
+    web:
+        build:
+            context: .
+            target: web
+        restart: unless-stopped
+        ports:
+            # Bind to loopback by default so an on-host TLS proxy (Caddy/
+            # Traefik/nginx) sits in front of web; override APP_BIND_IP=0.0.0.0
+            # only when an external load balancer or firewall restricts port 80.
+            - '${APP_BIND_IP:-127.0.0.1}:${APP_PORT:-80}:80'
+        volumes:
+            # Mount only public uploads (not logs, private storage, or sessions).
+            - 'storage-public:/var/www/html/storage/app/public:ro'
+        depends_on:
+            - app
+        networks:
+            - prod
+        healthcheck:
+            test: ['CMD', 'wget', '-q', '--spider', 'http://localhost/up']
+            interval: 30s
+            timeout: 5s
+            retries: 3
+
+    worker:
+        build:
+            context: .
+            target: app
+        restart: unless-stopped
+        env_file: .env
+        command: ['php', 'artisan', 'queue:work', '--tries=3', '--max-time=3600']
+        volumes:
+            - 'storage-data:/var/www/html/storage'
+            - 'storage-public:/var/www/html/storage/app/public'
+        depends_on:
+            pgsql:
+                condition: service_healthy
+        networks:
+            - prod
+
+    scheduler:
+        build:
+            context: .
+            target: app
+        restart: unless-stopped
+        env_file: .env
+        command: ['php', 'artisan', 'schedule:work']
+        volumes:
+            - 'storage-data:/var/www/html/storage'
+            - 'storage-public:/var/www/html/storage/app/public'
+        depends_on:
+            pgsql:
+                condition: service_healthy
+        networks:
+            - prod
+
+    pgsql:
+        image: 'postgres:18-alpine'
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: '${DB_DATABASE}'
+            POSTGRES_USER: '${DB_USERNAME}'
+            POSTGRES_PASSWORD: '${DB_PASSWORD}'
+        volumes:
+            - 'pgsql-data:/var/lib/postgresql'
+        networks:
+            - prod
+        healthcheck:
+            test: ['CMD', 'pg_isready', '-q', '-d', '${DB_DATABASE}', '-U', '${DB_USERNAME}']
+            interval: 10s
+            timeout: 5s
+            retries: 5
+
+networks:
+    prod:
+        driver: bridge
+
+volumes:
+    pgsql-data:
+        driver: local
+    storage-data:
+        driver: local
+    storage-public:
+        driver: local

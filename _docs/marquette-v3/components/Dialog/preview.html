@@ -1,0 +1,30 @@
+<!-- @dsCard group="Overlays" height=520 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dialog</title></head>
+<body>
+<div class="mq-scrim" id="scrim" style="position: relative; inset: auto; min-height: 500px; z-index: auto">
+  <div class="mq-dialog" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+    <div class="mq-dialog-head">
+      <div><h2 class="mq-title" id="dlg-t">Seat a person</h2><p class="mq-dialog-sub">Add someone, then click the desk they sit at.</p></div>
+      <button type="button" class="mq-iconbtn" aria-label="Close dialog" title="Close (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="mq-dialog-body">
+      <div class="mq-field"><label for="d-name">Name</label><input class="mq-input" id="d-name" placeholder="Full name"></div>
+      <div class="mq-fieldrow">
+        <div class="mq-field"><label for="d-floor">Floor</label><span class="mq-select"><select class="mq-input" id="d-floor"><option>DHS Admin Building · 1st Floor</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+        <div class="mq-field"><label for="d-desk">Desk</label><input class="mq-input" id="d-desk" value="B3"></div>
+      </div>
+    </div>
+    <div class="mq-dialog-foot">
+      <button type="button" class="mq-btn mq-btn--ghost" id="again">Cancel</button>
+      <button type="button" class="mq-btn mq-btn--primary">Seat person</button>
+    </div>
+  </div>
+</div>
+<script>
+function play(el, cls) { if (cls) el.classList.remove(cls); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (cls) el.classList.add(cls); }   /* restart a motion */
+document.getElementById('again').addEventListener('click', () => { play(document.getElementById('scrim')); play(document.getElementById('dlg')); });   /* Cancel here replays the entrance */
+</script>
+</body>
+</html>

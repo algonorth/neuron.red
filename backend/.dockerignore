@@ -1,0 +1,26 @@
+# Secrets and machine-local state must never enter the image.
+.env
+.env.*
+
+# Rebuilt inside the image (composer) or not needed at runtime.
+vendor
+node_modules
+tests
+.phpunit.cache
+.phpunit.result.cache
+
+# Runtime-generated — the entrypoint recreates the directories.
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/pail
+public/storage
+public/hot
+
+# Build/dev tooling that has no business in the runtime filesystem.
+compose.yaml
+compose.prod.yaml
+Dockerfile
+.dockerignore
+README.md

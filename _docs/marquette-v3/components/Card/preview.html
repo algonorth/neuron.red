@@ -1,0 +1,21 @@
+<!-- @dsCard group="Layout" height=230 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Card</title>
+<style>
+.demo { padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+a.mq-card { text-decoration: none; }
+</style></head>
+<body>
+<div class="demo">
+  <section class="mq-card" aria-labelledby="c1">
+    <div class="mq-card-head"><h3 id="c1">Transfers</h3><span class="mq-count">7 of 18</span><span class="mq-card-aside">Newest first</span></div>
+    <div class="mq-card-body"><p class="mq-meta" style="margin:0">The card holds one list. Its head names it, counts it, and says how it is ordered.</p></div>
+  </section>
+  <a class="mq-card mq-card--link" href="#" onclick="return false">
+    <div class="mq-card-head"><h3>DHS Admin Building</h3><span class="mq-card-aside mq-go"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span></div>
+    <div class="mq-card-body"><div class="mq-meta">2 floors · 7 people · 10 assets</div></div>
+  </a>
+</div>
+</body>
+</html>

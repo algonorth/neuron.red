@@ -1,0 +1,60 @@
+<!-- @dsCard group="Inputs" height=170 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FilterSelect</title>
+<style>
+.demo { padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.demo { flex-direction: column; align-items: flex-start; }
+.bar { display: flex; align-items: center; gap: 10px; }
+.from { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+</style></head>
+<body>
+<div class="demo">
+  <div class="bar">
+    <div class="mq-filter" id="flt">
+      <span class="mq-filter-dot" aria-hidden="true"></span>
+      <select id="flt-sel" aria-label="Filter by division"><option value="">All divisions</option><option data-hue="blue">AAA</option><option data-hue="yellow">BH/DS</option><option data-hue="orange">WCCB</option><option data-hue="green">DCRP</option><option data-hue="berry">VA&amp;S</option><option data-hue="lilac">Admin Division</option></select>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <button type="button" class="mq-btn" id="flt-clear" hidden style="overflow: hidden"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Show all divisions</span></button>
+  </div>
+  <p class="mq-meta from">Or set it from a row: <button type="button" class="mq-pill mq-data-blue" aria-pressed="false">AAA</button> <button type="button" class="mq-pill mq-data-orange" aria-pressed="false">WCCB</button> <button type="button" class="mq-pill mq-data-lilac" aria-pressed="false">Admin Division</button></p>
+</div>
+<script>
+function play(el, cls) { if (cls) el.classList.remove(cls); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (cls) el.classList.add(cls); }   /* restart a motion */
+function reveal(el, show) {
+    /* a control that comes and goes eases its width, so its neighbours glide instead of jump */
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ease = 'cubic-bezier(.2,.8,.2,1)', gap = parseFloat(getComputedStyle(el.parentElement).columnGap) || 0;
+    const shut = { maxWidth: '0px', opacity: 0, marginLeft: -gap + 'px', paddingLeft: '0px', paddingRight: '0px', borderWidth: '0px' };
+    if (el._anim) el._anim.cancel();
+    if (show) {
+      el.hidden = false;
+      if (calm) return;
+      const w = el.getBoundingClientRect().width;
+      el._anim = el.animate([shut, { maxWidth: w + 'px', opacity: 1, marginLeft: '0px' }], { duration: 200, easing: ease });
+      el.lastElementChild?.animate([{ opacity: 0, transform: 'translateX(6px)' }, { opacity: 1, transform: 'none' }], { duration: 120, delay: 40, easing: ease, fill: 'backwards' });
+    } else {
+      const w = el.getBoundingClientRect().width;
+      if (!w || calm) { el.hidden = true; return; }
+      el._anim = el.animate([{ maxWidth: w + 'px', opacity: 1, marginLeft: '0px' }, shut], { duration: 180, easing: ease });
+      el._anim.onfinish = () => { el.hidden = true; el._anim = null; };
+    }
+  }
+const box = document.getElementById('flt'), sel = document.getElementById('flt-sel'), clear = document.getElementById('flt-clear');
+function sync() {
+  const o = sel.selectedOptions[0], hue = o.dataset.hue;
+  box.className = 'mq-filter' + (hue ? ' is-on mq-data-' + hue : '');
+  document.querySelectorAll('.from .mq-pill').forEach(p => p.setAttribute('aria-pressed', String(!!hue && p.textContent === o.textContent)));
+  reveal(clear, !!hue);
+}
+sel.addEventListener('change', sync);
+clear.addEventListener('click', () => { sel.value = ''; sync(); sel.focus(); });
+document.querySelectorAll('.from .mq-pill').forEach(p => p.addEventListener('click', () => {
+  const on = p.getAttribute('aria-pressed') === 'true';
+  sel.value = on ? '' : p.textContent; sync();
+  if (!on) play(box, 'is-flash');                 /* set from elsewhere: the filter bumps and rings once, so the eye finds it */
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!-- @dsCard group="Inputs" height=500 subtitle="Add section, a pencil to rename, or click the answer" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>InlineEdit</title>
+<style>
+.demo { padding: 20px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); } }
+.list { list-style: none; margin: 0; padding: 6px; display: grid; gap: 2px; }
+.row { display: flex; align-items: flex-start; gap: 4px; }
+.row-box { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 8px; padding: 6px 12px; border-radius: var(--radius-sm); line-height: 20px; }
+.row-box .mq-code { flex: none; width: 30px; color: var(--ink-3); font-size: 12px; line-height: 20px; }
+.row-box .t { flex: 1; min-width: 0; color: var(--ink-2); }
+.row-box .n { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.row-box input.mq-inline.mq-code { width: 40px; color: var(--ink); }
+.row > .mq-iconbtn { margin-top: 0; }
+.list .mq-edit-note, .list .mq-edit-error { padding: 0 12px; }
+.col { display: grid; gap: var(--space-3); justify-items: start; }
+.col > .mq-card { justify-self: stretch; }
+.body { padding: 4px var(--space-6) var(--space-6); display: grid; gap: 14px; }
+.part { display: flex; align-items: flex-start; gap: 8px; }
+.part > .grow { flex: 1; min-width: 0; }
+.answer { margin: 0; white-space: pre-line; font: 400 15px/1.55 var(--font-sans); color: var(--ink-2); }
+.q { margin: 0; font: 600 15px/1.4 var(--font-sans); color: var(--ink); }
+</style></head>
+<body>
+<div class="demo">
+  <div class="col">
+    <button type="button" class="mq-btn mq-btn--primary" id="add">Add section</button>
+    <section class="mq-card">
+      <div class="mq-card-head"><h3>Sections</h3><span class="mq-count" id="count">3</span></div>
+      <ul class="list" id="list"></ul>
+    </section>
+  </div>
+
+  <section class="mq-card">
+    <div class="mq-card-head"><span class="mq-code">1.A.1</span></div>
+    <div class="body">
+      <div class="part mq-editable"><div class="grow mq-edit-bleed"><p class="q" data-edit="line" data-label="Question">Where are the responsibilities of each level of leadership defined?</p></div>
+        <button type="button" class="mq-iconbtn mq-edit-act" data-open aria-label="Edit 1.A.1's question" title="Edit question"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></div>
+      <div class="part mq-editable"><div class="grow mq-edit-bleed"><p class="answer mq-clickedit" data-edit="multi" data-label="Answer">The DHS Director reports to the Board of Commissioners, and division managers report to the Director.
+Each level's duties are written into its position description.</p></div>
+        <button type="button" class="mq-iconbtn mq-edit-act" data-open aria-label="Edit 1.A.1's answer" title="Edit answer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></div>
+      <p class="mq-meta" id="said" aria-live="polite">Click the answer anywhere, or use a pencil.</p>
+    </div>
+  </section>
+</div>
+<script>
+const PEN = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+const sections = [['1.A', 'Leadership', 2], ['1.B', 'Governance', 0], ['1.C', 'Strategic Planning', 0]];
+const list = document.getElementById('list'), said = document.getElementById('said');
+const say = (m) => (said.textContent = m);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function draw() {
+  list.innerHTML = sections.map(([c, t, n]) => `<li class="row mq-editable"><span class="row-box"><span class="mq-code">${c}</span><span class="t" data-edit="line" data-label="Title of section ${c}">${esc(t)}</span><span class="n">${n}</span></span><button type="button" class="mq-iconbtn mq-edit-act" data-open aria-label="Rename section ${c}" title="Rename section ${c}">${PEN}</button></li>`).join('');
+  document.getElementById('count').textContent = sections.length;
+}
+const fit = (t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+
+// Where in the clicked text the cursor goes; null when the click ended a selection.
+function clickOffset(e, el) {
+  if (!getSelection().isCollapsed) return null;
+  const p = document.caretPositionFromPoint?.(e.clientX, e.clientY), r = p ? null : document.caretRangeFromPoint?.(e.clientX, e.clientY);
+  const node = p?.offsetNode ?? r?.startContainer, off = p?.offset ?? r?.startOffset ?? 0;
+  if (!node || !el.contains(node)) return el.textContent.length;
+  const b = document.createRange(); b.setStart(el, 0); b.setEnd(node, off); return b.toString().length;
+}
+
+let open = null;   // the one part being edited: { done }
+function edit(text, at) {
+  if (open) open.done(true);
+  const multi = text.dataset.edit === 'multi';
+  const box = text.closest('.row-box, .grow');
+  const field = document.createElement('textarea');
+  field.className = 'mq-inline ' + text.className.replace('mq-clickedit', '');
+  field.rows = 1; field.value = text.textContent; field.setAttribute('aria-label', text.dataset.label);
+  const note = Object.assign(document.createElement('p'), { className: 'mq-edit-note', textContent: multi ? 'Click away or Ctrl+Enter to save, Esc to cancel.' : 'Enter or click away to save, Esc to cancel.' });
+  text.hidden = true; text.after(field);
+  box.classList.add('mq-editing');
+  if (box.classList.contains('row-box')) box.parentElement.after(note); else box.append(note);   // a row's hint goes under it; a panel's inside
+  fit(field); field.focus();
+  const n = Math.min(at ?? field.value.length, field.value.length); field.setSelectionRange(n, n);
+  const was = text.textContent;
+  const me = { done(save) {
+    if (open !== me) return; open = null;
+    const v = field.value.trim();
+    if (save && v && v !== was) { text.textContent = v; say(`Saved “${v.slice(0, 40)}${v.length > 40 ? '…' : ''}”.`); }
+    else say(save && !v ? 'Put back: it can’t be empty.' : save ? 'Nothing changed, so nothing was saved.' : 'Put back (Esc).');
+    field.remove(); note.remove(); text.hidden = false; box.classList.remove('mq-editing');
+    const i = sections.findIndex(([c]) => text.dataset.label.endsWith(c)); if (i >= 0) sections[i][1] = text.textContent;
+  } };
+  open = me;
+  field.addEventListener('input', () => fit(field));
+  field.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); me.done(false); }
+    else if (e.key === 'Enter' && (!multi || e.ctrlKey || e.metaKey)) { e.preventDefault(); me.done(true); }
+  });
+  field.addEventListener('blur', () => setTimeout(() => me.done(true), 0));
+}
+
+const addBtn = document.getElementById('add');
+function addRow() {
+  if (open) open.done(true);
+  addBtn.disabled = true;   // one new row at a time
+  const li = document.createElement('li');
+  li.innerHTML = `<span class="row-box mq-editing" style="margin-right:36px"><input class="mq-inline mq-code" aria-label="New section code" placeholder="1.N"><textarea class="mq-inline t" rows="1" aria-label="New section title" placeholder="Section title"></textarea></span><p class="mq-edit-note">Enter to add, Esc to cancel.</p>`;
+  list.prepend(li);
+  const [code, title] = li.querySelectorAll('.mq-inline');
+  code.focus();
+  const drop = () => { li.remove(); addBtn.disabled = false; };
+  const add = () => {
+    const c = code.value.trim(), t = title.value.trim();
+    li.querySelector('.mq-edit-error')?.remove();
+    const err = !/^[0-9A-Za-z]+\.[0-9A-Za-z]+$/.test(c) ? 'Use a code like 1.N.' : sections.some(([x]) => x === c) ? 'The code has already been taken.' : !t ? 'The title field is required.' : '';
+    if (err) { li.querySelector('.row-box').after(Object.assign(document.createElement('p'), { className: 'mq-edit-error', textContent: err, role: 'alert' })); return; }
+    sections.push([c, t, 0]); sections.sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true })); draw(); addBtn.disabled = false; say(`Added section ${c} ${t}.`);
+  };
+  code.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); title.focus(); } else if (e.key === 'Escape') drop(); });
+  title.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } else if (e.key === 'Escape') drop(); });
+  title.addEventListener('input', () => fit(title));
+  li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget) && !code.value.trim() && !title.value.trim()) setTimeout(drop, 0); });
+}
+
+document.addEventListener('mousedown', (e) => { if (e.target.closest('.mq-edit-act')) e.preventDefault(); });   // keep the open field focused
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#add')) return addRow();
+  const pen = e.target.closest('[data-open]');
+  if (pen) return edit(pen.closest('.mq-editable').querySelector('[data-edit]'));
+  const text = e.target.closest('.mq-clickedit');
+  if (text && !text.hidden) { const at = clickOffset(e, text); if (at !== null) edit(text, at); }
+});
+draw();
+</script>
+</body>
+</html>

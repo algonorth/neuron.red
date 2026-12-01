@@ -1,0 +1,36 @@
+<!-- @dsCard group="Actions" height=262 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Button</title>
+<style>
+.demo { padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.demo { flex-direction: column; align-items: flex-start; gap: 16px; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rowline { display: flex; align-items: center; gap: 24px; width: min(100%, 420px); padding: 10px 0; border-top: 1px solid var(--line); font: 500 13px/1.4 var(--font-sans); color: var(--ink-2); }
+.rowline > span:first-child { margin-right: auto; }
+.rowline b { color: var(--ink); font-weight: 600; }
+</style></head>
+<body>
+<div class="demo">
+  <div class="line">
+    <button type="button" class="mq-btn mq-btn--primary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add transfer</button>
+    <button type="button" class="mq-btn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</button>
+    <button type="button" class="mq-btn mq-btn--ghost">Cancel</button>
+    <button type="button" class="mq-btn mq-btn--danger">Delete floor</button>
+    <button type="button" class="mq-btn mq-btn--icon" aria-label="Export CSV" title="Export CSV"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+    <button type="button" class="mq-btn mq-btn--primary" disabled>Save</button>
+  </div>
+  <div class="line">
+    <button type="button" class="mq-btn mq-btn--sm"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>Transfer…</button>
+    <button type="button" class="mq-btn mq-btn--sm mq-btn--ghost"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Replay</button>
+    <button type="button" class="mq-iconbtn" aria-label="Edit transfer" title="Edit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+    <button type="button" class="mq-iconbtn mq-iconbtn--danger" aria-label="Delete transfer" title="Delete"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+  </div>
+  <div>
+    <div class="rowline"><span>From <b>Howard Kim</b></span><button type="button" class="mq-link">Change</button></div>
+    <div class="rowline"><span>Sends while this computer is off</span><button type="button" class="mq-link mq-link--danger">Disconnect</button></div>
+    <div class="rowline"><span>Skip this business?</span><span class="line"><button type="button" class="mq-btn mq-btn--sm mq-btn--ghost">Keep it</button><button type="button" class="mq-btn mq-btn--sm">Skip it</button></span></div>
+  </div>
+</div>
+</body>
+</html>
