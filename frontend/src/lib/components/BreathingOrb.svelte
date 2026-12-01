@@ -201,10 +201,10 @@
 		onclick={onToggle}
 		aria-label={playing ? 'Pause sleep waves' : 'Play sleep waves'}
 		aria-pressed={playing}
-		class={`group relative z-10 flex size-44 flex-col items-center justify-center rounded-full border transition-all duration-500 sm:size-48 ${
+		class={`group relative z-10 flex size-44 cursor-pointer flex-col items-center justify-center rounded-full border transition-all duration-500 active:scale-[0.98] sm:size-48 ${
 			playing
 				? 'border-lynx-500/45 bg-ink-900/75 shadow-[0_0_48px_-12px_var(--color-lynx-500)]'
-				: 'border-ink-700/70 bg-ink-900/80 hover:border-lynx-500/40 hover:bg-ink-900'
+				: 'border-lynx-500/50 bg-ink-900/90 shadow-[0_0_40px_-12px_var(--color-lynx-500)] hover:border-lynx-400/75 hover:bg-ink-900 hover:shadow-[0_0_52px_-10px_var(--color-lynx-500)]'
 		} ${dimmed ? 'opacity-80' : ''}`}
 	>
 		<span class="text-xs font-medium tracking-[0.18em] text-lynx-400 uppercase">
@@ -217,7 +217,11 @@
 		</span>
 
 		<span
-			class="mt-2.5 flex items-center gap-1.5 rounded-full border border-ink-700/70 bg-ink-950/70 px-3 py-1 text-xs font-medium text-ink-200 transition-colors group-hover:border-lynx-500/50 group-hover:text-lynx-300"
+			class={`mt-3 flex items-center gap-1.5 rounded-full transition-all duration-300 ${
+				playing
+					? 'border border-ink-700/70 bg-ink-950/70 px-3 py-1 text-xs font-medium text-ink-200 group-hover:border-lynx-500/50 group-hover:text-lynx-300'
+					: 'bg-lynx-500 px-4 py-1.5 text-xs font-semibold tracking-wide text-ink-950 shadow-[0_4px_20px_-4px_var(--color-lynx-500)] group-hover:scale-[1.04] group-hover:bg-lynx-400 sm:text-sm'
+			}`}
 		>
 			{#if playing}
 				<svg
@@ -231,12 +235,7 @@
 				</svg>
 				<span>{fadingOut ? 'Fading…' : breathCue}</span>
 			{:else}
-				<svg
-					viewBox="0 0 24 24"
-					fill="currentColor"
-					class="size-3.5 text-lynx-400"
-					aria-hidden="true"
-				>
+				<svg viewBox="0 0 24 24" fill="currentColor" class="size-3.5" aria-hidden="true">
 					<path
 						d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.67-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"
 					/>
