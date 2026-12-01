@@ -29,7 +29,7 @@
 		{/if}
 		<a
 			href="/"
-			class="mt-6 inline-block rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-lynx-400"
+			class="mt-6 inline-block rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-on-accent hover:bg-lynx-400"
 		>
 			Back home
 		</a>

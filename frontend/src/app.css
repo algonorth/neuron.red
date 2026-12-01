@@ -13,9 +13,9 @@
  * Components are written against the ink-* / lynx-* scale; each theme
  * remaps that scale, so no component carries per-theme classes.
  *
- * Dusk (dark, the default — `.dark` on <html>): "Lynx at dusk".
+ * Dusk (dark, the default — `.dark` on <html>): "Midnight Crimson".
  *   ink-*  cool, blue-cast darks (page, cards, borders, text)
- *   lynx-* amber accent — the lynx's eye. Used for primary actions,
+ *   lynx-* crisp crimson accent. Used for primary actions,
  *          focus rings, and links. Spend it sparingly.
  * Paper (light — no `.dark`): Maquette as published. Warm paper page,
  * white surfaces, near-black ink; the accent IS ink, and the one hue
@@ -26,7 +26,7 @@
  *   ink-700 line-2 (control borders) · ink-500/400 ink-3 · ink-300 ink-2
  *   ink-200 strong secondary text · ink-100 ink
  *   field text-field fill · lynx-500 accent/focus · lynx-400 accent-hover · lynx-300/200 text
- *   on an accent-soft wash · link / link-hover running-text links
+ *   on an accent-soft wash · on-accent label on filled accent · link / link-hover running-text links
  */
 @theme {
 	--color-ink-950: #0a0e16;
@@ -39,14 +39,15 @@
 	--color-ink-200: #c9d4e3;
 	--color-ink-100: #e9eef6;
 
-	--color-lynx-200: #fbe0ac;
-	--color-lynx-300: #f8cd7a;
-	--color-lynx-400: #f0b654;
-	--color-lynx-500: #e39d2f;
-	--color-lynx-600: #c78421;
+	--color-lynx-200: #ffc2c6;
+	--color-lynx-300: #ff8e95;
+	--color-lynx-400: #e54953;
+	--color-lynx-500: #cf303a;
+	--color-lynx-600: #a82029;
+	--color-on-accent: #ffffff;
 
-	--color-link: #f0b654;
-	--color-link-hover: #f8cd7a;
+	--color-link: #f06069;
+	--color-link-hover: #ff8e95;
 
 	/* Text-field fill: recessed to the page in Dusk, white in Paper. */
 	--color-field: #0a0e16;
@@ -71,6 +72,7 @@
 	--color-lynx-400: #2b303b;
 	--color-lynx-500: #14171f;
 	--color-lynx-600: #000000;
+	--color-on-accent: #ffffff;
 
 	--color-link: #2b4f9e;
 	--color-link-hover: #14171f;
@@ -88,31 +90,36 @@
 	color-scheme: dark;
 }
 
-/* Red-Shift (zero-blue-light bedroom mode). Placed after :root:not(.dark)
-   so toggling Red-Shift overrides any palette into obsidian + warm ember
-   with zero per-component classes. */
+/* Red-Shift (true zero-blue-light bedroom mode: B = 00 on every token).
+   Placed after :root:not(.dark) so toggling Red-Shift overrides any palette
+   into pure OLED black + long-wavelength red with zero per-component classes. */
 :root[data-night-shift='red'] {
 	color-scheme: dark;
 
-	--color-ink-950: #050202;
-	--color-ink-900: #0c0505;
-	--color-ink-800: #180a09;
-	--color-ink-700: #2e1512;
-	--color-ink-500: #874b3f;
-	--color-ink-400: #a65e4f;
-	--color-ink-300: #c27867;
-	--color-ink-200: #dc9988;
-	--color-ink-100: #f2c2b3;
+	--color-ink-950: #000000;
+	--color-ink-900: #0d0100;
+	--color-ink-800: #1c0300;
+	--color-ink-700: #380700;
+	--color-ink-500: #9e1b00;
+	--color-ink-400: #bd2400;
+	--color-ink-300: #d62b00;
+	--color-ink-200: #eb3600;
+	--color-ink-100: #ff3800;
 
-	--color-lynx-200: #ffbfa9;
-	--color-lynx-300: #f29073;
-	--color-lynx-400: #e06a4a;
-	--color-lynx-500: #c94e31;
-	--color-lynx-600: #9f3920;
+	--color-lynx-200: #ff6600;
+	--color-lynx-300: #ff4700;
+	--color-lynx-400: #ff3600;
+	--color-lynx-500: #ea2400;
+	--color-lynx-600: #b81900;
+	--color-on-accent: #000000;
 
-	--color-link: #e06a4a;
-	--color-link-hover: #f29073;
-	--color-field: #050202;
+	--color-link: #ff3600;
+	--color-link-hover: #ff6600;
+	--color-field: #000000;
+
+	/* Keep status indicators strictly zero-blue in Red-Shift mode too. */
+	--color-red-400: #ff3600;
+	--color-emerald-400: #ff6600;
 }
 
 @layer base {
@@ -133,7 +140,7 @@
 			color 220ms cubic-bezier(0.4, 0, 0.2, 1) !important;
 	}
 
-	/* Focus = sight. Amber focus ring on anything interactive that
+	/* Accent focus ring on anything interactive that
 	   doesn't already draw its own (inputs use the forms plugin ring). */
 	:where(a, button, [role='menuitem'], summary):focus-visible {
 		outline: 2px solid var(--color-lynx-500);

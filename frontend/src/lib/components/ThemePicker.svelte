@@ -21,7 +21,7 @@
 		side: '#0e141f',
 		line: '#24324a',
 		ink: '#e9eef6',
-		key: '#e39d2f'
+		key: '#cf303a'
 	};
 
 	/** @type {{ value: import('#lib/theme.svelte.js').ThemePreference, label: string }[]} */

@@ -131,7 +131,7 @@
 						? 'border-lynx-500/60 bg-lynx-500/15 text-lynx-300'
 						: 'border-ink-700/70 bg-ink-900/80 text-ink-300 hover:border-ink-600 hover:text-ink-100'
 				}`}
-				title="Switch between Midnight Amber and zero-blue Red-Shift"
+				title="Switch between Midnight Crimson and zero-blue Red-Shift"
 			>
 				<span
 					class={`size-2 rounded-full ${

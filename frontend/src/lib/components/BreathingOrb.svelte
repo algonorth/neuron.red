@@ -35,20 +35,20 @@
 	function getPalette(bandId, shift) {
 		if (shift === 'red') {
 			return {
-				core: [201, 78, 49],
-				halo: [168, 44, 28],
-				ring: [224, 106, 74]
+				core: [220, 26, 0],
+				halo: [150, 12, 0],
+				ring: [245, 42, 0]
 			};
 		}
 		switch (bandId) {
 			case 'delta':
-				return { core: [227, 157, 47], halo: [120, 88, 178], ring: [240, 182, 84] };
+				return { core: [207, 48, 58], halo: [126, 48, 108], ring: [229, 73, 83] };
 			case 'theta':
-				return { core: [214, 146, 72], halo: [92, 114, 184], ring: [232, 174, 108] };
+				return { core: [216, 58, 76], halo: [104, 62, 146], ring: [240, 100, 114] };
 			case 'alpha':
-				return { core: [227, 168, 66], halo: [76, 136, 156], ring: [244, 198, 108] };
+				return { core: [224, 70, 74], halo: [92, 92, 138], ring: [246, 118, 122] };
 			default:
-				return { core: [236, 182, 84], halo: [110, 138, 176], ring: [248, 205, 122] };
+				return { core: [232, 82, 88], halo: [110, 96, 152], ring: [255, 142, 149] };
 		}
 	}
 
@@ -220,7 +220,7 @@
 			class={`mt-3 flex items-center gap-1.5 rounded-full transition-all duration-300 ${
 				playing
 					? 'border border-ink-700/70 bg-ink-950/70 px-3 py-1 text-xs font-medium text-ink-200 group-hover:border-lynx-500/50 group-hover:text-lynx-300'
-					: 'bg-lynx-500 px-4 py-1.5 text-xs font-semibold tracking-wide text-ink-950 shadow-[0_4px_20px_-4px_var(--color-lynx-500)] group-hover:scale-[1.04] group-hover:bg-lynx-400 sm:text-sm'
+					: 'bg-lynx-500 px-4 py-1.5 text-xs font-semibold tracking-wide text-on-accent shadow-[0_4px_20px_-4px_var(--color-lynx-500)] group-hover:scale-[1.04] group-hover:bg-lynx-400 sm:text-sm'
 			}`}
 		>
 			{#if playing}

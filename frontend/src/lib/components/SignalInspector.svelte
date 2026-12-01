@@ -69,15 +69,15 @@
 			c.clearRect(0, 0, w, h);
 
 			// Center zero-axis
-			c.strokeStyle = nightShift === 'red' ? 'rgba(135, 75, 63, 0.25)' : 'rgba(93, 111, 136, 0.25)';
+			c.strokeStyle = nightShift === 'red' ? 'rgba(158, 27, 0, 0.28)' : 'rgba(93, 111, 136, 0.25)';
 			c.lineWidth = 1;
 			c.beginPath();
 			c.moveTo(0, h / 2);
 			c.lineTo(w, h / 2);
 			c.stroke();
 
-			const leftColor = nightShift === 'red' ? '#e06a4a' : '#f0b654';
-			const rightColor = nightShift === 'red' ? '#f2a28b' : '#7ea8e8';
+			const leftColor = nightShift === 'red' ? '#ff3600' : '#e54953';
+			const rightColor = nightShift === 'red' ? '#ff6600' : '#7ea8e8';
 
 			if (snapshot) {
 				const drawTrace = (/** @type {Float32Array} */ data, /** @type {string} */ color) => {
@@ -99,8 +99,7 @@
 				}
 			} else {
 				// Clean mathematical preview when paused (shows one wave window).
-				c.strokeStyle =
-					nightShift === 'red' ? 'rgba(224, 106, 74, 0.45)' : 'rgba(240, 182, 84, 0.45)';
+				c.strokeStyle = nightShift === 'red' ? 'rgba(255, 54, 0, 0.45)' : 'rgba(229, 73, 83, 0.45)';
 				c.lineWidth = 1.25;
 				c.beginPath();
 				for (let i = 0; i < w; i++) {

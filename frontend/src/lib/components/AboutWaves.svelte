@@ -124,5 +124,45 @@
 				</li>
 			</ul>
 		</div>
+
+		<div class="border-t border-ink-800/80 pt-4">
+			<h3 class="text-xs font-semibold tracking-wider text-ink-200 uppercase">
+				Circadian-safe color &amp; true B = 00 Red-Shift
+			</h3>
+			<p class="mt-2 text-xs leading-relaxed text-ink-400">
+				Even an accurate audio wave won't help if your screen suppresses melatonin before you set
+				your phone down. Retinal melanopsin cells (<span class="text-ink-200">ipRGCs</span>) peak
+				near <span class="text-ink-200">480 nm</span> (blue-cyan) and remain sensitive through green
+				(<span class="text-ink-200">500–555 nm</span>), then drop near zero in long-wavelength red (<span
+					class="text-ink-200">&gt;620 nm</span
+				>). Most "night themes" still use pastel reds or warm grays that emit substantial blue
+				light.
+			</p>
+			<ul class="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-400">
+				<li>
+					<span class="font-medium text-ink-200">Low-green crimson accent by default:</span> Even in
+					standard dark mode, <span class="text-ink-200">neuron.red</span> uses a deep crimson
+					accent (<span class="font-mono text-ink-300">#cf303a</span>) instead of bright blue or
+					high-luminance gold—keeping green subpixel output down around
+					<span class="text-ink-200">3% linear emission</span> while preserving clear daytime contrast.
+				</li>
+				<li>
+					<span class="font-medium text-ink-200">
+						True zero-blue Red-Shift (<span class="font-mono text-ink-300">B = 00</span>):
+					</span>
+					Toggling <span class="text-ink-200">Red-Shift</span> switches every theme token—text,
+					controls, borders, status alerts, the breathing orb canvas, and the live oscilloscope—to
+					strict <span class="font-mono text-ink-300">B = 00</span> long-wavelength red on pure
+					<span class="font-mono text-ink-300">#000000</span> OLED black, cutting blue subpixel emission
+					to zero and using dark zero-light labels on filled buttons.
+				</li>
+				<li>
+					<span class="font-medium text-ink-200">Dark-bedroom veil:</span> Pair
+					<span class="text-ink-200">Red-Shift</span> with <span class="text-ink-200">Dim</span> to fade
+					surrounding controls to low opacity so you can glance at the breathing guide without breaking
+					dark adaptation.
+				</li>
+			</ul>
+		</div>
 	</div>
 </section>

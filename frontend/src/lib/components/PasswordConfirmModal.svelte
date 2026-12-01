@@ -106,7 +106,7 @@
 						class={`rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 ${
 							danger
 								? 'bg-red-600 text-white hover:bg-red-500'
-								: 'bg-lynx-500 text-ink-950 hover:bg-lynx-400'
+								: 'bg-lynx-500 text-on-accent hover:bg-lynx-400'
 						}`}
 					>
 						{submitting ? 'Working…' : confirmLabel}

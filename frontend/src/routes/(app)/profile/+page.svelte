@@ -411,7 +411,7 @@
 					<button
 						type="submit"
 						disabled={infoSubmitting}
-						class="w-full rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-lynx-400 disabled:opacity-50 sm:w-auto"
+						class="w-full rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-on-accent hover:bg-lynx-400 disabled:opacity-50 sm:w-auto"
 					>
 						{infoSubmitting ? 'Saving…' : 'Save changes'}
 					</button>
@@ -499,7 +499,7 @@
 					<button
 						type="submit"
 						disabled={passwordSubmitting}
-						class="w-full rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-lynx-400 disabled:opacity-50 sm:w-auto"
+						class="w-full rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-on-accent hover:bg-lynx-400 disabled:opacity-50 sm:w-auto"
 					>
 						{passwordSubmitting ? 'Saving…' : 'Update password'}
 					</button>
@@ -540,7 +540,7 @@
 						<button
 							type="submit"
 							disabled={twoFactorBusy}
-							class="rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-lynx-400 disabled:opacity-50"
+							class="rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-on-accent hover:bg-lynx-400 disabled:opacity-50"
 						>
 							Enable two-factor
 						</button>
@@ -578,7 +578,7 @@
 					<button
 						type="submit"
 						disabled={twoFactorBusy}
-						class="shrink-0 rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-lynx-400 disabled:opacity-50"
+						class="shrink-0 rounded-lg bg-lynx-500 px-4 py-2 text-sm font-semibold text-on-accent hover:bg-lynx-400 disabled:opacity-50"
 					>
 						Confirm
 					</button>
