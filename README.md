@@ -14,7 +14,7 @@
 - **Live Signal Verification & Oscilloscope:** Expandable real-time inspector tapped directly off the pre-noise stereo wave bus via dual 16384-point `AnalyserNode`s, displaying live L/R waveforms, measured FFT carrier frequencies, exact beat difference (`Δf`), wave period (`T` in ms), and study notes.
 - **Bedroom-First UX:**
   - **Red-Shift Night Mode:** Off by default (Midnight Crimson), with a one-tap toggle into true zero-blue (`B = 00`) long-wavelength red on pure `#000000` OLED black (`data-night-shift="red"`, remembered in `localStorage` and restored pre-paint before hydration) to protect melatonin in a dark bedroom.
-  - **Breathing Orb Visualizer:** Soft concentric rings paced to a band-tuned inhale/exhale cycle (`prefers-reduced-motion` aware).
+  - **Breathing Orb Visualizer:** Soft concentric rings paced to a band-tuned inhale/exhale cycle.
   - **Dim Screen Veil:** Blacks out the entire interface on pure `#000000` OLED black, showing only a faint tap-anywhere cue (or press `Esc`) to brighten.
   - **Sleep Timer up to 8 Hours:** `∞ Off`, `15m`, `30m`, `45m`, `1h`, `1.5h`, `2h`, `3h`, `4h`, `6h`, and `8h` with a gentle 30-second fade-out before stopping, plus optional Screen Wake Lock and lock-screen Media Session controls.
 - **Full-Stack Auth & Native Ready:** Guest-friendly out of the box (no account required to listen), backed by a complete headless Laravel 13 Sanctum/Fortify API (login, 2FA/TOTP, recovery codes, sessions, profiles) and Capacitor mobile wrappers (`red.neuron.app`).

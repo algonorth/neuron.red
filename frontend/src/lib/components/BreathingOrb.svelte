@@ -58,24 +58,16 @@
 		const ctx = el.getContext('2d');
 		if (!ctx) return;
 
-		const reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-		let reducedMotion = reducedMotionQuery?.matches ?? false;
-		const onMotionChange = (/** @type {MediaQueryListEvent} */ e) => {
-			reducedMotion = e.matches;
-		};
-		reducedMotionQuery?.addEventListener?.('change', onMotionChange);
-
 		let rafId = 0;
 		let startTime = performance.now();
+		let wasPlaying = false;
 		let lastCue = 'Inhale';
 
 		/** @param {number} now */
 		function draw(now) {
 			if (!el || !ctx) return;
 			if (dimmed) {
-				if (!reducedMotion) {
-					rafId = requestAnimationFrame(draw);
-				}
+				rafId = requestAnimationFrame(draw);
 				return;
 			}
 			const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -85,6 +77,13 @@
 				el.width = targetPx;
 				el.height = targetPx;
 			}
+
+			if (playing && !wasPlaying) {
+				startTime = now;
+				lastCue = 'Inhale';
+				breathCue = 'Inhale';
+			}
+			wasPlaying = playing;
 
 			ctx.save();
 			ctx.scale(dpr, dpr);
@@ -100,8 +99,8 @@
 			const exhale = currentBand.breathOutSec;
 			const cycle = inhale + exhale;
 
-			let breath = 0.25;
-			if (playing && !reducedMotion) {
+			let breath;
+			if (playing) {
 				const phase = elapsed % cycle;
 				if (phase < inhale) {
 					const t = phase / inhale;
@@ -118,7 +117,7 @@
 						breathCue = 'Exhale';
 					}
 				}
-			} else if (!playing && !reducedMotion) {
+			} else {
 				// Very faint idle pulse so the canvas feels alive yet restful.
 				breath = 0.18 + 0.08 * (0.5 + 0.5 * Math.sin(elapsed * 0.55));
 			}
@@ -126,7 +125,7 @@
 			// Subtle entrainment shimmer: at low Delta/Theta it reflects the real Hz,
 			// gently attenuated above 6 Hz to prevent any harsh flicker/strobing.
 			const safeVisualHz = Math.min(beatHz, 4.5);
-			const shimmerAmp = playing && !reducedMotion ? (beatHz <= 6 ? 0.045 : 0.018) : 0;
+			const shimmerAmp = playing ? (beatHz <= 6 ? 0.045 : 0.018) : 0;
 			const shimmer = shimmerAmp * Math.sin(elapsed * safeVisualHz * Math.PI * 2);
 
 			const palette = getPalette(currentBand.id, nightShift);
@@ -181,16 +180,13 @@
 
 			ctx.restore();
 
-			if (!reducedMotion) {
-				rafId = requestAnimationFrame(draw);
-			}
+			rafId = requestAnimationFrame(draw);
 		}
 
 		rafId = requestAnimationFrame(draw);
 
 		return () => {
 			cancelAnimationFrame(rafId);
-			reducedMotionQuery?.removeEventListener?.('change', onMotionChange);
 		};
 	});
 </script>
