@@ -8,6 +8,7 @@
 		MIN_CARRIER_HZ,
 		TIMER_OPTIONS,
 		WAVE_PRESETS,
+		formatChannelHz,
 		formatTimerOption,
 		getBandForHz,
 		getBinauralFrequencies,
@@ -215,9 +216,9 @@
 			{:else}
 				<p class="mt-1 text-center text-xs text-ink-400">
 					{#if sleepState.mode === 'binaural'}
-						<span class="tabular-nums">L {stereo.leftHz.toFixed(1)} Hz</span>
+						<span class="tabular-nums">L {formatChannelHz(stereo.leftHz)} Hz</span>
 						<span class="mx-1.5 text-ink-700">·</span>
-						<span class="tabular-nums">R {stereo.rightHz.toFixed(1)} Hz</span>
+						<span class="tabular-nums">R {formatChannelHz(stereo.rightHz)} Hz</span>
 						<span class="mx-1.5 text-ink-700">·</span>
 						<span>Stereo headphones</span>
 					{:else}
@@ -422,7 +423,9 @@
 					<div class="mb-1 flex items-baseline justify-between">
 						<label for="beat-hz" class="text-xs font-medium text-ink-200"> Wave frequency </label>
 						<span class="text-xs text-lynx-300 tabular-nums">
-							{sleepState.beatHz.toFixed(1)} Hz · {activeBand.name}
+							{sleepState.beatHz.toFixed(1)} Hz · {sleepState.beatHz < 0.5
+								? 'Sub-Delta'
+								: activeBand.name}
 						</span>
 					</div>
 					<input
@@ -436,7 +439,7 @@
 						oninput={(e) => setBeatHz(Number(e.currentTarget.value))}
 					/>
 					<div class="flex justify-between text-[10px] text-ink-500 tabular-nums">
-						<span>0.5 Hz (Delta)</span>
+						<span>0.1 Hz (Sub-δ)</span>
 						<span>4 Hz</span>
 						<span>8 Hz</span>
 						<span>13 Hz</span>

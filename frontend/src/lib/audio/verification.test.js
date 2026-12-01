@@ -4,7 +4,8 @@ import { verifyBinauralSignal, verifyIsochronicSignal } from './verification.js'
 
 describe('acoustic DSP verification — binaural beats', () => {
 	const testCases = [
-		{ label: '0.5 Hz sub-delta (N3 lower bound)', carrierHz: 200, beatHz: 0.5 },
+		{ label: '0.1 Hz manual sub-delta floor', carrierHz: 200, beatHz: 0.1 },
+		{ label: '0.5 Hz ultra-slow N3 (N3 lower bound)', carrierHz: 200, beatHz: 0.5 },
 		{ label: '1.0 Hz deep slow-wave N3', carrierHz: 200, beatHz: 1.0 },
 		{ label: '2.0 Hz AASM N3 upper bound', carrierHz: 220, beatHz: 2.0 },
 		{ label: '3.0 Hz Jirakittayakorn & Wongsawat (2018) N3 study', carrierHz: 250, beatHz: 3.0 },
@@ -42,13 +43,14 @@ describe('acoustic DSP verification — binaural beats', () => {
 
 describe('acoustic DSP verification — isochronic tones', () => {
 	const testCases = [
-		{ label: '0.5 Hz sub-delta', carrierHz: 200, beatHz: 0.5 },
-		{ label: '1.0 Hz deep N3 delta', carrierHz: 200, beatHz: 1.0 },
-		{ label: '3.0 Hz clinical delta', carrierHz: 250, beatHz: 3.0 },
-		{ label: '6.0 Hz theta', carrierHz: 250, beatHz: 6.0 },
-		{ label: '10.0 Hz alpha', carrierHz: 250, beatHz: 10.0 },
-		{ label: '15.0 Hz beta', carrierHz: 300, beatHz: 15.0 },
-		{ label: '30.0 Hz high beta', carrierHz: 400, beatHz: 30.0 }
+		{ label: '0.1 Hz manual sub-delta', carrierHz: 200, beatHz: 0.1, sampleRate: 12000 },
+		{ label: '0.5 Hz ultra-slow N3', carrierHz: 200, beatHz: 0.5, sampleRate: 24000 },
+		{ label: '1.0 Hz deep N3 delta', carrierHz: 200, beatHz: 1.0, sampleRate: 24000 },
+		{ label: '3.0 Hz clinical delta', carrierHz: 250, beatHz: 3.0, sampleRate: 24000 },
+		{ label: '6.0 Hz theta', carrierHz: 250, beatHz: 6.0, sampleRate: 24000 },
+		{ label: '10.0 Hz alpha', carrierHz: 250, beatHz: 10.0, sampleRate: 24000 },
+		{ label: '15.0 Hz beta', carrierHz: 300, beatHz: 15.0, sampleRate: 24000 },
+		{ label: '30.0 Hz high beta', carrierHz: 400, beatHz: 30.0, sampleRate: 24000 }
 	];
 
 	for (const tc of testCases) {
@@ -56,7 +58,7 @@ describe('acoustic DSP verification — isochronic tones', () => {
 			const result = verifyIsochronicSignal({
 				carrierHz: tc.carrierHz,
 				beatHz: tc.beatHz,
-				sampleRate: 24000,
+				sampleRate: tc.sampleRate,
 				durationSec: 2
 			});
 

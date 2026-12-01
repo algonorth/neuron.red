@@ -47,7 +47,7 @@
  * @property {string} reference
  */
 
-export const MIN_BEAT_HZ = 0.5;
+export const MIN_BEAT_HZ = 0.1;
 export const MAX_BEAT_HZ = 30.0;
 
 /**
@@ -132,11 +132,24 @@ export const BRAINWAVE_BANDS = [
 /** @type {readonly WavePreset[]} */
 export const WAVE_PRESETS = [
 	{
+		id: 'ultra-slow-n3-05hz',
+		name: 'Ultra-Slow N3',
+		subtitle: 'Slowest cortical slow wave',
+		whenToUse:
+			'Use for deep overnight rest when you want the slowest 2-second AASM N3 cortical oscillation cadence.',
+		band: 'delta',
+		beatHz: 0.5,
+		carrierHz: 200,
+		noiseLevel: 0.18,
+		reference:
+			'AASM Stage N3 lower boundary (0.5 Hz, 2000 ms period) — matches ultra-slow cortical up/down oscillations on a 200 Hz carrier (199.75 / 200.25 Hz).'
+	},
+	{
 		id: 'sws-delta-1hz',
 		name: 'Slow-Wave N3',
-		subtitle: 'Deepest dreamless rest',
+		subtitle: 'Deep dreamless rest',
 		whenToUse:
-			'Use for overnight playback or when you are already drowsy and want the slowest, deepest delta cadence.',
+			'Use for overnight playback or when you are already drowsy and want a classic deep slow-wave delta cadence.',
 		band: 'delta',
 		beatHz: 1.0,
 		carrierHz: 200,
@@ -194,19 +207,6 @@ export const WAVE_PRESETS = [
 		noiseLevel: 0.1,
 		reference:
 			'AASM eyes-closed wakefulness (8–13 Hz alpha) — 10.0 Hz matches the typical posterior dominant relaxed alpha rhythm.'
-	},
-	{
-		id: 'calm-focus',
-		name: 'Low Beta Focus',
-		subtitle: 'Calm daytime focus',
-		whenToUse:
-			'Use during the day for reading, studying, or steady concentration—skip right before bed.',
-		band: 'beta',
-		beatHz: 15.0,
-		carrierHz: 300,
-		noiseLevel: 0,
-		reference:
-			'Low-beta band (13–30 Hz) on a 300 Hz carrier — within Oster (1973) and Perrott & Nelson (1969) peak binaural phase-locking limits.'
 	}
 ];
 
@@ -363,6 +363,17 @@ export function getWavePeriodMs(hz) {
 export function volumeToGain(volume) {
 	const v = clamp(volume, 0, 1);
 	return Math.pow(v, 1.8) * MAX_MASTER_GAIN;
+}
+
+/**
+ * Format a stereo channel frequency cleanly, keeping 2 decimals when a half-beat
+ * lands on `.x5` (e.g., 0.1 Hz -> 199.95 / 200.05 Hz, 0.5 Hz -> 199.75 / 200.25 Hz).
+ *
+ * @param {number} hz
+ */
+export function formatChannelHz(hz) {
+	const roundedTenth = Math.round(hz * 10) / 10;
+	return Math.abs(hz - roundedTenth) > 1e-4 ? hz.toFixed(2) : hz.toFixed(1);
 }
 
 /**

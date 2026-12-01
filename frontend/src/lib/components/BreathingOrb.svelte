@@ -209,7 +209,7 @@
 	>
 		<span class="text-xs font-medium tracking-[0.18em] text-lynx-400 uppercase">
 			{band.symbol}
-			{band.name}
+			{beatHz < 0.5 ? 'Sub-Delta' : band.name}
 		</span>
 
 		<span class="mt-1 text-3xl font-light tracking-tight text-ink-100 tabular-nums sm:text-4xl">

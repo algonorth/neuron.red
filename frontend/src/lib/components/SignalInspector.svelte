@@ -1,5 +1,6 @@
 <script>
 	import {
+		formatChannelHz,
 		getBandForHz,
 		getBinauralFrequencies,
 		getIsochronicTiming,
@@ -206,7 +207,7 @@
 					<div class="rounded-xl border border-ink-800/80 bg-ink-950/60 p-2.5">
 						<p class="text-[10px] tracking-wider text-ink-500 uppercase">Left / Right</p>
 						<p class="mt-0.5 text-sm font-medium text-ink-100 tabular-nums">
-							{stereo.leftHz.toFixed(1)} / {stereo.rightHz.toFixed(1)}
+							{formatChannelHz(stereo.leftHz)} / {formatChannelHz(stereo.rightHz)}
 						</p>
 						<p class="text-[10px] text-ink-500 tabular-nums">
 							{#if playing && measuredLeftHz > 0}

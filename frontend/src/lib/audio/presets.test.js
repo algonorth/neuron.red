@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
 	MAX_MASTER_GAIN,
+	MIN_BEAT_HZ,
 	TIMER_OPTIONS,
+	WAVE_PRESETS,
 	clampBeatHz,
 	clampCarrierHz,
+	formatChannelHz,
 	formatRemaining,
 	formatTimerOption,
 	getBandForHz,
@@ -15,7 +18,8 @@ import {
 } from './presets.js';
 
 describe('brainwave band classification', () => {
-	it('maps frequencies across AASM Delta, Theta, Alpha, and Beta boundaries', () => {
+	it('maps frequencies across Sub-Delta, Delta, Theta, Alpha, and Beta boundaries', () => {
+		expect(getBandForHz(0.1).id).toBe('delta');
 		expect(getBandForHz(0.5).id).toBe('delta');
 		expect(getBandForHz(2.0).id).toBe('delta');
 		expect(getBandForHz(4.0).id).toBe('delta');
@@ -28,13 +32,18 @@ describe('brainwave band classification', () => {
 	});
 
 	it('clamps out-of-range beat and carrier frequencies within psychoacoustic limits', () => {
-		expect(clampBeatHz(0)).toBe(0.5);
+		expect(MIN_BEAT_HZ).toBe(0.1);
+		expect(clampBeatHz(0)).toBe(0.1);
 		expect(clampBeatHz(50)).toBe(30);
 		expect(clampBeatHz(2.34)).toBe(2.3);
 		expect(clampCarrierHz(20)).toBe(100);
 		expect(clampCarrierHz(999)).toBe(500);
 		expect(isOptimalBinauralCarrier(250)).toBe(true);
 		expect(isOptimalBinauralCarrier(150)).toBe(false);
+	});
+
+	it('orders the 6 sleep presets from deepest (0.5 Hz) to lightest (10.0 Hz) without 15 Hz beta', () => {
+		expect(WAVE_PRESETS.map((p) => p.beatHz)).toEqual([0.5, 1.0, 2.0, 3.0, 6.0, 10.0]);
 	});
 });
 
@@ -45,6 +54,15 @@ describe('getBinauralFrequencies', () => {
 		expect(rightHz).toBeCloseTo(251.5, 5);
 		expect(beatHz).toBeCloseTo(3.0, 5);
 		expect(periodMs).toBeCloseTo(333.333, 2);
+	});
+
+	it('formats sub-1 Hz stereo splits with two decimals when needed', () => {
+		const sub = getBinauralFrequencies(200, 0.1);
+		expect(sub.leftHz).toBeCloseTo(199.95, 5);
+		expect(sub.rightHz).toBeCloseTo(200.05, 5);
+		expect(formatChannelHz(sub.leftHz)).toBe('199.95');
+		expect(formatChannelHz(sub.rightHz)).toBe('200.05');
+		expect(formatChannelHz(248.5)).toBe('248.5');
 	});
 
 	it('preserves exact beat difference at high Beta frequencies', () => {

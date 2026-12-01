@@ -112,7 +112,7 @@
 					<span class="font-medium text-ink-200">Audio-rate raised-cosine isochronic shaping:</span>
 					In Isochronic mode, an audio-rate triangle LFO drives a 2048-point odd-symmetric Hann shaper
 					(<span class="tabular-nums">4×</span> oversampled)—locking in exact 50.0% duty cycle, 100% silence-to-peak
-					depth, and click-free ramps across 0.5–30.0 Hz.
+					depth, and click-free ramps across 0.1–30.0 Hz.
 				</li>
 				<li>
 					<span class="font-medium text-ink-200">Verified in real time:</span> Expand
