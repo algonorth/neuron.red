@@ -107,7 +107,7 @@ Replace the source icons and splash screens in `frontend/assets/` and run `npm r
 
 ## Production
 
-- **Frontend (Static / GitHub Pages):** Runs in static-only mode by default when `VITE_API_BASE` is unset (login/account UI is hidden and disabled, no backend required). Pushes to `main` automatically build `frontend/build/` and deploy via `.github/workflows/pages.yml`.
+- **Frontend (Static / GitHub Pages):** Runs in static-only mode by default when `VITE_API_BASE` is unset (login/account UI is hidden and disabled, no backend required). Pushes to `main` run the backend and frontend test suites first and then deploy `frontend/build/` via `.github/workflows/ci.yml`.
 - **Backend (Optional, for accounts):** Set production values in `backend/.env` (`APP_ENV=production`, `APP_DEBUG=false`, `TRUSTED_PROXIES`, `SESSION_SECURE_COOKIE=true`, `SANCTUM_STATEFUL_DOMAINS`, `CORS_ALLOWED_ORIGINS`, `FRONTEND_URL`, `QUEUE_CONNECTION=database`, real `MAIL_*` credentials), run `docker compose -f compose.prod.yaml up -d --build` behind TLS, and set `VITE_API_BASE` (e.g. `https://api.neuron.red`) in your build environment / GitHub Actions repository variables to re-enable accounts.
 
 ---

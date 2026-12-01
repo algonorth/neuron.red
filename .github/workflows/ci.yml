@@ -1,9 +1,10 @@
-name: CI
+name: CI & Deploy
 
 on:
     push:
         branches: [main]
     pull_request:
+    workflow_dispatch:
 
 permissions:
     contents: read
@@ -98,3 +99,40 @@ jobs:
 
             - name: Build
               run: npm run build
+              env:
+                  # Leave VITE_API_BASE unset in repo variables for static-only
+                  # mode (login/accounts hidden). Set it later when deploying a
+                  # live backend API (e.g. https://api.neuron.red).
+                  VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+
+            - name: Prepare GitHub Pages SPA files
+              if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+              run: |
+                  cp build/index.html build/404.html
+                  touch build/.nojekyll
+
+            - name: Upload GitHub Pages artifact
+              if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: frontend/build
+
+    deploy:
+        name: Deploy to GitHub Pages
+        needs: [backend, frontend]
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pages: write
+            id-token: write
+        concurrency:
+            group: pages
+            cancel-in-progress: false
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4
