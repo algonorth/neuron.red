@@ -210,8 +210,8 @@ export const WAVE_PRESETS = [
 	}
 ];
 
-/** Sleep timer durations in minutes (0 = continuous, up to 6 hours). */
-export const TIMER_OPTIONS = [0, 15, 30, 45, 60, 90, 120, 180, 240, 360];
+/** Sleep timer durations in minutes (0 = continuous, up to 8 hours). */
+export const TIMER_OPTIONS = [0, 15, 30, 45, 60, 90, 120, 180, 240, 360, 480];
 
 /**
  * Format a timer option in minutes for compact pill labels.

@@ -94,17 +94,20 @@ describe('volume and timer helpers', () => {
 		expect(volumeToGain(0.5)).toBeLessThan(MAX_MASTER_GAIN * 0.5);
 	});
 
-	it('formats countdown timers and supports sleep timers up to 6 hours', () => {
+	it('formats countdown timers and supports sleep timers up to 8 hours', () => {
 		expect(TIMER_OPTIONS).toContain(360);
-		expect(Math.max(...TIMER_OPTIONS)).toBe(360);
+		expect(TIMER_OPTIONS).toContain(480);
+		expect(Math.max(...TIMER_OPTIONS)).toBe(480);
 		expect(formatTimerOption(0)).toBe('∞ Off');
 		expect(formatTimerOption(45)).toBe('45m');
 		expect(formatTimerOption(60)).toBe('1h');
 		expect(formatTimerOption(90)).toBe('1.5h');
 		expect(formatTimerOption(360)).toBe('6h');
+		expect(formatTimerOption(480)).toBe('8h');
 		expect(formatRemaining(0)).toBe('00:00');
 		expect(formatRemaining(65)).toBe('01:05');
 		expect(formatRemaining(3661)).toBe('1:01:01');
 		expect(formatRemaining(21600)).toBe('6:00:00');
+		expect(formatRemaining(28800)).toBe('8:00:00');
 	});
 });

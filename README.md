@@ -16,7 +16,7 @@
   - **Red-Shift Night Mode:** One-tap toggle switches the entire app to obsidian + deep ember/crimson (`data-night-shift="red"`, restored pre-paint) to eliminate blue light in a dark bedroom.
   - **Breathing Orb Visualizer:** Soft concentric rings paced to a band-tuned inhale/exhale cycle (`prefers-reduced-motion` aware).
   - **Dim Screen Veil:** Fades surrounding controls to low opacity; tap anywhere (or press `Esc`) to brighten.
-  - **Sleep Timer up to 6 Hours:** `∞ Off`, `15m`, `30m`, `45m`, `1h`, `1.5h`, `2h`, `3h`, `4h`, and `6h` with a gentle 30-second fade-out before stopping, plus optional Screen Wake Lock and lock-screen Media Session controls.
+  - **Sleep Timer up to 8 Hours:** `∞ Off`, `15m`, `30m`, `45m`, `1h`, `1.5h`, `2h`, `3h`, `4h`, `6h`, and `8h` with a gentle 30-second fade-out before stopping, plus optional Screen Wake Lock and lock-screen Media Session controls.
 - **Full-Stack Auth & Native Ready:** Guest-friendly out of the box (no account required to listen), backed by a complete headless Laravel 13 Sanctum/Fortify API (login, 2FA/TOTP, recovery codes, sessions, profiles) and Capacitor mobile wrappers (`red.neuron.app`).
 
 ---
