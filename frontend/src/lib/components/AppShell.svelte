@@ -157,7 +157,7 @@
 		     rail toggles. `always` is for controls whose meaning isn't
 		     readable from the expanded UI either (collapse toggle, gear). -->
 		<span
-			class="pointer-events-none absolute left-full top-1/2 z-10 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-ink-100 px-3 py-1.5 text-sm font-medium text-ink-900 opacity-0 shadow-lg shadow-black/30 group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+			class="pointer-events-none absolute top-1/2 left-full z-10 ml-3 hidden -translate-y-1/2 rounded-lg bg-ink-100 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-ink-900 opacity-0 shadow-lg shadow-black/30 group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
 			aria-hidden="true"
 		>
 			{label}
@@ -304,7 +304,7 @@
 						collapsed ? 'md:ml-0 md:max-w-0 md:pr-0 md:opacity-0' : ''
 					}`}
 				>
-					<span class="block truncate text-sm font-medium leading-tight text-ink-200">
+					<span class="block truncate text-sm leading-tight font-medium text-ink-200">
 						{authState.user?.name}
 					</span>
 					<span class="block truncate text-xs leading-tight text-ink-500">
@@ -338,7 +338,7 @@
 			<button
 				type="button"
 				onclick={() => (settingsOpen = !settingsOpen)}
-				class={`group absolute left-1/2 top-2 hidden size-9 -translate-x-1/2 items-center justify-center rounded-full transition-opacity duration-300 ease-in-out md:flex ${
+				class={`group absolute top-2 left-1/2 hidden size-9 -translate-x-1/2 items-center justify-center rounded-full transition-opacity duration-300 ease-in-out md:flex ${
 					collapsed ? '' : 'md:opacity-0'
 				} ${
 					settingsOpen

@@ -135,7 +135,7 @@
 				class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
 					sleepState.nightShift === 'red'
 						? 'border-lynx-500/60 bg-lynx-500/15 text-lynx-300'
-						: 'border-ink-700/70 bg-ink-900/80 text-ink-300 hover:border-ink-600 hover:text-ink-100'
+						: 'hover:border-ink-600 border-ink-700/70 bg-ink-900/80 text-ink-300 hover:text-ink-100'
 				}`}
 				title="Switch between Midnight Crimson and zero-blue Red-Shift"
 			>
@@ -157,7 +157,7 @@
 					toggleDimmed();
 				}}
 				aria-pressed={sleepState.dimmed}
-				class="inline-flex items-center gap-1.5 rounded-full border border-ink-700/70 bg-ink-900/80 px-3 py-1.5 text-xs font-medium text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100"
+				class="hover:border-ink-600 inline-flex items-center gap-1.5 rounded-full border border-ink-700/70 bg-ink-900/80 px-3 py-1.5 text-xs font-medium text-ink-300 transition-colors hover:text-ink-100"
 				title="Black out screen for a dark bedroom"
 			>
 				<svg
@@ -180,7 +180,7 @@
 			<a
 				href="#about-waves"
 				onclick={(e) => e.stopPropagation()}
-				class="rounded-full border border-ink-700/70 bg-ink-900/80 px-3 py-1.5 text-xs font-medium text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100"
+				class="hover:border-ink-600 rounded-full border border-ink-700/70 bg-ink-900/80 px-3 py-1.5 text-xs font-medium text-ink-300 transition-colors hover:text-ink-100"
 			>
 				About
 			</a>

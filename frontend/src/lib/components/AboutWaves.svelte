@@ -26,8 +26,10 @@
 					<span class="font-medium text-ink-200">Accidental frequency doubling:</span> Applying
 					<span class="font-mono text-ink-300">±beatHz</span> to each ear instead of
 					<span class="font-mono text-ink-300">±beatHz / 2</span>—or full-wave rectifying an LFO (<span
-						class="font-mono text-ink-300">|sin|</span
-					>)—produces
+						class="font-mono text-ink-300"
+					>
+						|sin|
+					</span>)—produces
 					<span class="text-ink-200">2× the advertised frequency</span>, turning a 2 Hz Delta wave
 					into 4 Hz Theta.
 				</li>
@@ -119,8 +121,10 @@
 					<span class="text-ink-200">Signal verification &amp; wave specs</span> above while playing
 					to inspect the live pre-noise Left/Right waveforms, measured FFT carrier frequencies, beat
 					difference (<span class="font-mono text-ink-300">Δf</span>), and exact wave period (<span
-						class="font-mono text-ink-300">T</span
-					>).
+						class="font-mono text-ink-300"
+					>
+						T
+					</span>).
 				</li>
 			</ul>
 		</div>
@@ -134,8 +138,10 @@
 				your phone down. Retinal melanopsin cells (<span class="text-ink-200">ipRGCs</span>) peak
 				near <span class="text-ink-200">480 nm</span> (blue-cyan) and remain sensitive through green
 				(<span class="text-ink-200">500–555 nm</span>), then drop near zero in long-wavelength red (<span
-					class="text-ink-200">&gt;620 nm</span
-				>). Most "night themes" still use pastel reds or warm grays that emit substantial blue
+					class="text-ink-200"
+				>
+					&gt;620 nm
+				</span>). Most "night themes" still use pastel reds or warm grays that emit substantial blue
 				light.
 			</p>
 			<ul class="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-400">
