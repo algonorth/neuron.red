@@ -55,7 +55,7 @@
 		"@capacitor/preferences": "^8.0.1",
 		"@capacitor/splash-screen": "^8.0.2",
 		"@capacitor/status-bar": "^8.0.3",
-		"preline": "^4.2.0"
+		"preline": "^5.1.0"
 	},
 	"imports": {
 		"#lib/*": "./src/lib/*"
