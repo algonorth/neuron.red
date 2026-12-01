@@ -22,9 +22,7 @@
 		{
 			href: '/',
 			label: 'Sleep Waves',
-			paths: [
-				'M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z'
-			]
+			paths: ['M21 14.8A8.7 8.7 0 0 1 9.2 3a8.7 8.7 0 1 0 11.8 11.8Z']
 		}
 	];
 
@@ -107,16 +105,16 @@
 </script>
 
 {#snippet logoMark(/** @type {string} */ cls)}
-	<!-- Same hexagon mark as the favicon (src/lib/assets/favicon.svg). -->
+	<!-- Same crescent moon mark as the favicon (src/lib/assets/favicon.svg). -->
 	<svg viewBox="0 0 24 24" class={cls} aria-hidden="true">
 		<path
-			d="M12 3l7.79 4.5v9L12 21l-7.79-4.5v-9L12 3Z"
+			d="M21 14.8A8.7 8.7 0 0 1 9.2 3a8.7 8.7 0 1 0 11.8 11.8Z"
 			fill="none"
 			stroke="currentColor"
-			stroke-width="1.6"
+			stroke-width="1.75"
+			stroke-linecap="round"
 			stroke-linejoin="round"
 		/>
-		<circle cx="12" cy="12" r="2.6" fill="currentColor" />
 	</svg>
 {/snippet}
 

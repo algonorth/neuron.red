@@ -43,13 +43,13 @@
 
 	<svg viewBox="0 0 24 24" class="mb-4 size-9 text-lynx-500" aria-hidden="true">
 		<path
-			d="M12 3l7.79 4.5v9L12 21l-7.79-4.5v-9L12 3Z"
+			d="M21 14.8A8.7 8.7 0 0 1 9.2 3a8.7 8.7 0 1 0 11.8 11.8Z"
 			fill="none"
 			stroke="currentColor"
-			stroke-width="1.6"
+			stroke-width="1.75"
+			stroke-linecap="round"
 			stroke-linejoin="round"
 		/>
-		<circle cx="12" cy="12" r="2.6" fill="currentColor" />
 	</svg>
 
 	<h1 class="mb-6 text-2xl font-semibold tracking-tight text-ink-100">Log in</h1>

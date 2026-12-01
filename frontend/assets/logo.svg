@@ -1,21 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-	<!-- Placeholder template mark: "the lynx's eye" — amber iris + slit pupil on
-	     the ink-950 field used across the app. Replace this file (and the PNGs
-	     beside it) with real brand art, then run `npm run assets`. -->
-	<defs>
-		<radialGradient id="iris" cx="50%" cy="42%" r="65%">
-			<stop offset="0%" stop-color="#f2b64d"/>
-			<stop offset="55%" stop-color="#e39d2f"/>
-			<stop offset="100%" stop-color="#9a6414"/>
-		</radialGradient>
-	</defs>
-	<!-- eye outline -->
-	<path d="M256 120 C 360 120 432 208 456 256 C 432 304 360 392 256 392 C 152 392 80 304 56 256 C 80 208 152 120 256 120 Z"
-		fill="none" stroke="#e39d2f" stroke-width="26" stroke-linejoin="round"/>
-	<!-- iris -->
-	<circle cx="256" cy="256" r="92" fill="url(#iris)"/>
-	<!-- slit pupil -->
-	<path d="M256 176 C 274 208 274 304 256 336 C 238 304 238 208 256 176 Z" fill="#0a0e16"/>
-	<!-- glint -->
-	<circle cx="288" cy="220" r="16" fill="#f7d9a4"/>
+	<!-- Crescent moon brand mark for neuron.red — matches src/lib/assets/favicon.svg.
+	     Regenerate the PNGs beside this file and run `npm run assets` for Capacitor builds. -->
+	<g transform="translate(51 77) scale(16)">
+		<path
+			d="M21 14.8A8.7 8.7 0 0 1 9.2 3a8.7 8.7 0 1 0 11.8 11.8Z"
+			fill="none"
+			stroke="#e39d2f"
+			stroke-width="1.75"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		/>
+	</g>
 </svg>
