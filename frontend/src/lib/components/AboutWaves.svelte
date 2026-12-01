@@ -140,23 +140,21 @@
 			</p>
 			<ul class="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-400">
 				<li>
-					<span class="font-medium text-ink-200">
-						True zero-blue Red-Shift (<span class="font-mono text-ink-300">B = 00</span>) on by
-						default:
-					</span>
-					Out of the box, <span class="text-ink-200">neuron.red</span> sets every theme token—text,
-					controls, borders, status alerts, the breathing orb canvas, and the live oscilloscope—to
-					strict <span class="font-mono text-ink-300">B = 00</span> long-wavelength red on pure
-					<span class="font-mono text-ink-300">#000000</span> OLED black, cutting blue subpixel emission
-					to zero and using dark zero-light labels on filled buttons.
+					<span class="font-medium text-ink-200">Low-green crimson accent by default:</span>
+					In standard Midnight mode, <span class="text-ink-200">neuron.red</span> uses a deep
+					crimson accent (<span class="font-mono text-ink-300">#cf303a</span>) instead of bright
+					blue or high-luminance gold—keeping green subpixel output down around
+					<span class="text-ink-200">3% linear emission</span> while preserving crisp contrast.
 				</li>
 				<li>
-					<span class="font-medium text-ink-200">Low-green crimson accent in Midnight mode:</span>
-					If you toggle <span class="text-ink-200">Red-Shift</span> off for daytime use, standard
-					dark mode still uses a deep crimson accent (<span class="font-mono text-ink-300"
-						>#cf303a</span
-					>) instead of bright blue or high-luminance gold—keeping green subpixel output down around
-					<span class="text-ink-200">3% linear emission</span> while preserving crisp contrast.
+					<span class="font-medium text-ink-200">
+						True zero-blue Red-Shift (<span class="font-mono text-ink-300">B = 00</span>):
+					</span>
+					Toggle <span class="text-ink-200">Red-Shift</span> on (remembered on your device) to
+					switch every theme token—text, controls, borders, status alerts, the breathing orb canvas,
+					and the live oscilloscope—to strict <span class="font-mono text-ink-300">B = 00</span>
+					long-wavelength red on pure <span class="font-mono text-ink-300">#000000</span> OLED black,
+					cutting blue subpixel emission to zero and using dark zero-light labels on filled buttons.
 				</li>
 				<li>
 					<span class="font-medium text-ink-200">Dark-bedroom veil:</span> Tap

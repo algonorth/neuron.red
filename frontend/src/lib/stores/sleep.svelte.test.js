@@ -47,28 +47,40 @@ describe('sleep store', () => {
 		vi.useRealTimers();
 	});
 
-	it('defaults to Red-Shift night mode on <html> and persists toggling off/on', () => {
+	it('defaults to Red-Shift off on <html> and remembers the last setting', () => {
+		initNightShift();
+		expect(sleepState.nightShift).toBe('midnight');
+		expect(document.documentElement.dataset.nightShift).toBeUndefined();
+		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBeNull();
+
+		toggleNightShift();
+		expect(sleepState.nightShift).toBe('red');
+		expect(document.documentElement.dataset.nightShift).toBe('red');
+		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBe('red');
+
+		// Simulate a fresh page load remembering Red-Shift on.
+		delete document.documentElement.dataset.nightShift;
 		initNightShift();
 		expect(sleepState.nightShift).toBe('red');
 		expect(document.documentElement.dataset.nightShift).toBe('red');
-		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBeNull();
 
 		toggleNightShift();
 		expect(sleepState.nightShift).toBe('midnight');
 		expect(document.documentElement.dataset.nightShift).toBeUndefined();
 		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBe('midnight');
 
-		toggleNightShift();
-		expect(sleepState.nightShift).toBe('red');
-		expect(document.documentElement.dataset.nightShift).toBe('red');
-		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBeNull();
+		// Simulate a fresh page load remembering Red-Shift off.
+		document.documentElement.dataset.nightShift = 'red';
+		initNightShift();
+		expect(sleepState.nightShift).toBe('midnight');
+		expect(document.documentElement.dataset.nightShift).toBeUndefined();
 
+		setNightShift('red');
+		expect(sleepState.nightShift).toBe('red');
+		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBe('red');
 		setNightShift('midnight');
 		expect(sleepState.nightShift).toBe('midnight');
 		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBe('midnight');
-		setNightShift('red');
-		expect(sleepState.nightShift).toBe('red');
-		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBeNull();
 	});
 
 	it('switches bands, presets, and entrainment modes and updates the engine', () => {

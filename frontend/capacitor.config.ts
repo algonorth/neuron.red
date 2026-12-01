@@ -11,13 +11,13 @@ const config: CapacitorConfig = {
 			// never a flash of wrong state. On Android 12+ the *launch*
 			// splash is the system icon splash; this governs how it lingers.
 			launchAutoHide: false,
-			backgroundColor: '#000000',
+			backgroundColor: '#0a0e16',
 			showSpinner: false
 		},
 		StatusBar: {
 			overlaysWebView: false,
 			style: 'DARK',
-			backgroundColor: '#000000'
+			backgroundColor: '#0a0e16'
 		}
 	}
 };

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark" data-night-shift="red">
+<html lang="en" class="dark">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -10,7 +10,7 @@
 			content="Research-grade binaural beats and isochronic tones synthesized live in Web Audio, with a live FFT oscilloscope and a true zero-blue (B = 00) Red-Shift bedroom interface."
 		/>
 		<link rel="canonical" href="https://neuron.red/" />
-		<meta name="theme-color" content="#000000" />
+		<meta name="theme-color" content="#0a0e16" />
 
 		<!-- Open Graph (X, Discord, Slack, iMessage, LinkedIn, Bluesky, Facebook) -->
 		<meta property="og:type" content="website" />
@@ -44,7 +44,7 @@
 			content="neuron.red Sleep Wave Studio — Research-grade sleep waves with a 3.0 Hz Delta breathing orb and zero-blue B = 00 Red-Shift interface"
 		/>
 		<script>
-			// Apply saved theme & red-shift night mode before first paint (Red-Shift is on by default).
+			// Apply saved theme & red-shift night mode before first paint (Red-Shift is off by default).
 			try {
 				var t = localStorage.getItem('theme');
 				if (
@@ -52,13 +52,13 @@
 					(t === 'system' && matchMedia('(prefers-color-scheme: light)').matches)
 				)
 					document.documentElement.classList.remove('dark');
-				if (localStorage.getItem('night-shift') === 'midnight')
-					delete document.documentElement.dataset.nightShift;
+				if (localStorage.getItem('night-shift') === 'red')
+					document.documentElement.dataset.nightShift = 'red';
 			} catch (e) {}
 		</script>
 		<style>
 			html {
-				background-color: var(--color-ink-950, #000000);
+				background-color: var(--color-ink-950, #0a0e16);
 				color-scheme: dark;
 			}
 			html:not(.dark) {
