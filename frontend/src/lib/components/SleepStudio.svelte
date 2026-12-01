@@ -1,5 +1,6 @@
 <script>
 	import { onDestroy } from 'svelte';
+	import { fade } from 'svelte/transition';
 	import {
 		BRAINWAVE_BANDS,
 		MAX_BEAT_HZ,
@@ -61,12 +62,6 @@
 		}
 	}
 
-	function handleSurfaceWake() {
-		if (sleepState.dimmed) {
-			wakeScreen();
-		}
-	}
-
 	onDestroy(() => {
 		// Leave audio running across in-app route transitions, only ensure
 		// sleep veil doesn't get stranded if the user leaves this page.
@@ -76,10 +71,23 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
+{#if sleepState.dimmed}
+	<button
+		type="button"
+		transition:fade={{ duration: 350 }}
+		onclick={wakeScreen}
+		class="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-[#000000] px-6 text-center focus:outline-none"
+		aria-label="Screen dimmed. Tap anywhere or press Escape to brighten."
+	>
+		<span class="text-xs tracking-wide text-ink-500/75 select-none">
+			Screen dimmed · Tap anywhere to brighten
+		</span>
+	</button>
+{/if}
+
 <div
 	class="relative flex min-h-full flex-col px-4 pt-5 pb-12 sm:px-6 md:pt-8"
-	onclick={handleSurfaceWake}
-	role="presentation"
+	inert={sleepState.dimmed}
 >
 	{#if authState.user}
 		<AccountMenu />
@@ -87,9 +95,7 @@
 
 	<!-- Quiet top utility bar -->
 	<header
-		class={`mx-auto flex w-full max-w-2xl items-center justify-between gap-3 transition-opacity duration-700 ${
-			sleepState.dimmed ? 'pointer-events-none opacity-15' : 'opacity-100'
-		} ${authState.user ? 'md:pr-12' : ''}`}
+		class={`mx-auto flex w-full max-w-2xl items-center justify-between gap-3 ${authState.user ? 'md:pr-12' : ''}`}
 	>
 		<div class="flex items-center gap-2.5">
 			<span
@@ -152,7 +158,7 @@
 				}}
 				aria-pressed={sleepState.dimmed}
 				class="inline-flex items-center gap-1.5 rounded-full border border-ink-700/70 bg-ink-900/80 px-3 py-1.5 text-xs font-medium text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100"
-				title="Dim surrounding controls for a dark bedroom"
+				title="Black out screen for a dark bedroom"
 			>
 				<svg
 					viewBox="0 0 24 24"
@@ -192,45 +198,37 @@
 	</header>
 
 	<div class="mx-auto mt-4 flex w-full max-w-2xl flex-1 flex-col items-center">
-		<!-- Breathing orb hero (stays visible even in dimmed mode) -->
+		<!-- Breathing orb hero -->
 		<section
 			class="flex w-full flex-col items-center py-2"
 			aria-label="Playback and breathing guide"
 		>
-			<div onclick={(e) => e.stopPropagation()} role="presentation">
-				<BreathingOrb
-					playing={sleepState.playing}
-					beatHz={sleepState.beatHz}
-					nightShift={sleepState.nightShift}
-					dimmed={sleepState.dimmed}
-					timerMinutes={sleepState.timerMinutes}
-					remainingSec={sleepState.remainingSec}
-					fadingOut={sleepState.fadingOut}
-					onToggle={() => void togglePlayback()}
-				/>
-			</div>
+			<BreathingOrb
+				playing={sleepState.playing}
+				beatHz={sleepState.beatHz}
+				nightShift={sleepState.nightShift}
+				dimmed={sleepState.dimmed}
+				timerMinutes={sleepState.timerMinutes}
+				remainingSec={sleepState.remainingSec}
+				fadingOut={sleepState.fadingOut}
+				onToggle={() => void togglePlayback()}
+			/>
 
-			{#if sleepState.dimmed}
-				<p class="mt-2 text-xs tracking-wide text-ink-500">
-					Screen dimmed · Tap anywhere to brighten
-				</p>
-			{:else}
-				<p class="mt-1 text-center text-xs text-ink-400">
-					{#if sleepState.mode === 'binaural'}
-						<span class="tabular-nums">L {formatChannelHz(stereo.leftHz)} Hz</span>
-						<span class="mx-1.5 text-ink-700">·</span>
-						<span class="tabular-nums">R {formatChannelHz(stereo.rightHz)} Hz</span>
-						<span class="mx-1.5 text-ink-700">·</span>
-						<span>Stereo headphones</span>
-					{:else}
-						<span class="tabular-nums">{sleepState.carrierHz} Hz</span>
-						<span>pulsed at</span>
-						<span class="tabular-nums">{sleepState.beatHz.toFixed(1)} Hz</span>
-						<span class="mx-1.5 text-ink-700">·</span>
-						<span>Speakers or headphones</span>
-					{/if}
-				</p>
-			{/if}
+			<p class="mt-1 text-center text-xs text-ink-400">
+				{#if sleepState.mode === 'binaural'}
+					<span class="tabular-nums">L {formatChannelHz(stereo.leftHz)} Hz</span>
+					<span class="mx-1.5 text-ink-700">·</span>
+					<span class="tabular-nums">R {formatChannelHz(stereo.rightHz)} Hz</span>
+					<span class="mx-1.5 text-ink-700">·</span>
+					<span>Stereo headphones</span>
+				{:else}
+					<span class="tabular-nums">{sleepState.carrierHz} Hz</span>
+					<span>pulsed at</span>
+					<span class="tabular-nums">{sleepState.beatHz.toFixed(1)} Hz</span>
+					<span class="mx-1.5 text-ink-700">·</span>
+					<span>Speakers or headphones</span>
+				{/if}
+			</p>
 
 			{#if sleepState.audioError}
 				<p
@@ -242,12 +240,8 @@
 			{/if}
 		</section>
 
-		<!-- Main controls (gently dimmed in Sleep Veil mode) -->
-		<div
-			class={`mt-4 w-full space-y-5 transition-opacity duration-700 ${
-				sleepState.dimmed ? 'pointer-events-none opacity-15' : 'opacity-100'
-			}`}
-		>
+		<!-- Main controls -->
+		<div class="mt-4 w-full space-y-5">
 			<!-- Delivery mode toggle: Binaural vs Isochronic -->
 			<div
 				class="mx-auto grid max-w-md grid-cols-2 gap-1.5 rounded-2xl border border-ink-800 bg-ink-900/90 p-1.5"

@@ -72,6 +72,12 @@
 		/** @param {number} now */
 		function draw(now) {
 			if (!el || !ctx) return;
+			if (dimmed) {
+				if (!reducedMotion) {
+					rafId = requestAnimationFrame(draw);
+				}
+				return;
+			}
 			const dpr = Math.min(window.devicePixelRatio || 1, 2);
 			const size = el.clientWidth || 300;
 			const targetPx = Math.round(size * dpr);

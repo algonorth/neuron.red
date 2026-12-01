@@ -13,9 +13,9 @@
 - **All Four Brainwave Bands + Curated Sleep Presets:** Delta (`0.5–4.0 Hz`, plus manual sub-delta down to `0.1 Hz`), Theta (`4.0–8.0 Hz`), Alpha (`8.0–13.0 Hz`), and Beta (`13.0–30.0 Hz`) with live sliders for beat frequency (`0.1–30.0 Hz`), carrier pitch (`100–500 Hz`, highlighting the 200–500 Hz optimal binaural window), perceptual master volume, and an optional seamless brown-noise floor.
 - **Live Signal Verification & Oscilloscope:** Expandable real-time inspector tapped directly off the pre-noise stereo wave bus via dual 16384-point `AnalyserNode`s, displaying live L/R waveforms, measured FFT carrier frequencies, exact beat difference (`Δf`), wave period (`T` in ms), and study notes.
 - **Bedroom-First UX:**
-  - **Red-Shift Night Mode:** One-tap toggle switches the entire app to obsidian + deep ember/crimson (`data-night-shift="red"`, restored pre-paint) to eliminate blue light in a dark bedroom.
+  - **Red-Shift Night Mode (On by Default):** Opens straight into true zero-blue (`B = 00`) long-wavelength red on pure `#000000` OLED black (`data-night-shift="red"`, pre-painted before hydration) to protect melatonin in a dark bedroom, with a one-tap toggle to Midnight Crimson.
   - **Breathing Orb Visualizer:** Soft concentric rings paced to a band-tuned inhale/exhale cycle (`prefers-reduced-motion` aware).
-  - **Dim Screen Veil:** Fades surrounding controls to low opacity; tap anywhere (or press `Esc`) to brighten.
+  - **Dim Screen Veil:** Blacks out the entire interface on pure `#000000` OLED black, showing only a faint tap-anywhere cue (or press `Esc`) to brighten.
   - **Sleep Timer up to 8 Hours:** `∞ Off`, `15m`, `30m`, `45m`, `1h`, `1.5h`, `2h`, `3h`, `4h`, `6h`, and `8h` with a gentle 30-second fade-out before stopping, plus optional Screen Wake Lock and lock-screen Media Session controls.
 - **Full-Stack Auth & Native Ready:** Guest-friendly out of the box (no account required to listen), backed by a complete headless Laravel 13 Sanctum/Fortify API (login, 2FA/TOTP, recovery codes, sessions, profiles) and Capacitor mobile wrappers (`red.neuron.app`).
 

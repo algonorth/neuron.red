@@ -47,19 +47,27 @@ describe('sleep store', () => {
 		vi.useRealTimers();
 	});
 
-	it('toggles Red-Shift night mode on <html> and persists preference', () => {
-		setNightShift('midnight');
+	it('defaults to Red-Shift night mode on <html> and persists toggling off/on', () => {
 		initNightShift();
-		expect(document.documentElement.dataset.nightShift).toBeUndefined();
-
-		toggleNightShift();
 		expect(sleepState.nightShift).toBe('red');
 		expect(document.documentElement.dataset.nightShift).toBe('red');
-		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBe('red');
+		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBeNull();
 
 		toggleNightShift();
 		expect(sleepState.nightShift).toBe('midnight');
 		expect(document.documentElement.dataset.nightShift).toBeUndefined();
+		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBe('midnight');
+
+		toggleNightShift();
+		expect(sleepState.nightShift).toBe('red');
+		expect(document.documentElement.dataset.nightShift).toBe('red');
+		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBeNull();
+
+		setNightShift('midnight');
+		expect(sleepState.nightShift).toBe('midnight');
+		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBe('midnight');
+		setNightShift('red');
+		expect(sleepState.nightShift).toBe('red');
 		expect(localStorage.getItem(NIGHT_SHIFT_KEY)).toBeNull();
 	});
 

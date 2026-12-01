@@ -67,11 +67,11 @@ function readStoredSettings() {
 
 /** @returns {NightShiftMode} */
 function readStoredNightShift() {
-	if (typeof localStorage === 'undefined') return 'midnight';
+	if (typeof localStorage === 'undefined') return 'red';
 	try {
-		return localStorage.getItem(NIGHT_SHIFT_KEY) === 'red' ? 'red' : 'midnight';
+		return localStorage.getItem(NIGHT_SHIFT_KEY) === 'midnight' ? 'midnight' : 'red';
 	} catch {
-		return 'midnight';
+		return 'red';
 	}
 }
 
@@ -259,10 +259,10 @@ export function initNightShift() {
 
 /** @param {NightShiftMode} mode */
 export function setNightShift(mode) {
-	sleepState.nightShift = mode === 'red' ? 'red' : 'midnight';
+	sleepState.nightShift = mode === 'midnight' ? 'midnight' : 'red';
 	try {
-		if (sleepState.nightShift === 'red') {
-			localStorage.setItem(NIGHT_SHIFT_KEY, 'red');
+		if (sleepState.nightShift === 'midnight') {
+			localStorage.setItem(NIGHT_SHIFT_KEY, 'midnight');
 		} else {
 			localStorage.removeItem(NIGHT_SHIFT_KEY);
 		}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-night-shift="red">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -10,7 +10,7 @@
 			content="Research-grade binaural beats and isochronic tones synthesized live in the browser with a zero-blue-light Red-Shift sleep interface."
 		/>
 		<script>
-			// Apply saved theme & red-shift night mode before first paint.
+			// Apply saved theme & red-shift night mode before first paint (Red-Shift is on by default).
 			try {
 				var t = localStorage.getItem('theme');
 				if (
@@ -18,8 +18,8 @@
 					(t === 'system' && matchMedia('(prefers-color-scheme: light)').matches)
 				)
 					document.documentElement.classList.remove('dark');
-				if (localStorage.getItem('night-shift') === 'red')
-					document.documentElement.dataset.nightShift = 'red';
+				if (localStorage.getItem('night-shift') === 'midnight')
+					delete document.documentElement.dataset.nightShift;
 			} catch (e) {}
 		</script>
 		<style>
