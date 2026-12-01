@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => env('APP_URL', 'http://localhost:8180'),
 
     /*
     |--------------------------------------------------------------------------
@@ -123,5 +123,5 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
-    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5174'),
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5180'),
 ];

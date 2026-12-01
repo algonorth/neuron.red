@@ -335,7 +335,10 @@ export function setEntrainmentMode(mode) {
 /** @param {BrainwaveBandId} bandId */
 export function selectBand(bandId) {
 	const band = getBandById(bandId);
-	const matchingPreset = WAVE_PRESETS.find((p) => p.band === band.id) ?? null;
+	const matchingPreset =
+		WAVE_PRESETS.find((p) => p.band === band.id && p.beatHz === band.defaultHz) ??
+		WAVE_PRESETS.find((p) => p.band === band.id) ??
+		null;
 	sleepState.beatHz = matchingPreset ? matchingPreset.beatHz : band.defaultHz;
 	sleepState.carrierHz = matchingPreset ? matchingPreset.carrierHz : band.defaultCarrierHz;
 	sleepState.activePresetId = matchingPreset ? matchingPreset.id : null;

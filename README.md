@@ -25,9 +25,9 @@
 
 | Preset | Band | Beat Hz | Wave Period (`T`) | Carrier | Reference |
 | --- | --- | --- | --- | --- | --- |
-| **Clinical Delta** | Delta (`δ`) | `3.0 Hz` | `333.3 ms` | `250 Hz` (`248.5 / 251.5`) | Jirakittayakorn & Wongsawat (2018), *Frontiers in Human Neuroscience* |
 | **Slow-Wave N3** | Delta (`δ`) | `1.0 Hz` | `1000.0 ms` | `200 Hz` (`199.5 / 200.5`) | AASM Stage N3 Slow-Wave Sleep (`0.5–2.0 Hz`) |
 | **Deep Delta** | Delta (`δ`) | `2.0 Hz` | `500.0 ms` | `220 Hz` (`219.0 / 221.0`) | AASM Stage N3 upper boundary (`2.0 Hz`) |
+| **Clinical Delta** | Delta (`δ`) | `3.0 Hz` | `333.3 ms` | `250 Hz` (`248.5 / 251.5`) | Jirakittayakorn & Wongsawat (2018), *Frontiers in Human Neuroscience* |
 | **N1 Theta Drift** | Theta (`θ`) | `6.0 Hz` | `166.7 ms` | `250 Hz` (`247.0 / 253.0`) | AASM Stage N1 light-sleep transition (`4–7 Hz`) |
 | **Alpha Unwind** | Alpha (`α`) | `10.0 Hz` | `100.0 ms` | `250 Hz` (`245.0 / 255.0`) | AASM relaxed eyes-closed wakefulness (`8–13 Hz`) |
 | **Low Beta Focus** | Beta (`β`) | `15.0 Hz` | `66.7 ms` | `300 Hz` (`292.5 / 307.5`) | Oster (1973); Perrott & Nelson (1969) (`200–500 Hz` optimal carrier window) |
@@ -54,7 +54,7 @@ Requirements: **Node 22+** (see `frontend/.nvmrc`). Docker is only needed if you
 ```sh
 cd frontend
 npm install
-npm run dev       # SPA at http://localhost:5174
+npm run dev       # SPA at http://localhost:5180
 ```
 
 ### Full stack (with accounts & API backend)
@@ -63,16 +63,16 @@ npm run dev       # SPA at http://localhost:5174
 # Backend — first run
 cd backend
 composer setup                    # .env, key, migrations, storage link
-./vendor/bin/sail up -d           # API at http://localhost, Postgres at :5432
+./vendor/bin/sail up -d           # API at http://localhost:8180, Postgres at :5480
 ./vendor/bin/sail artisan db:seed # seeded dev users (test@example.com / password)
 
 # Frontend
 cd ../frontend
 npm install
-npm run dev                       # SPA pinned to http://localhost:5174
+npm run dev                       # SPA pinned to http://localhost:5180
 ```
 
-The dev server is pinned to port **5174** (`strictPort` in `vite.config.ts`) so Sanctum cookie auth and CORS match `backend/.env`.
+The dev server is pinned to port **5180** (`strictPort` in `vite.config.ts`) so Sanctum cookie auth and CORS match `backend/.env`.
 
 ### Checks & Tests
 

@@ -6,7 +6,7 @@ import { svelteTesting } from '@testing-library/svelte/vite';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
 // A production build without VITE_API_BASE would silently ship pointing at
-// http://localhost (see src/lib/api.js). Fail the build instead; the escape
+// http://localhost:8180 (see src/lib/api.js). Fail the build instead; the escape
 // hatch is deliberately not VITE_-prefixed so it can't leak into the bundle
 // and must be an intentional, build-time-only choice. The throw lives in
 // buildStart (not config load) because `svelte-kit sync` also resolves this
@@ -21,7 +21,7 @@ function requireApiBase(command: string, mode: string): Plugin {
 			if (!apiBase && process.env.ALLOW_DEFAULT_API_BASE !== '1') {
 				throw new Error(
 					'Production build without VITE_API_BASE — the app would ship pointing at ' +
-						'http://localhost. Set VITE_API_BASE to the deployed API origin (in frontend/.env ' +
+						'http://localhost:8180. Set VITE_API_BASE to the deployed API origin (in frontend/.env ' +
 						'or the environment), or set ALLOW_DEFAULT_API_BASE=1 to build with the dev default ' +
 						'on purpose (e.g. CI packaging checks).'
 				);
@@ -35,7 +35,7 @@ export default defineConfig(({ command, mode }) => ({
 		// The backend pins this origin (SANCTUM_STATEFUL_DOMAINS in .env and
 		// allowed_origins in config/cors.php) — fail loudly if the port is
 		// taken instead of drifting to another one and breaking cookie auth.
-		port: 5174,
+		port: 5180,
 		strictPort: true
 	},
 	plugins: [

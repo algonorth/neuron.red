@@ -11,18 +11,18 @@ Two independent apps, no shared root tooling:
 
 ## Dev environment & commands
 
-Host is WSL2 (Ubuntu) with Docker Desktop; the repo lives on the Linux filesystem. **There is no PHP on the host.** The backend runs in Sail containers (`backend-laravel.test-1`, `backend-pgsql-1`), usually already up. Run all PHP/artisan/composer commands through Docker:
+Host is WSL2 (Ubuntu) with Docker Desktop; the repo lives on the Linux filesystem. **There is no PHP on the host.** The backend runs in Sail containers (`neuron-laravel.test-1`, `neuron-pgsql-1`), usually already up. Run all PHP/artisan/composer commands through Docker:
 
 ```sh
-docker exec backend-laravel.test-1 php artisan test                      # all tests
-docker exec backend-laravel.test-1 php artisan test --filter=SomeTest    # single test
-docker exec backend-laravel.test-1 php artisan migrate
-docker exec backend-laravel.test-1 ./vendor/bin/pint                     # PHP formatter
+docker exec neuron-laravel.test-1 php artisan test                      # all tests
+docker exec neuron-laravel.test-1 php artisan test --filter=SomeTest    # single test
+docker exec neuron-laravel.test-1 php artisan migrate
+docker exec neuron-laravel.test-1 ./vendor/bin/pint                     # PHP formatter
 ```
 
 Equivalently, from `backend/`: `./vendor/bin/sail artisan ...` (the user's shell also has a `sail` alias). After changing `backend/.env`, restart the containers (`sail down && sail up -d`) — Sail bakes env values in at start.
 
-The backend serves at `http://localhost` (port 80). Database is Postgres (`DB_HOST=pgsql` inside the Docker network, forwarded to host port 5432). Seeded test user: `test@example.com` / `password` (the dev DB copy's password may have drifted from the seeded value — don't rely on it for automation).
+The backend serves at `http://localhost:8180` (`APP_PORT=8180`). Database is Postgres (`DB_HOST=pgsql` inside the Docker network, forwarded to host `127.0.0.1:5480`). Ports stay separate from `rusti.red` (`80`/`5432`/`5174`) and `calico.red` (`8190`/`5490`/`5190`). Seeded test user: `test@example.com` / `password` (the dev DB copy's password may have drifted from the seeded value — don't rely on it for automation).
 
 **Persistent E2E user** for browser automation and API smoke tests: `planetcheck@example.com` (handle `planetcheck`, profile at `/@planetcheck`) — **password lives in `CLAUDE.local.md`** at the repo root (untracked; see .gitignore). It lives in the dev database — **do not delete it**; if the account or the local file is ever missing, re-register once via `POST /api/register` and record the new password in `CLAUDE.local.md`. Headless-browser testing works on this machine via `playwright-core` + the chromium build cached in `~/.cache/ms-playwright/` (WebGL needs `--use-angle=swiftshader --enable-unsafe-swiftshader`; the missing system libs can be fetched rootlessly with `apt-get download` + `dpkg -x` and `LD_LIBRARY_PATH`).
 
@@ -31,7 +31,7 @@ Usual workflow: `sail up -d` from `backend/`, then `npm run dev` from `frontend/
 Frontend (run on host, from `frontend/`):
 
 ```sh
-npm run dev                  # dev server; must end up on port 5174 (see below)
+npm run dev                  # dev server; must end up on port 5180 (see below)
 npm run check                # svelte-check / typecheck (kept at 0 errors — CI gates it)
 npm run lint                 # prettier --check + eslint (also gating)
 npm test                     # vitest (jsdom + testing-library)
@@ -40,7 +40,7 @@ npm run build                # static build into build/ (what Capacitor packages
 npm run assets               # regenerate native icons/splash from assets/ sources
 ```
 
-The port matters: the dev server is pinned to 5174 (`server.strictPort` in `vite.config.ts`) because the backend pins the same origin in `.env` — `SANCTUM_STATEFUL_DOMAINS`, `FRONTEND_URL`, and `CORS_ALLOWED_ORIGINS` (the latter is optional in dev: `config/cors.php` defaults to `http://localhost:5174` when unset). A frontend on any other port fails cookie auth (CORS / 419 / 401); if the port must change, update those env values and restart Sail. In production all frontend-origin config is env-driven — no source edits; the frontend's API origin is likewise `VITE_API_BASE` (see `frontend/.env.example`), defaulting to `http://localhost` for dev. **Production builds fail if `VITE_API_BASE` is unset** (guard in `vite.config.ts`); `ALLOW_DEFAULT_API_BASE=1` bypasses it for CI and emulator builds only.
+The port matters: the dev server is pinned to 5180 (`server.strictPort` in `vite.config.ts`) because the backend pins the same origin in `.env` — `SANCTUM_STATEFUL_DOMAINS`, `FRONTEND_URL`, and `CORS_ALLOWED_ORIGINS` (the latter is optional in dev: `config/cors.php` defaults to `http://localhost:5180` when unset). A frontend on any other port fails cookie auth (CORS / 419 / 401); if the port must change, update those env values and restart Sail. In production all frontend-origin config is env-driven — no source edits; the frontend's API origin is likewise `VITE_API_BASE` (see `frontend/.env.example`), defaulting to `http://localhost:8180` for dev. **Production builds fail if `VITE_API_BASE` is unset** (guard in `vite.config.ts`); `ALLOW_DEFAULT_API_BASE=1` bypasses it for CI and emulator builds only.
 
 There is no `svelte.config.js` (SvelteKit 3 no longer supports one): all SvelteKit options (adapter-static + `fallback: 'index.html'`, forced runes mode) are top-level options of the `sveltekit()` call in `vite.config.ts`. `tsconfig.json` extends the generated `$app/tsconfig` (which supplies `allowJs`/`checkJs`) and declares its own `include`. App code imports from `src/lib` via the `#lib/*` Node subpath import declared in `package.json` `imports` — SvelteKit 3 removed the `$lib` alias.
 
@@ -50,7 +50,7 @@ Mobile builds (after `npm run build`):
 npx cap sync android && npx cap open android   # then run from Android Studio
 ```
 
-The Android emulator reaches the backend via `http://10.0.2.2:80` (alias for host localhost); the iOS simulator uses `http://localhost` directly — both handled in `src/lib/api.js`.
+The Android emulator reaches the backend via `http://10.0.2.2:8180` (alias for host localhost); the iOS simulator uses `http://localhost:8180` directly — both handled in `src/lib/api.js`.
 
 ## Architecture
 
@@ -78,7 +78,7 @@ The core design (see memory of past sessions and comments in `backend/routes/api
 ### Frontend
 
 - Pure SPA: `ssr = false` in `src/routes/+layout.js`; adapter-static with `fallback: 'index.html'` (required by Capacitor) and forced runes mode are both configured in `vite.config.ts`.
-- `src/lib/api.js` is the **single** API client — every endpoint call lives here. It branches on `Capacitor.isNativePlatform()`: web uses `credentials: 'include'` + `X-XSRF-TOKEN` (fetching `/sanctum/csrf-cookie` first for guest POSTs); native uses a bearer token persisted through the async adapter in `src/lib/tokenStorage.js` (`@capacitor/preferences`, which is native storage on device). API base is `http://localhost` on web and `http://10.0.2.2` on the Android emulator. Add new endpoints as functions in this file, not as inline fetches in components.
+- `src/lib/api.js` is the **single** API client — every endpoint call lives here. It branches on `Capacitor.isNativePlatform()`: web uses `credentials: 'include'` + `X-XSRF-TOKEN` (fetching `/sanctum/csrf-cookie` first for guest POSTs); native uses a bearer token persisted through the async adapter in `src/lib/tokenStorage.js` (`@capacitor/preferences`, which is native storage on device). API base is `http://localhost:8180` on web and `http://10.0.2.2:8180` on the Android emulator. Add new endpoints as functions in this file, not as inline fetches in components.
 - Auth state is a runes store (`src/lib/stores/auth.svelte.js`, `$state({ user, loaded })`), resolved by `fetchCurrentUser()` inside the root `+layout.js` `load()` — deliberately not `onMount` — so the tree never paints with stale auth state. `+layout.svelte` switches between the logged-in `AppShell` and bare guest pages based on `authState.user`.
 - Styling is Tailwind 4 CSS-first — there is no `tailwind.config.js`; configuration lives in `src/app.css` (`@import 'tailwindcss'`, `@plugin '@tailwindcss/forms'`, Preline's variants + `@source` for its JS). Theming is class-based via `@custom-variant dark`: Dark (Dusk) is the default (`class="dark"` on `<html>` in `src/app.html`); users pick Light / Dark / System under Appearance on Account settings (`/profile`, `ThemePicker.svelte` → `src/lib/theme.svelte.js`, stored in localStorage `theme`, applied pre-paint by the inline script in `app.html`). Light (Paper) remaps the `ink-*` / `lynx-*` scale under `:root:not(.dark)` in `app.css` per Maquette's roles, so components stay single-theme — style with the scale plus the semantic `link`, `link-hover` and `field` tokens, and reach for `dark:` only where a role differs in shape, not color.
 - Preline's JS is loaded client-side only via `src/hooks.client.js` → `src/lib/client/init.js`, and its components need `window.HSStaticMethods?.autoInit()` after mount and after each navigation (already wired in `+layout.svelte`); new interactive Preline components rely on this.

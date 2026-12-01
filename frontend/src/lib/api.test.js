@@ -37,11 +37,11 @@ describe('resolveApiBase', () => {
 
 	it('routes the Android emulator to the host via 10.0.2.2', () => {
 		capacitor.platform = 'android';
-		expect(resolveApiBase()).toBe('http://10.0.2.2:80');
+		expect(resolveApiBase()).toBe('http://10.0.2.2:8180');
 	});
 
 	it('defaults to the Sail backend on web', () => {
-		expect(resolveApiBase()).toBe('http://localhost');
+		expect(resolveApiBase()).toBe('http://localhost:8180');
 	});
 });
 

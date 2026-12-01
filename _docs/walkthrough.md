@@ -61,19 +61,19 @@ Revocation is consistently aggressive: password change ([PasswordController.php]
 
 ### Tests
 
-90+ feature tests in [tests/Feature/](../backend/tests/Feature) covering the whole auth surface on both transports (session and token paths), plus avatars, registration, CSRF behavior, the `/api/user` contract shape, trusted proxies, and the maintenance schedule. Run via `docker exec backend-laravel.test-1 php artisan test` — **there's no PHP on the host**, everything goes through the Sail container.
+90+ feature tests in [tests/Feature/](../backend/tests/Feature) covering the whole auth surface on both transports (session and token paths), plus avatars, registration, CSRF behavior, the `/api/user` contract shape, trusted proxies, and the maintenance schedule. Run via `docker exec neuron-laravel.test-1 php artisan test` — **there's no PHP on the host**, everything goes through the Sail container.
 
 ## Frontend
 
 ### Build & config
 
-Everything lives in [vite.config.ts](../frontend/vite.config.ts) — there is **no `svelte.config.js`** (SvelteKit 3 no longer supports one). Three decisions in it: port **5174 with `strictPort`** (the backend's `SANCTUM_STATEFUL_DOMAINS`/CORS pin this exact origin — a different port breaks cookie auth with 419/401s, so it fails loudly instead of drifting), forced runes mode, and adapter-static with `fallback: 'index.html'` (Capacitor packages `build/` and needs the SPA fallback). SSR is off globally in [+layout.js](../frontend/src/routes/+layout.js).
+Everything lives in [vite.config.ts](../frontend/vite.config.ts) — there is **no `svelte.config.js`** (SvelteKit 3 no longer supports one). Three decisions in it: port **5180 with `strictPort`** (the backend's `SANCTUM_STATEFUL_DOMAINS`/CORS pin this exact origin — a different port breaks cookie auth with 419/401s, so it fails loudly instead of drifting), forced runes mode, and adapter-static with `fallback: 'index.html'` (Capacitor packages `build/` and needs the SPA fallback). SSR is off globally in [+layout.js](../frontend/src/routes/+layout.js).
 
 ### The API client — the other half of the dual-transport design
 
 [src/lib/api.js](../frontend/src/lib/api.js) is the **single** API client; every endpoint is a function here, never an inline fetch in a component. Its structure mirrors the backend exactly:
 
-- `resolveApiBase()`: `VITE_API_BASE` env override → `http://10.0.2.2:80` on the Android emulator (alias for host localhost) → `http://localhost`.
+- `resolveApiBase()`: `VITE_API_BASE` env override → `http://10.0.2.2:8180` on the Android emulator (alias for host localhost) → `http://localhost:8180`.
 - `guestFetch()` for unauthenticated POSTs: on web it first hits `/sanctum/csrf-cookie`, then sends `credentials: 'include'` + `X-XSRF-TOKEN` read from the cookie; native skips all that and just POSTs JSON.
 - `apiFetch()` for authenticated calls: native attaches `Authorization: Bearer` from the async adapter in [tokenStorage.js](../frontend/src/lib/tokenStorage.js) (`@capacitor/preferences` — native storage on device); web attaches cookies + CSRF token on mutating methods.
 - `login()` returns `{twoFactor, challenge}` when the backend says a challenge is needed; `twoFactorChallenge()` echoes the challenge token back on native. Token storage/cleanup happens in `login`/`register`/`logout`/`deleteAccount`.
@@ -103,6 +103,6 @@ Tailwind 4, CSS-first: no `tailwind.config.js`; everything is in [app.css](../fr
 
 ## Things to know before shipping
 
-Deliberate local-dev shortcuts, all flagged in code/CLAUDE.md: plain HTTP everywhere (production needs HTTPS + updated `SANCTUM_STATEFUL_DOMAINS`, `SESSION_DOMAIN`, `CORS_ALLOWED_ORIGINS` — cookie auth is picky); [capacitor.config.ts](../frontend/capacitor.config.ts) still says `com.example.helloworld` (see [RENAMING.md](RENAMING.md)). All origin config is env-driven — [config/cors.php](../backend/config/cors.php) defaults to `http://localhost:5174` when `CORS_ALLOWED_ORIGINS` is unset, and the frontend's origin is `VITE_API_BASE`, so production needs env changes only, no source edits.
+Deliberate local-dev shortcuts, all flagged in code/CLAUDE.md: plain HTTP everywhere (production needs HTTPS + updated `SANCTUM_STATEFUL_DOMAINS`, `SESSION_DOMAIN`, `CORS_ALLOWED_ORIGINS` — cookie auth is picky); [capacitor.config.ts](../frontend/capacitor.config.ts) still says `com.example.helloworld` (see [RENAMING.md](RENAMING.md)). All origin config is env-driven — [config/cors.php](../backend/config/cors.php) defaults to `http://localhost:5180` when `CORS_ALLOWED_ORIGINS` is unset, and the frontend's origin is `VITE_API_BASE`, so production needs env changes only, no source edits.
 
-The two invariants most likely to bite you if forgotten: **port 5174 is load-bearing** on both sides of the stack, and **restart Sail after editing `backend/.env`** (env values are baked in at container start).
+The two invariants most likely to bite you if forgotten: **port 5180 is load-bearing** on both sides of the stack, and **restart Sail after editing `backend/.env`** (env values are baked in at container start).

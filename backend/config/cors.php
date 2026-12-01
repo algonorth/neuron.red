@@ -23,7 +23,7 @@ return [
     // the default keeps zero-config local dev on the pinned Vite port.
     'allowed_origins' => array_values(array_filter(array_map(
         'trim',
-        explode(',', (string) env('CORS_ALLOWED_ORIGINS', 'http://localhost:5174')),
+        explode(',', (string) env('CORS_ALLOWED_ORIGINS', 'http://localhost:5180')),
     ))),
 
     'allowed_origins_patterns' => [],

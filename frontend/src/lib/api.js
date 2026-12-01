@@ -43,11 +43,12 @@ function getCookie(name) {
 export function resolveApiBase() {
 	// Build-time override for production/staging builds — set VITE_API_BASE
 	// in frontend/.env (see .env.example). Unset in dev, where the defaults
-	// below match the Sail backend on http://localhost.
+	// below match the Sail backend on http://localhost:8180 (APP_PORT,
+	// separate from rusti.red on :80 and calico.red on :8190).
 	if (import.meta.env.VITE_API_BASE) return import.meta.env.VITE_API_BASE;
 	// The Android emulator reaches the host machine via 10.0.2.2.
-	if (Capacitor.getPlatform() === 'android') return 'http://10.0.2.2:80';
-	return 'http://localhost';
+	if (Capacitor.getPlatform() === 'android') return 'http://10.0.2.2:8180';
+	return 'http://localhost:8180';
 }
 
 export const API_BASE = resolveApiBase();

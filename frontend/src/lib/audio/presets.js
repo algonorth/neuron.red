@@ -132,19 +132,6 @@ export const BRAINWAVE_BANDS = [
 /** @type {readonly WavePreset[]} */
 export const WAVE_PRESETS = [
 	{
-		id: 'clinical-delta-3hz',
-		name: 'Clinical Delta',
-		subtitle: 'Fall into deep sleep faster',
-		whenToUse:
-			'Best all-around bedtime pick when you want to drop into deeper restorative sleep faster.',
-		band: 'delta',
-		beatHz: 3.0,
-		carrierHz: 250,
-		noiseLevel: 0.14,
-		reference:
-			'Jirakittayakorn & Wongsawat (2018) — 3.0 Hz on a 250 Hz carrier (248.5 / 251.5 Hz) shortened N3 latency and lengthened slow-wave sleep.'
-	},
-	{
 		id: 'sws-delta-1hz',
 		name: 'Slow-Wave N3',
 		subtitle: 'Deepest dreamless rest',
@@ -168,6 +155,19 @@ export const WAVE_PRESETS = [
 		noiseLevel: 0.16,
 		reference:
 			'AASM Stage N3 upper boundary (2.0 Hz, 500 ms period) on a 220 Hz carrier inside the optimal 200–500 Hz binaural window.'
+	},
+	{
+		id: 'clinical-delta-3hz',
+		name: 'Clinical Delta',
+		subtitle: 'Fall into deep sleep faster',
+		whenToUse:
+			'Best all-around bedtime pick when you want to drop into deeper restorative sleep faster.',
+		band: 'delta',
+		beatHz: 3.0,
+		carrierHz: 250,
+		noiseLevel: 0.14,
+		reference:
+			'Jirakittayakorn & Wongsawat (2018) — 3.0 Hz on a 250 Hz carrier (248.5 / 251.5 Hz) shortened N3 latency and lengthened slow-wave sleep.'
 	},
 	{
 		id: 'twilight-theta',

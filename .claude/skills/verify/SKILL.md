@@ -5,7 +5,7 @@ description: Drive the frontend in a headless browser to verify UI changes at ru
 
 # Verifying frontend changes
 
-Surface: the SPA at `http://localhost:5174` (dev server usually already
+Surface: the SPA at `http://localhost:5180` (dev server usually already
 running; if not: `npm run dev` from `frontend/`, port is pinned — see
 CLAUDE.md). Backend must be up (Sail containers).
 

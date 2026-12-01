@@ -14,8 +14,8 @@ abstract class TestCase extends BaseTestCase
      */
     protected function asSpa(): static
     {
-        config(['sanctum.stateful' => ['localhost:5174']]);
+        config(['sanctum.stateful' => ['localhost:5180']]);
 
-        return $this->withHeader('Referer', 'http://localhost:5174');
+        return $this->withHeader('Referer', 'http://localhost:5180');
     }
 }
