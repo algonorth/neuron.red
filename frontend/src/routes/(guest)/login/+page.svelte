@@ -1,6 +1,7 @@
 <script>
 	import { Capacitor } from '@capacitor/core';
 	import { asApiError, login } from '#lib/api.js';
+	import BrandMark from '#lib/components/BrandMark.svelte';
 	import { authState } from '#lib/stores/auth.svelte.js';
 	import { goto } from '$app/navigation';
 
@@ -41,16 +42,7 @@
 		&larr; Back to neuron.red
 	</a>
 
-	<svg viewBox="0 0 24 24" class="mb-4 size-9 text-lynx-500" aria-hidden="true">
-		<path
-			d="M21 14.8A8.7 8.7 0 0 1 9.2 3a8.7 8.7 0 1 0 11.8 11.8Z"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.75"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-		/>
-	</svg>
+	<BrandMark variant="master" class="mb-4 size-16" />
 
 	<h1 class="mb-6 text-2xl font-semibold tracking-tight text-ink-100">Log in</h1>
 

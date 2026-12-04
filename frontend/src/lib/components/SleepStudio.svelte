@@ -35,6 +35,7 @@
 	import { authState } from '#lib/stores/auth.svelte.js';
 	import AccountMenu from '#lib/components/AccountMenu.svelte';
 	import AboutWaves from '#lib/components/AboutWaves.svelte';
+	import BrandMark from '#lib/components/BrandMark.svelte';
 	import BreathingOrb from '#lib/components/BreathingOrb.svelte';
 	import SignalInspector from '#lib/components/SignalInspector.svelte';
 
@@ -98,24 +99,7 @@
 		class={`mx-auto flex w-full max-w-2xl items-center justify-between gap-3 ${authState.user ? 'md:pr-12' : ''}`}
 	>
 		<div class="flex items-center gap-2.5">
-			<span
-				class="flex size-8 items-center justify-center rounded-full border border-ink-700/70 bg-ink-900/80 text-lynx-400"
-				aria-hidden="true"
-			>
-				<svg
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.75"
-					class="size-4"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						d="M21 14.8A8.7 8.7 0 0 1 9.2 3a8.7 8.7 0 1 0 11.8 11.8Z"
-					/>
-				</svg>
-			</span>
+			<BrandMark variant="compact" class="size-9 shrink-0" />
 			<div>
 				<h1 class="text-base font-semibold tracking-tight text-ink-100">
 					neuron<span class="text-lynx-400">.red</span>

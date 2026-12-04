@@ -7,6 +7,7 @@
 	import { goto } from '$app/navigation';
 	import AccountMenu from '#lib/components/AccountMenu.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import BrandMark from '#lib/components/BrandMark.svelte';
 	import VerifyEmailBanner from '#lib/components/VerifyEmailBanner.svelte';
 
 	/** @type {{ children: import('svelte').Snippet }} */
@@ -104,20 +105,6 @@
 		'overflow-hidden transition-[max-width,margin,opacity] duration-300 ease-in-out';
 </script>
 
-{#snippet logoMark(/** @type {string} */ cls)}
-	<!-- Same crescent moon mark as the favicon (src/lib/assets/favicon.svg). -->
-	<svg viewBox="0 0 24 24" class={cls} aria-hidden="true">
-		<path
-			d="M21 14.8A8.7 8.7 0 0 1 9.2 3a8.7 8.7 0 1 0 11.8 11.8Z"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.75"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-		/>
-	</svg>
-{/snippet}
-
 {#snippet panelIcon()}
 	<svg
 		viewBox="0 0 24 24"
@@ -198,10 +185,10 @@
 			<div class="grid h-9 shrink-0 items-center *:col-start-1 *:row-start-1">
 				<a
 					href="/"
-					class={`flex h-9 items-center pl-2 font-semibold tracking-tight text-ink-100 transition-opacity duration-300 ease-in-out ${collapsed ? 'md:opacity-0' : ''}`}
+					class={`flex h-9 items-center pl-1.5 font-semibold tracking-tight text-ink-100 transition-opacity duration-300 ease-in-out ${collapsed ? 'md:opacity-0' : ''}`}
 					inert={collapsed}
 				>
-					{@render logoMark('size-5 shrink-0 text-lynx-500')}
+					<BrandMark variant="compact" class="size-6 shrink-0" />
 					<span
 						class={`ml-2 max-w-28 ${labelAnim} ${collapsed ? 'md:ml-0 md:max-w-0 md:opacity-0' : ''}`}
 					>
@@ -218,7 +205,7 @@
 					aria-label="Expand sidebar"
 					aria-expanded="false"
 				>
-					{@render logoMark('size-5 text-lynx-500')}
+					<BrandMark variant="compact" class="size-6" />
 					{@render tooltip('Expand sidebar')}
 				</button>
 			</div>
@@ -453,7 +440,7 @@
 				</svg>
 			</button>
 			<a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-ink-100">
-				{@render logoMark('size-5 text-lynx-500')}
+				<BrandMark variant="compact" class="size-6 shrink-0" />
 				<span>neuron<span class="text-lynx-400">.red</span></span>
 			</a>
 			<div class="ml-auto">
