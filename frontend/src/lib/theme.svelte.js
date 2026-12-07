@@ -56,6 +56,21 @@ function resolveDark(preference) {
 
 let switchTimer = /** @type {ReturnType<typeof setTimeout> | undefined} */ (undefined);
 
+/**
+ * Sync browser `<meta name="theme-color">` and native status bar with the active palette.
+ * @param {boolean} dark
+ * @param {boolean} redShift
+ */
+export function syncThemeChrome(dark, redShift) {
+	if (typeof document !== 'undefined') {
+		const meta = document.querySelector('meta[name="theme-color"]');
+		if (meta) {
+			meta.setAttribute('content', redShift ? '#000000' : dark ? '#0a0e16' : '#f4f3ef');
+		}
+	}
+	void syncNativeTheme(dark, redShift);
+}
+
 /** @param {{ animate?: boolean }} [opts] */
 function apply({ animate = false } = {}) {
 	const dark = resolveDark(theme.preference);
@@ -69,7 +84,7 @@ function apply({ animate = false } = {}) {
 		switchTimer = setTimeout(() => root.classList.remove('theme-switching'), 260);
 	}
 	root.classList.toggle('dark', dark);
-	syncNativeTheme(dark);
+	syncThemeChrome(dark, root.dataset.nightShift === 'red');
 }
 
 /** @param {ThemePreference} preference */

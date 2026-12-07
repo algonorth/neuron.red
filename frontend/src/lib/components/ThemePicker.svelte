@@ -24,6 +24,9 @@
 		key: '#cf303a'
 	};
 
+	/** @type {{ onSelect?: (preference: import('#lib/theme.svelte.js').ThemePreference) => void }} */
+	let { onSelect } = $props();
+
 	/** @type {{ value: import('#lib/theme.svelte.js').ThemePreference, label: string }[]} */
 	const options = [
 		{ value: 'light', label: 'Light' },
@@ -55,7 +58,10 @@
 					name="theme"
 					value={option.value}
 					checked={selected}
-					onchange={() => setTheme(option.value)}
+					onchange={() => {
+						setTheme(option.value);
+						onSelect?.(option.value);
+					}}
 					class="peer sr-only"
 				/>
 				<span

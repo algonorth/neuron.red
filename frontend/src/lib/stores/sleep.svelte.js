@@ -8,6 +8,7 @@ import {
 	getBandForHz
 } from '#lib/audio/presets.js';
 import { WaveEngine } from '#lib/audio/waveEngine.js';
+import { syncThemeChrome } from '#lib/theme.svelte.js';
 
 /** @typedef {import('#lib/audio/presets.js').BrainwaveBandId} BrainwaveBandId */
 /** @typedef {import('#lib/audio/presets.js').EntrainmentMode} EntrainmentMode */
@@ -251,6 +252,7 @@ function applyNightShiftDom(animate = false) {
 	} else {
 		delete root.dataset.nightShift;
 	}
+	syncThemeChrome(root.classList.contains('dark'), isRed);
 }
 
 export function initNightShift() {

@@ -44,16 +44,16 @@
 			content="neuron.red Sleep Wave Studio — Research-grade sleep waves with a 3.0 Hz Delta breathing orb and zero-blue B = 00 Red-Shift interface"
 		/>
 		<script>
-			// Apply saved theme & red-shift night mode before first paint (Red-Shift is off by default).
+			// Apply saved theme, Red-Shift night mode, and theme-color before first paint.
 			try {
 				var t = localStorage.getItem('theme');
-				if (
-					t === 'light' ||
-					(t === 'system' && matchMedia('(prefers-color-scheme: light)').matches)
-				)
-					document.documentElement.classList.remove('dark');
-				if (localStorage.getItem('night-shift') === 'red')
-					document.documentElement.dataset.nightShift = 'red';
+				var isLight =
+					t === 'light' || (t === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+				if (isLight) document.documentElement.classList.remove('dark');
+				var isRed = localStorage.getItem('night-shift') === 'red';
+				if (isRed) document.documentElement.dataset.nightShift = 'red';
+				var meta = document.querySelector('meta[name="theme-color"]');
+				if (meta) meta.setAttribute('content', isRed ? '#000000' : isLight ? '#f4f3ef' : '#0a0e16');
 			} catch (e) {}
 		</script>
 		<style>

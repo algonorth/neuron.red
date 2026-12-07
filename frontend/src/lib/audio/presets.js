@@ -51,6 +51,13 @@ export const MIN_BEAT_HZ = 0.1;
 export const MAX_BEAT_HZ = 30.0;
 
 /**
+ * Piecewise-linear band stops for the beat frequency slider so each brainwave
+ * band (Delta, Theta, Alpha, Beta) occupies an equal 25% segment of the track.
+ */
+export const BEAT_SLIDER_STOPS = [0.1, 4.0, 8.0, 13.0, 30.0];
+export const BEAT_SLIDER_MAX = 1000;
+
+/**
  * 100–500 Hz stays well below Oster's ~1,000 Hz phase-locking cutoff while
  * avoiding sub-100 Hz headphone/speaker roll-off and harmonic distortion.
  * 200–500 Hz is the peak binaural sensitivity window (Licklider 1950; Perrott & Nelson 1969).
@@ -222,6 +229,58 @@ export function formatTimerOption(minutes) {
 	if (minutes <= 0) return '∞ Off';
 	if (minutes < 60) return `${minutes}m`;
 	return `${minutes / 60}h`;
+}
+
+/**
+ * Format a timer option in minutes for accessible `<select>` labels.
+ *
+ * @param {number} minutes
+ */
+export function formatTimerLong(minutes) {
+	if (minutes <= 0) return 'No timer';
+	if (minutes < 60) return `${minutes} min`;
+	const hours = minutes / 60;
+	return hours === 1 ? '1 hour' : `${hours} hours`;
+}
+
+/**
+ * Map a beat frequency (0.1–30.0 Hz) to a 0–1000 slider position with equal
+ * 25% track width for Delta, Theta, Alpha, and Beta.
+ *
+ * @param {number} hz
+ * @returns {number}
+ */
+export function beatHzToSliderPos(hz) {
+	const safe = clampBeatHz(hz);
+	const segments = BEAT_SLIDER_STOPS.length - 1;
+	const segSpan = BEAT_SLIDER_MAX / segments;
+	for (let i = 0; i < segments; i++) {
+		const lo = BEAT_SLIDER_STOPS[i];
+		const hi = BEAT_SLIDER_STOPS[i + 1];
+		if (safe <= hi || i === segments - 1) {
+			const t = (safe - lo) / (hi - lo);
+			return Math.round(i * segSpan + clamp(t, 0, 1) * segSpan);
+		}
+	}
+	return BEAT_SLIDER_MAX;
+}
+
+/**
+ * Inverse of `beatHzToSliderPos`: map a 0–1000 slider position back to a
+ * clamped 0.1 Hz-resolution beat frequency.
+ *
+ * @param {number} pos
+ * @returns {number}
+ */
+export function sliderPosToBeatHz(pos) {
+	const safe = clamp(pos, 0, BEAT_SLIDER_MAX);
+	const segments = BEAT_SLIDER_STOPS.length - 1;
+	const segSpan = BEAT_SLIDER_MAX / segments;
+	const idx = Math.min(segments - 1, Math.floor(safe / segSpan));
+	const t = (safe - idx * segSpan) / segSpan;
+	const lo = BEAT_SLIDER_STOPS[idx];
+	const hi = BEAT_SLIDER_STOPS[idx + 1];
+	return clampBeatHz(lo + t * (hi - lo));
 }
 
 /**

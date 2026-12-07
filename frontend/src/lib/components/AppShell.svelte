@@ -388,7 +388,7 @@
 					<div class="my-1 border-t border-ink-700/60" role="separator"></div>
 					<button
 						onclick={handleLogout}
-						class="flex w-full items-center rounded-lg px-3 py-2 text-left text-sm text-red-400 hover:bg-red-500/10"
+						class="flex w-full items-center rounded-lg px-3 py-2 text-left text-sm text-red-400 hover:bg-red-400/10"
 						role="menuitem"
 					>
 						<svg

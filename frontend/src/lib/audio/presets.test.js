@@ -1,19 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import {
+	BEAT_SLIDER_MAX,
 	MAX_MASTER_GAIN,
 	MIN_BEAT_HZ,
 	TIMER_OPTIONS,
 	WAVE_PRESETS,
+	beatHzToSliderPos,
 	clampBeatHz,
 	clampCarrierHz,
 	formatChannelHz,
 	formatRemaining,
+	formatTimerLong,
 	formatTimerOption,
 	getBandForHz,
 	getBinauralFrequencies,
 	getIsochronicTiming,
 	getWavePeriodMs,
 	isOptimalBinauralCarrier,
+	sliderPosToBeatHz,
 	volumeToGain
 } from './presets.js';
 
@@ -104,10 +108,32 @@ describe('volume and timer helpers', () => {
 		expect(formatTimerOption(90)).toBe('1.5h');
 		expect(formatTimerOption(360)).toBe('6h');
 		expect(formatTimerOption(480)).toBe('8h');
+		expect(formatTimerLong(0)).toBe('No timer');
+		expect(formatTimerLong(15)).toBe('15 min');
+		expect(formatTimerLong(60)).toBe('1 hour');
+		expect(formatTimerLong(90)).toBe('1.5 hours');
+		expect(formatTimerLong(480)).toBe('8 hours');
 		expect(formatRemaining(0)).toBe('00:00');
 		expect(formatRemaining(65)).toBe('01:05');
 		expect(formatRemaining(3661)).toBe('1:01:01');
 		expect(formatRemaining(21600)).toBe('6:00:00');
 		expect(formatRemaining(28800)).toBe('8:00:00');
+	});
+});
+
+describe('band-segmented beat frequency slider mapping', () => {
+	it('places band boundaries at exact 0%, 25%, 50%, 75%, and 100% track positions', () => {
+		expect(beatHzToSliderPos(0.1)).toBe(0);
+		expect(beatHzToSliderPos(4.0)).toBe(250);
+		expect(beatHzToSliderPos(8.0)).toBe(500);
+		expect(beatHzToSliderPos(13.0)).toBe(750);
+		expect(beatHzToSliderPos(30.0)).toBe(BEAT_SLIDER_MAX);
+	});
+
+	it('round-trips every key sleep frequency and boundary cleanly', () => {
+		for (const hz of [0.1, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 13.0, 15.0, 20.0, 30.0]) {
+			const pos = beatHzToSliderPos(hz);
+			expect(sliderPosToBeatHz(pos)).toBe(hz);
+		}
 	});
 });

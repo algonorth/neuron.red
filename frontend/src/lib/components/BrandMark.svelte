@@ -138,6 +138,17 @@
 		--nr-crescent-rim: #e2e8f0;
 	}
 
+	:global(:root:not(.dark)) .nr-brand-mark {
+		--nr-stroke-start: #14171f;
+		--nr-stroke-end: #2b303b;
+		--nr-grid: #656b76;
+		--nr-pulse-stroke: #cf303a;
+		--nr-pulse-fill: #e54953;
+		--nr-crescent-fill: #ffffff;
+		--nr-inner-waves: #2b303b;
+		--nr-crescent-rim: #14171f;
+	}
+
 	:global([data-night-shift='red']) .nr-brand-mark {
 		--nr-stroke-start: #ff2a00;
 		--nr-stroke-end: #990000;

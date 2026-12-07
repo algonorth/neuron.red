@@ -36,17 +36,19 @@ export async function initNative() {
 }
 
 /**
- * Match the status bar to the theme: light glyphs on Dusk, dark on Paper.
- * Called on startup and on every theme switch (src/lib/theme.svelte.js).
+ * Match the status bar to the active theme: light glyphs on Dark/Red-Shift,
+ * dark glyphs on Paper. Called on startup and on every theme or Red-Shift switch.
  * @param {boolean} dark
+ * @param {boolean} [redShift]
  */
-export async function syncNativeTheme(dark) {
+export async function syncNativeTheme(dark, redShift = false) {
 	if (!Capacitor.isNativePlatform()) return;
 	const { StatusBar, Style } = await import('@capacitor/status-bar');
-	await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light });
+	await StatusBar.setStyle({ style: redShift || dark ? Style.Dark : Style.Light });
 	if (Capacitor.getPlatform() === 'android') {
-		// The page color (ink-950 in either theme). A no-op on Android 15+
+		// The page color (ink-950 in each theme). A no-op on Android 15+
 		// edge-to-edge, where the webview's body shows through anyway.
-		await StatusBar.setBackgroundColor({ color: dark ? '#0a0e16' : '#f4f3ef' });
+		const color = redShift ? '#000000' : dark ? '#0a0e16' : '#f4f3ef';
+		await StatusBar.setBackgroundColor({ color });
 	}
 }
