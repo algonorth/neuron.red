@@ -104,7 +104,7 @@
 				<h1 class="font-brand text-base font-medium tracking-[0.02em] text-ink-100">
 					neuron<span class="text-lynx-400">.red</span>
 				</h1>
-				<p class="text-[11px] text-ink-500">Sleep Wave Studio</p>
+				<p class="text-[11px] text-ink-500">Achieve better sleep</p>
 			</div>
 		</div>
 
