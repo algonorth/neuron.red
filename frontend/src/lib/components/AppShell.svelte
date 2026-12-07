@@ -190,7 +190,7 @@
 				>
 					<BrandMark variant="compact" class="size-6 shrink-0" />
 					<span
-						class={`ml-2 max-w-28 ${labelAnim} ${collapsed ? 'md:ml-0 md:max-w-0 md:opacity-0' : ''}`}
+						class={`ml-2 max-w-28 font-brand font-medium tracking-[0.02em] ${labelAnim} ${collapsed ? 'md:ml-0 md:max-w-0 md:opacity-0' : ''}`}
 					>
 						neuron<span class="text-lynx-400">.red</span>
 					</span>
@@ -439,7 +439,10 @@
 					<path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
 				</svg>
 			</button>
-			<a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-ink-100">
+			<a
+				href="/"
+				class="flex items-center gap-2 font-brand font-medium tracking-[0.02em] text-ink-100"
+			>
 				<BrandMark variant="compact" class="size-6 shrink-0" />
 				<span>neuron<span class="text-lynx-400">.red</span></span>
 			</a>

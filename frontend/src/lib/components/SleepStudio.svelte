@@ -101,7 +101,7 @@
 		<div class="flex items-center gap-2.5">
 			<BrandMark variant="compact" class="size-9 shrink-0" />
 			<div>
-				<h1 class="text-base font-semibold tracking-tight text-ink-100">
+				<h1 class="font-brand text-base font-medium tracking-[0.02em] text-ink-100">
 					neuron<span class="text-lynx-400">.red</span>
 				</h1>
 				<p class="text-[11px] text-ink-500">Sleep Wave Studio</p>

@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/jetbrains-mono';
 @plugin '@tailwindcss/forms';
 
 /* Make dark: variants respond to a .dark class instead of OS preference */
@@ -26,6 +29,14 @@
  *   on an accent-soft wash · on-accent label on filled accent · link / link-hover running-text links
  */
 @theme {
+	--font-brand: 'Outfit Variable', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+	--font-sans:
+		'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
+		'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-mono:
+		'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+		Consolas, 'Liberation Mono', 'Courier New', monospace;
+
 	--color-ink-950: #0a0e16;
 	--color-ink-900: #0e141f;
 	--color-ink-800: #16202f;
