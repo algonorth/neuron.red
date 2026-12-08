@@ -17,12 +17,20 @@
 	>
 		<p class="text-sm font-medium text-link">{page.status}</p>
 		{#if page.status === 404}
-			<h1 class="mt-2 font-brand text-xl font-semibold tracking-[-0.015em] text-balance text-ink-100">Page not found</h1>
+			<h1
+				class="mt-2 font-brand text-xl font-semibold tracking-[-0.015em] text-balance text-ink-100"
+			>
+				Page not found
+			</h1>
 			<p class="mt-2 text-sm text-ink-400">
 				The page you're looking for doesn't exist or has moved.
 			</p>
 		{:else}
-			<h1 class="mt-2 font-brand text-xl font-semibold tracking-[-0.015em] text-balance text-ink-100">Something went wrong</h1>
+			<h1
+				class="mt-2 font-brand text-xl font-semibold tracking-[-0.015em] text-balance text-ink-100"
+			>
+				Something went wrong
+			</h1>
 			<p class="mt-2 text-sm text-ink-400">
 				{page.error?.message || 'An unexpected error occurred.'}
 			</p>

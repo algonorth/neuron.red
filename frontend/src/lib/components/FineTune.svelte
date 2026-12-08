@@ -236,10 +236,7 @@
 						aria-valuetext={`${carrierHz} hertz, ${carrierLabel}`}
 						oninput={(e) => onCarrierHz(Number(e.currentTarget.value))}
 					/>
-					<div
-						class="flex justify-between text-2xs text-ink-400 tabular-nums"
-						aria-hidden="true"
-					>
+					<div class="flex justify-between text-2xs text-ink-400 tabular-nums" aria-hidden="true">
 						<span>{MIN_CARRIER_HZ} Hz</span>
 						<span>200 Hz optimal start</span>
 						<span>{MAX_CARRIER_HZ} Hz</span>
