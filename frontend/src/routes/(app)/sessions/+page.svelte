@@ -103,7 +103,9 @@
 
 		<div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 			<div>
-				<h1 class="text-2xl font-semibold tracking-tight text-ink-100">Sessions &amp; devices</h1>
+				<h1 class="font-brand text-2xl font-semibold tracking-[-0.02em] text-balance text-ink-100">
+					Sessions &amp; devices
+				</h1>
 				<p class="mt-1 text-sm text-ink-400">Everywhere you're signed in right now.</p>
 			</div>
 			<PasswordConfirmModal

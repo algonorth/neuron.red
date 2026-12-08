@@ -29,7 +29,9 @@
 </svelte:head>
 
 <div class="flex min-h-svh flex-col items-center justify-center px-4 py-10">
-	<h1 class="mb-2 text-2xl font-semibold tracking-tight text-ink-100">Forgot password</h1>
+	<h1 class="mb-2 font-brand text-2xl font-semibold tracking-[-0.02em] text-balance text-ink-100">
+		Forgot password
+	</h1>
 	<p class="mb-6 text-sm text-ink-400">Enter your email and we'll send you a reset link.</p>
 
 	<div

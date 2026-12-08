@@ -61,7 +61,9 @@
 			<div class="flex items-center gap-4">
 				<Avatar name={profile.name} avatarUrl={profile.avatar_url} class="size-16 text-xl" />
 				<div class="min-w-0">
-					<h1 class="truncate text-lg font-semibold text-ink-100">{profile.name}</h1>
+					<h1 class="truncate font-brand text-lg font-semibold tracking-[-0.015em] text-ink-100">
+						{profile.name}
+					</h1>
 					<p class="truncate text-sm text-link">@{profile.handle}</p>
 				</div>
 			</div>

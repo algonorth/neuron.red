@@ -178,7 +178,7 @@
 			</svg>
 			<span>Signal verification &amp; wave specs</span>
 		</span>
-		<span class="flex shrink-0 items-center gap-2 text-[11px] text-ink-400 tabular-nums">
+		<span class="flex shrink-0 items-center gap-2 text-2xs text-ink-400 tabular-nums">
 			<span>T = {stereo.periodMs.toFixed(1)} ms</span>
 			<svg
 				viewBox="0 0 24 24"
@@ -198,7 +198,7 @@
 			<div class="space-y-4">
 				<!-- Live oscilloscope tapped off the pure stereo Web Audio bus -->
 				<div>
-					<div class="mb-1.5 flex items-center justify-between gap-2 text-[11px] text-ink-400">
+					<div class="mb-1.5 flex items-center justify-between gap-2 text-2xs text-ink-400">
 						<span>
 							{playing
 								? `Live Web Audio output (${(sampleRate / 1000).toFixed(1)} kHz, pre-noise)`
@@ -233,20 +233,20 @@
 				<!-- Quantitative wavelength & accuracy metrics -->
 				<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
 					<div class="rounded-xl border border-ink-800/80 bg-ink-950/60 p-2.5">
-						<p class="text-[11px] tracking-wider text-ink-400 uppercase">Wave period (T)</p>
+						<p class="text-2xs tracking-[0.08em] text-ink-400 uppercase">Wave period (T)</p>
 						<p class="mt-0.5 text-sm font-medium text-ink-100 tabular-nums">
 							{stereo.periodMs.toFixed(1)} ms
 						</p>
-						<p class="text-[11px] text-ink-400 tabular-nums">{beatHz.toFixed(1)} cycles/sec</p>
+						<p class="text-2xs text-ink-400 tabular-nums">{beatHz.toFixed(1)} cycles/sec</p>
 					</div>
 
 					{#if mode === 'binaural'}
 						<div class="rounded-xl border border-ink-800/80 bg-ink-950/60 p-2.5">
-							<p class="text-[11px] tracking-wider text-ink-400 uppercase">Left / Right</p>
+							<p class="text-2xs tracking-[0.08em] text-ink-400 uppercase">Left / Right</p>
 							<p class="mt-0.5 text-sm font-medium text-ink-100 tabular-nums">
 								{formatChannelHz(stereo.leftHz)} / {formatChannelHz(stereo.rightHz)}
 							</p>
-							<p class="text-[11px] text-ink-400 tabular-nums">
+							<p class="text-2xs text-ink-400 tabular-nums">
 								{#if playing && measuredLeftHz > 0}
 									FFT: {measuredLeftHz.toFixed(1)} / {measuredRightHz.toFixed(1)} Hz
 								{:else}
@@ -256,11 +256,11 @@
 						</div>
 
 						<div class="rounded-xl border border-ink-800/80 bg-ink-950/60 p-2.5">
-							<p class="text-[11px] tracking-wider text-ink-400 uppercase">Beat Δf</p>
+							<p class="text-2xs tracking-[0.08em] text-ink-400 uppercase">Beat Δf</p>
 							<p class="mt-0.5 text-sm font-medium text-lynx-300 tabular-nums">
 								{stereo.beatHz.toFixed(2)} Hz
 							</p>
-							<p class="text-[11px] text-ink-400 tabular-nums">
+							<p class="text-2xs text-ink-400 tabular-nums">
 								{#if playing && measuredBeatHz > 0}
 									Measured: {measuredBeatHz.toFixed(2)} Hz
 								{:else}
@@ -270,19 +270,19 @@
 						</div>
 
 						<div class="rounded-xl border border-ink-800/80 bg-ink-950/60 p-2.5">
-							<p class="text-[11px] tracking-wider text-ink-400 uppercase">Carrier zone</p>
+							<p class="text-2xs tracking-[0.08em] text-ink-400 uppercase">Carrier zone</p>
 							<p
 								class={`mt-0.5 text-sm font-medium ${optimalCarrier ? 'text-lynx-300' : 'text-ink-200'}`}
 							>
 								{optimalCarrier ? 'Optimal' : 'Warm low'}
 							</p>
-							<p class="text-[11px] text-ink-400">200–500 Hz peak lock</p>
+							<p class="text-2xs text-ink-400">200–500 Hz peak lock</p>
 						</div>
 					{:else}
 						<div class="rounded-xl border border-ink-800/80 bg-ink-950/60 p-2.5">
-							<p class="text-[11px] tracking-wider text-ink-400 uppercase">Carrier tone</p>
+							<p class="text-2xs tracking-[0.08em] text-ink-400 uppercase">Carrier tone</p>
 							<p class="mt-0.5 text-sm font-medium text-ink-100 tabular-nums">{carrierHz} Hz</p>
-							<p class="text-[11px] text-ink-400 tabular-nums">
+							<p class="text-2xs text-ink-400 tabular-nums">
 								{#if playing && measuredLeftHz > 0}
 									FFT: {measuredLeftHz.toFixed(1)} Hz
 								{:else}
@@ -292,17 +292,17 @@
 						</div>
 
 						<div class="rounded-xl border border-ink-800/80 bg-ink-950/60 p-2.5">
-							<p class="text-[11px] tracking-wider text-ink-400 uppercase">Depth / Duty</p>
+							<p class="text-2xs tracking-[0.08em] text-ink-400 uppercase">Depth / Duty</p>
 							<p class="mt-0.5 text-sm font-medium text-lynx-300 tabular-nums">100% · 50%</p>
-							<p class="text-[11px] text-ink-400">Silence-to-peak ASSR</p>
+							<p class="text-2xs text-ink-400">Silence-to-peak ASSR</p>
 						</div>
 
 						<div class="rounded-xl border border-ink-800/80 bg-ink-950/60 p-2.5">
-							<p class="text-[11px] tracking-wider text-ink-400 uppercase">Hann ramp</p>
+							<p class="text-2xs tracking-[0.08em] text-ink-400 uppercase">Hann ramp</p>
 							<p class="mt-0.5 text-sm font-medium text-ink-100 tabular-nums">
 								{isoTiming.rampMs.toFixed(0)} ms
 							</p>
-							<p class="text-[11px] text-ink-400">Zero-click envelope</p>
+							<p class="text-2xs text-ink-400">Zero-click envelope</p>
 						</div>
 					{/if}
 				</div>

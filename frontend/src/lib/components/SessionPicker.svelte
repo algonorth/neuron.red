@@ -20,11 +20,11 @@
 
 <section aria-labelledby="sessions-heading">
 	<div class="mb-2.5 flex items-baseline justify-between gap-2 px-0.5">
-		<h2 id="sessions-heading" class="text-xs font-medium tracking-wider text-ink-400 uppercase">
+		<h2 id="sessions-heading" class="text-xs font-medium tracking-[0.08em] text-ink-400 uppercase">
 			Sessions
 		</h2>
 		{#if !activePreset}
-			<span class="text-[11px] font-medium text-lynx-300">Custom tuning</span>
+			<span class="text-2xs font-medium text-lynx-300">Custom tuning</span>
 		{/if}
 	</div>
 
@@ -58,7 +58,7 @@
 							>
 								{preset.name}
 							</span>
-							<span class="flex shrink-0 items-center gap-1.5 text-[11px] tabular-nums">
+							<span class="flex shrink-0 items-center gap-1.5 text-2xs tabular-nums">
 								<span
 									class={`rounded-md px-1.5 py-0.5 font-medium ${
 										isCurrent ? 'bg-lynx-500/20 text-lynx-300' : 'bg-ink-800/90 text-ink-400'

@@ -33,7 +33,7 @@
 			</svg>
 			<span id="about-waves-heading">How neuron.red generates accurate waves</span>
 		</span>
-		<span class="flex shrink-0 items-center gap-2 text-[11px] text-ink-400">
+		<span class="flex shrink-0 items-center gap-2 text-2xs text-ink-400">
 			<span class="hidden sm:inline">EEG specs &amp; circadian color</span>
 			<svg
 				viewBox="0 0 24 24"
@@ -65,7 +65,7 @@
 
 				<div class="space-y-4 border-t border-ink-800/80 pt-4">
 					<div>
-						<h3 class="text-xs font-semibold tracking-wider text-ink-200 uppercase">
+						<h3 class="text-xs font-semibold tracking-[0.08em] text-ink-200 uppercase">
 							Where common sleep audio gets wavelengths wrong
 						</h3>
 						<ul class="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-400">
@@ -103,7 +103,7 @@
 					</div>
 
 					<div class="border-t border-ink-800/80 pt-4">
-						<h3 class="text-xs font-semibold tracking-wider text-ink-200 uppercase">
+						<h3 class="text-xs font-semibold tracking-[0.08em] text-ink-200 uppercase">
 							What the peer-reviewed studies specify
 						</h3>
 						<div class="mt-2.5 grid gap-3 sm:grid-cols-2">
@@ -155,7 +155,7 @@
 					</div>
 
 					<div class="border-t border-ink-800/80 pt-4">
-						<h3 class="text-xs font-semibold tracking-wider text-ink-200 uppercase">
+						<h3 class="text-xs font-semibold tracking-[0.08em] text-ink-200 uppercase">
 							How neuron.red guarantees accurate waves
 						</h3>
 						<ul class="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-400">
@@ -185,7 +185,7 @@
 					</div>
 
 					<div class="border-t border-ink-800/80 pt-4">
-						<h3 class="text-xs font-semibold tracking-wider text-ink-200 uppercase">
+						<h3 class="text-xs font-semibold tracking-[0.08em] text-ink-200 uppercase">
 							Circadian-safe color &amp; true B = 00 Red-Shift
 						</h3>
 						<p class="mt-2 text-xs leading-relaxed text-ink-400">

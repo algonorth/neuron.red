@@ -298,7 +298,7 @@
 			</span>
 
 			{#if timerText && playing}
-				<span class="mt-2 text-[11px] tracking-wider text-ink-400 tabular-nums">
+				<span class="mt-2 text-2xs tracking-wider text-ink-400 tabular-nums">
 					{timerText} left
 				</span>
 			{/if}
@@ -317,7 +317,7 @@
 				</span>
 			{/key}
 		{:else}
-			<span class="text-[11px] text-ink-400">Tap orb or press Space to begin</span>
+			<span class="text-2xs text-ink-400">Tap orb or press Space to begin</span>
 		{/if}
 	</div>
 </div>

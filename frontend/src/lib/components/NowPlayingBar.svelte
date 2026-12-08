@@ -36,7 +36,7 @@
 				<span class="text-lynx-400">{band.symbol}</span>
 				{beatHz < 0.5 ? 'Sub-Delta' : band.name} · {beatHz.toFixed(1)} Hz
 			</p>
-			<p class="truncate text-[11px] text-ink-400 tabular-nums">
+			<p class="truncate text-2xs text-ink-400 tabular-nums">
 				{mode === 'binaural' ? 'Binaural · Headphones' : 'Isochronic · Speakers'}
 				{#if timerText}
 					<span class="mx-1 text-ink-500">·</span>

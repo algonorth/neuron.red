@@ -70,7 +70,7 @@
 	<div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink-800/80 pt-3.5">
 		<div class="min-w-0">
 			<label for="sleep-timer" class="block text-xs font-medium text-ink-200">Sleep timer</label>
-			<p class="mt-0.5 text-[11px] text-ink-400">
+			<p class="mt-0.5 text-2xs text-ink-400">
 				{timerMinutes === 0 ? 'Plays continuously' : 'Fades out over the last 30 s'}
 			</p>
 		</div>

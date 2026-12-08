@@ -44,7 +44,9 @@
 
 	<BrandMark variant="master" class="mb-4 size-16" />
 
-	<h1 class="mb-6 text-2xl font-semibold tracking-tight text-ink-100">Log in</h1>
+	<h1 class="mb-6 font-brand text-2xl font-semibold tracking-[-0.02em] text-balance text-ink-100">
+		Log in
+	</h1>
 
 	<div
 		class="w-full max-w-md rounded-2xl border border-ink-700/60 bg-ink-900 p-6 shadow-xl shadow-black/20 sm:p-8"

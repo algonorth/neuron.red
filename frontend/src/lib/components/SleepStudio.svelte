@@ -163,7 +163,7 @@
 					>
 						neuron<span class="text-lynx-400">.red</span>
 					</h1>
-					<p class="hidden text-[11px] text-ink-400 sm:block">Achieve better sleep</p>
+					<p class="hidden text-2xs text-ink-400 sm:block">Achieve better sleep</p>
 				</div>
 			</div>
 		{/if}
@@ -227,7 +227,7 @@
 							<div class="mb-2.5 flex items-center justify-between">
 								<p class="text-xs font-medium text-ink-200">Appearance</p>
 								{#if sleepState.nightShift === 'red'}
-									<span class="text-[11px] text-lynx-300">Red-Shift active</span>
+									<span class="text-2xs text-lynx-300">Red-Shift active</span>
 								{/if}
 							</div>
 							<ThemePicker
@@ -244,7 +244,7 @@
 				type="button"
 				onclick={() => toggleNightShift()}
 				aria-pressed={sleepState.nightShift === 'red'}
-				class={`inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors sm:min-h-9 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs ${
+				class={`inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border px-2 py-1 text-2xs font-medium whitespace-nowrap transition-colors sm:min-h-9 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs ${
 					sleepState.nightShift === 'red'
 						? 'border-lynx-500/60 bg-lynx-500/15 text-lynx-300'
 						: 'border-ink-700/70 bg-ink-900/80 text-ink-300 hover:border-ink-600 hover:text-ink-100'
@@ -267,7 +267,7 @@
 				type="button"
 				onclick={() => toggleDimmed()}
 				aria-pressed={sleepState.dimmed}
-				class="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border border-ink-700/70 bg-ink-900/80 px-2 py-1 text-[11px] font-medium whitespace-nowrap text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100 sm:min-h-9 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
+				class="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border border-ink-700/70 bg-ink-900/80 px-2 py-1 text-2xs font-medium whitespace-nowrap text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100 sm:min-h-9 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
 				title="Black out screen for a dark bedroom"
 			>
 				<svg
@@ -290,7 +290,7 @@
 			{#if isAuthEnabled() && !authState.user}
 				<a
 					href="/login"
-					class="inline-flex min-h-8 items-center rounded-full border border-ink-700/70 bg-ink-900/80 px-2 py-1 text-[11px] font-medium whitespace-nowrap text-ink-300 transition-colors hover:border-lynx-500/50 hover:text-ink-100 sm:min-h-9 sm:px-3 sm:py-1.5 sm:text-xs"
+					class="inline-flex min-h-8 items-center rounded-full border border-ink-700/70 bg-ink-900/80 px-2 py-1 text-2xs font-medium whitespace-nowrap text-ink-300 transition-colors hover:border-lynx-500/50 hover:text-ink-100 sm:min-h-9 sm:px-3 sm:py-1.5 sm:text-xs"
 				>
 					Log in
 				</a>
@@ -384,7 +384,7 @@
 							</svg>
 							<span class="text-left leading-tight">
 								<span class="block text-xs font-medium sm:text-sm">Binaural</span>
-								<span class="block text-[11px] text-ink-400">Headphones</span>
+								<span class="block text-2xs text-ink-400">Headphones</span>
 							</span>
 						</span>
 					</label>
@@ -421,7 +421,7 @@
 							</svg>
 							<span class="text-left leading-tight">
 								<span class="block text-xs font-medium sm:text-sm">Isochronic</span>
-								<span class="block text-[11px] text-ink-400">Speakers</span>
+								<span class="block text-2xs text-ink-400">Speakers</span>
 							</span>
 						</span>
 					</label>
@@ -463,7 +463,7 @@
 			<AboutWaves bind:open={aboutOpen} />
 
 			<!-- Gentle listening safety note + footer About link -->
-			<footer class="px-2 pt-1 text-center text-[11px] leading-relaxed text-ink-400">
+			<footer class="px-2 pt-1 text-center text-2xs leading-relaxed text-ink-400">
 				<p>
 					Keep volume comfortable and low for sleep. Use headphones for binaural stereo beats, or
 					switch to isochronic tones for bedside speakers.
@@ -472,7 +472,7 @@
 					<button
 						type="button"
 						onclick={openAboutSection}
-						class="mt-1.5 cursor-pointer text-[11px] font-medium text-link transition-colors hover:text-link-hover"
+						class="mt-1.5 cursor-pointer text-2xs font-medium text-link transition-colors hover:text-link-hover"
 					>
 						About the science &amp; Red-Shift
 					</button>

@@ -260,7 +260,9 @@
 		<a href="/" class="text-sm font-medium text-link hover:text-link-hover hover:underline">
 			&larr; Back
 		</a>
-		<h1 class="mt-3 text-2xl font-semibold tracking-tight text-ink-100">Account settings</h1>
+		<h1 class="mt-3 font-brand text-2xl font-semibold tracking-[-0.02em] text-balance text-ink-100">
+			Account settings
+		</h1>
 		<p class="mt-1 text-sm text-ink-400">
 			Manage your profile, appearance, password, and security.
 		</p>

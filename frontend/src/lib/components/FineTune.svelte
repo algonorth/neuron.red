@@ -89,7 +89,7 @@
 			</svg>
 			<span>Fine-tune</span>
 		</span>
-		<span class="flex shrink-0 items-center gap-2 text-[11px] text-ink-400 tabular-nums">
+		<span class="flex shrink-0 items-center gap-2 text-2xs text-ink-400 tabular-nums">
 			<span>{activeBand.symbol} {beatHz.toFixed(1)} Hz · {carrierHz} Hz</span>
 			<svg
 				viewBox="0 0 24 24"
@@ -138,7 +138,7 @@
 											{band.symbol}
 											{band.name}
 										</span>
-										<span class="text-[11px] text-ink-400 tabular-nums">
+										<span class="text-2xs text-ink-400 tabular-nums">
 											{band.minHz}–{band.maxHz}
 										</span>
 									</span>
@@ -195,7 +195,7 @@
 
 					<!-- Centered band symbols in each 25% segment -->
 					<div
-						class="grid grid-cols-4 text-center text-[11px] font-medium text-ink-400"
+						class="grid grid-cols-4 text-center text-2xs font-medium text-ink-400"
 						aria-hidden="true"
 					>
 						<span>δ</span>
@@ -205,7 +205,7 @@
 					</div>
 
 					<!-- Mathematically accurate stop ticks at 0 / 25 / 50 / 75 / 100% -->
-					<div class="relative mt-0.5 h-4 text-[11px] text-ink-400 tabular-nums" aria-hidden="true">
+					<div class="relative mt-0.5 h-4 text-2xs text-ink-400 tabular-nums" aria-hidden="true">
 						<span class="absolute left-0">0.1 Hz</span>
 						<span class="absolute left-[25%] -translate-x-1/2">4 Hz</span>
 						<span class="absolute left-[50%] -translate-x-1/2">8 Hz</span>
@@ -237,7 +237,7 @@
 						oninput={(e) => onCarrierHz(Number(e.currentTarget.value))}
 					/>
 					<div
-						class="flex justify-between text-[11px] text-ink-400 tabular-nums"
+						class="flex justify-between text-2xs text-ink-400 tabular-nums"
 						aria-hidden="true"
 					>
 						<span>{MIN_CARRIER_HZ} Hz</span>

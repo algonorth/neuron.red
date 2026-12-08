@@ -38,7 +38,7 @@
 					<circle cx="12" cy="12" r="8.25" />
 				</svg>
 			</div>
-			<h1 class="text-xl font-semibold tracking-tight text-ink-100">This link has expired</h1>
+			<h1 class="font-brand text-xl font-semibold tracking-[-0.015em] text-balance text-ink-100">This link has expired</h1>
 			<p class="mt-2 text-sm text-ink-400">
 				Verification links only work for a little while. Log in and use the "Resend verification
 				email" banner to get a fresh one.
@@ -57,7 +57,7 @@
 					<circle cx="12" cy="12" r="8.25" />
 				</svg>
 			</div>
-			<h1 class="text-xl font-semibold tracking-tight text-ink-100">This link isn't valid</h1>
+			<h1 class="font-brand text-xl font-semibold tracking-[-0.015em] text-balance text-ink-100">This link isn't valid</h1>
 			<p class="mt-2 text-sm text-ink-400">
 				The verification link is broken or was already used. If your email still isn't verified, log
 				in and request a new one.
@@ -79,7 +79,7 @@
 					/>
 				</svg>
 			</div>
-			<h1 class="text-xl font-semibold tracking-tight text-ink-100">Email verified</h1>
+			<h1 class="font-brand text-xl font-semibold tracking-[-0.015em] text-balance text-ink-100">Email verified</h1>
 			<p class="mt-2 text-sm text-ink-400">You can close this tab and return to the app.</p>
 		{/if}
 		<a
