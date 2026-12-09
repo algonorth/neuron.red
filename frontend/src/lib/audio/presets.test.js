@@ -46,8 +46,8 @@ describe('brainwave band classification', () => {
 		expect(isOptimalBinauralCarrier(150)).toBe(false);
 	});
 
-	it('orders the 6 sleep presets from deepest (0.5 Hz) to lightest (10.0 Hz) without 15 Hz beta', () => {
-		expect(WAVE_PRESETS.map((p) => p.beatHz)).toEqual([0.5, 1.0, 2.0, 3.0, 6.0, 10.0]);
+	it('orders the 6 presets from deepest (1.0 Hz) to lightest (15.0 Hz)', () => {
+		expect(WAVE_PRESETS.map((p) => p.beatHz)).toEqual([1.0, 2.0, 3.0, 6.0, 10.0, 15.0]);
 	});
 });
 

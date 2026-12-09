@@ -139,24 +139,11 @@ export const BRAINWAVE_BANDS = [
 /** @type {readonly WavePreset[]} */
 export const WAVE_PRESETS = [
 	{
-		id: 'ultra-slow-n3-05hz',
-		name: 'Ultra-Slow N3',
-		subtitle: 'Slowest cortical slow wave',
-		whenToUse:
-			'Use for deep overnight rest when you want the slowest 2-second AASM N3 cortical oscillation cadence.',
-		band: 'delta',
-		beatHz: 0.5,
-		carrierHz: 200,
-		noiseLevel: 0.18,
-		reference:
-			'AASM Stage N3 lower boundary (0.5 Hz, 2000 ms period) — matches ultra-slow cortical up/down oscillations on a 200 Hz carrier (199.75 / 200.25 Hz).'
-	},
-	{
 		id: 'sws-delta-1hz',
 		name: 'Slow-Wave N3',
-		subtitle: 'Deep dreamless rest',
+		subtitle: 'Deepest dreamless rest',
 		whenToUse:
-			'Use for overnight playback or when you are already drowsy and want a classic deep slow-wave delta cadence.',
+			'Use for overnight playback or when you are already drowsy and want the slowest, deepest delta cadence.',
 		band: 'delta',
 		beatHz: 1.0,
 		carrierHz: 200,
@@ -214,6 +201,19 @@ export const WAVE_PRESETS = [
 		noiseLevel: 0.1,
 		reference:
 			'AASM eyes-closed wakefulness (8–13 Hz alpha) — 10.0 Hz matches the typical posterior dominant relaxed alpha rhythm.'
+	},
+	{
+		id: 'calm-focus',
+		name: 'Low Beta Focus',
+		subtitle: 'Calm daytime focus',
+		whenToUse:
+			'Use during the day for reading, studying, or steady concentration—skip right before bed.',
+		band: 'beta',
+		beatHz: 15.0,
+		carrierHz: 300,
+		noiseLevel: 0,
+		reference:
+			'Low-beta band (13–30 Hz) on a 300 Hz carrier — within Oster (1973) and Perrott & Nelson (1969) peak binaural phase-locking limits.'
 	}
 ];
 
