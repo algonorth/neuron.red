@@ -469,31 +469,44 @@
 
 			<AboutWaves bind:open={aboutOpen} />
 
-			<!-- Gentle listening safety note + footer utility links -->
+			<!-- Gentle listening safety note + footer About link & reset button -->
 			<footer class="px-2 pt-1 text-center text-2xs leading-relaxed text-ink-400">
 				<p>
 					Keep volume comfortable and low for sleep. Use headphones for binaural stereo beats, or
 					switch to isochronic tones for bedside speakers.
 				</p>
-				<div class="mt-1.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
-					{#if !aboutOpen}
-						<button
-							type="button"
-							onclick={openAboutSection}
-							class="cursor-pointer text-2xs font-medium text-link transition-colors hover:text-link-hover"
-						>
-							About the science &amp; Red-Shift
-						</button>
-						<span class="text-ink-600" aria-hidden="true">·</span>
-					{/if}
+				{#if !aboutOpen}
+					<button
+						type="button"
+						onclick={openAboutSection}
+						class="mt-1.5 cursor-pointer text-2xs font-medium text-link transition-colors hover:text-link-hover"
+					>
+						About the science &amp; Red-Shift
+					</button>
+				{/if}
+				<div class="mt-3 flex justify-center">
 					<button
 						type="button"
 						onclick={resetSleepSettings}
 						disabled={isDefaultSettings}
 						title="Restore Clinical Delta, Binaural, 55% volume, and 30 min timer"
-						class="cursor-pointer text-2xs font-medium text-ink-400 transition-colors hover:text-ink-200 disabled:cursor-default disabled:opacity-45 disabled:hover:text-ink-400"
+						class="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-ink-700/80 bg-ink-900/80 px-3.5 py-1.5 text-xs font-medium text-ink-200 transition-colors hover:border-ink-500 hover:bg-ink-800/80 hover:text-ink-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lynx-500 disabled:cursor-default disabled:border-ink-800/80 disabled:bg-ink-900/40 disabled:text-ink-500 disabled:hover:border-ink-800/80 disabled:hover:bg-ink-900/40 disabled:hover:text-ink-500"
 					>
-						Reset to defaults
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.6"
+							class="size-3.5 shrink-0"
+							aria-hidden="true"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3"
+							/>
+						</svg>
+						<span>Reset to defaults</span>
 					</button>
 				</div>
 			</footer>
