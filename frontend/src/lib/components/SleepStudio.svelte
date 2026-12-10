@@ -172,7 +172,7 @@
 					>
 						neuron<span class="text-lynx-400">.red</span>
 					</h1>
-					<p class="hidden text-2xs text-ink-400 sm:block">Achieve better sleep</p>
+					<p class="hidden text-2xs text-ink-400 sm:block">Tuning your brainwaves for deep sleep</p>
 				</div>
 			</div>
 		{/if}

@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>neuron.red · Achieve better sleep</title>
+	<title>neuron.red · Tuning your brainwaves for deep sleep</title>
 </svelte:head>
 
 <SleepStudio />
