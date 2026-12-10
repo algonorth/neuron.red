@@ -202,8 +202,8 @@
 									class="font-mono text-ink-300"
 								>
 									#cf303a
-								</span>) instead of bright blue or high-luminance gold, keeping green subpixel output
-								near
+								</span>) instead of bright blue or high-luminance gold, keeping green subpixel
+								output near
 								<span class="text-ink-200">3% linear emission</span> while preserving crisp contrast.
 							</li>
 							<li>
