@@ -3,6 +3,9 @@ import { fireEvent, render, screen } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import SleepStudio from './SleepStudio.svelte';
 import {
+	DEFAULT_SLEEP_SETTINGS,
+	SLEEP_SETTINGS_KEY,
+	resetSleepSettings,
 	setWaveEngineForTesting,
 	sleepState,
 	startPlayback,
@@ -35,6 +38,7 @@ describe('SleepStudio', () => {
 		wakeScreen();
 		fakeEngine = createFakeEngine();
 		setWaveEngineForTesting(/** @type {any} */ (fakeEngine));
+		resetSleepSettings();
 	});
 
 	afterEach(() => {
@@ -80,5 +84,34 @@ describe('SleepStudio', () => {
 		await fireEvent.click(alphaRadio);
 		expect(sleepState.activePresetId).toBe('evening-unwind');
 		expect(sleepState.beatHz).toBe(10.0);
+	});
+
+	it('resets customized settings back to factory defaults via the reset button', async () => {
+		render(SleepStudio);
+
+		const resetBtn = /** @type {HTMLButtonElement} */ (
+			screen.getByRole('button', { name: /Reset to defaults/i })
+		);
+		expect(resetBtn.disabled).toBe(true);
+
+		const betaRadio = screen.getByRole('radio', { name: /Low Beta Focus/i });
+		await fireEvent.click(betaRadio);
+		await tick();
+
+		expect(sleepState.activePresetId).toBe('calm-focus');
+		expect(localStorage.getItem(SLEEP_SETTINGS_KEY)).not.toBeNull();
+		expect(resetBtn.disabled).toBe(false);
+
+		await fireEvent.click(resetBtn);
+		await tick();
+
+		expect(sleepState.activePresetId).toBe(DEFAULT_SLEEP_SETTINGS.activePresetId);
+		expect(sleepState.beatHz).toBe(DEFAULT_SLEEP_SETTINGS.beatHz);
+		expect(sleepState.carrierHz).toBe(DEFAULT_SLEEP_SETTINGS.carrierHz);
+		expect(sleepState.mode).toBe(DEFAULT_SLEEP_SETTINGS.mode);
+		expect(sleepState.volume).toBe(DEFAULT_SLEEP_SETTINGS.volume);
+		expect(sleepState.timerMinutes).toBe(DEFAULT_SLEEP_SETTINGS.timerMinutes);
+		expect(localStorage.getItem(SLEEP_SETTINGS_KEY)).toBeNull();
+		expect(resetBtn.disabled).toBe(true);
 	});
 });

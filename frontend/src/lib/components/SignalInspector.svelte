@@ -201,7 +201,7 @@
 					<div class="mb-1.5 flex items-center justify-between gap-2 text-2xs text-ink-400">
 						<span>
 							{playing
-								? `Live Web Audio output (${(sampleRate / 1000).toFixed(1)} kHz, pre-noise)`
+								? `Live Web Audio output (${(sampleRate / 1000).toFixed(1)} kHz)`
 								: 'Press Begin to inspect live FFT & waveform'}
 						</span>
 						{#if mode === 'binaural'}

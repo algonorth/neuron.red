@@ -2,69 +2,43 @@
 	import { TIMER_OPTIONS, formatTimerLong } from '#lib/audio/presets.js';
 
 	/**
-	 * Everyday bedside controls: Volume, Brown noise, and Sleep timer chip.
+	 * Everyday bedside controls: Volume and Sleep timer.
 	 *
 	 * @typedef {{
 	 *   volume: number,
-	 *   noiseLevel: number,
 	 *   timerMinutes: number,
 	 *   onVolume: (v: number) => void,
-	 *   onNoiseLevel: (v: number) => void,
 	 *   onTimerMinutes: (mins: number) => void
 	 * }} Props
 	 */
 
 	/** @type {Props} */
-	let { volume, noiseLevel, timerMinutes, onVolume, onNoiseLevel, onTimerMinutes } = $props();
+	let { volume, timerMinutes, onVolume, onTimerMinutes } = $props();
 
 	let volumePct = $derived(Math.round(volume * 100));
-	let noisePct = $derived(Math.round(noiseLevel * 100));
 </script>
 
 <section
 	class="space-y-4 rounded-2xl border border-ink-800 bg-ink-900/75 p-4 shadow-lg shadow-black/10 sm:p-5 dark:shadow-black/25"
-	aria-label="Mix and sleep timer"
+	aria-label="Volume and sleep timer"
 >
-	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-		<div>
-			<div class="flex items-baseline justify-between gap-2">
-				<label for="master-volume" class="text-xs font-medium text-ink-200">Volume</label>
-				<span class="text-xs text-ink-300 tabular-nums">{volumePct}%</span>
-			</div>
-			<input
-				id="master-volume"
-				type="range"
-				class="sleep-slider"
-				style:--fill={`${volumePct}%`}
-				min="0"
-				max="1"
-				step="0.01"
-				value={volume}
-				aria-valuetext={`${volumePct}%`}
-				oninput={(e) => onVolume(Number(e.currentTarget.value))}
-			/>
+	<div>
+		<div class="flex items-baseline justify-between gap-2">
+			<label for="master-volume" class="text-xs font-medium text-ink-200">Volume</label>
+			<span class="text-xs text-ink-300 tabular-nums">{volumePct}%</span>
 		</div>
-
-		<div>
-			<div class="flex items-baseline justify-between gap-2">
-				<label for="brown-noise" class="text-xs font-medium text-ink-200">Brown noise</label>
-				<span class="text-xs text-ink-300 tabular-nums">
-					{noiseLevel === 0 ? 'Off' : `${noisePct}%`}
-				</span>
-			</div>
-			<input
-				id="brown-noise"
-				type="range"
-				class="sleep-slider"
-				style:--fill={`${noisePct}%`}
-				min="0"
-				max="1"
-				step="0.01"
-				value={noiseLevel}
-				aria-valuetext={noiseLevel === 0 ? 'Off' : `${noisePct}%`}
-				oninput={(e) => onNoiseLevel(Number(e.currentTarget.value))}
-			/>
-		</div>
+		<input
+			id="master-volume"
+			type="range"
+			class="sleep-slider"
+			style:--fill={`${volumePct}%`}
+			min="0"
+			max="1"
+			step="0.01"
+			value={volume}
+			aria-valuetext={`${volumePct}%`}
+			oninput={(e) => onVolume(Number(e.currentTarget.value))}
+		/>
 	</div>
 
 	<div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink-800/80 pt-3.5">

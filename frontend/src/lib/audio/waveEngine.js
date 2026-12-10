@@ -15,7 +15,6 @@ import {
  * @property {number} beatHz
  * @property {number} carrierHz
  * @property {number} volume
- * @property {number} noiseLevel
  */
 
 /**
@@ -64,46 +63,6 @@ export function createIsochronicCurve(beatHz, samples = 2048) {
 		curve[i] = evaluateIsochronicShaper(x, transitionWidth);
 	}
 	return curve;
-}
-
-/**
- * Generate a seamlessly looping stereo brown-noise buffer (soft bedside warmth).
- *
- * @param {BaseAudioContext} ctx
- * @param {number} [durationSec]
- * @returns {AudioBuffer}
- */
-function createBrownNoiseBuffer(ctx, durationSec = 6) {
-	const sampleRate = ctx.sampleRate || 44100;
-	const length = Math.max(1024, Math.floor(sampleRate * durationSec));
-	const fadeSamples = Math.min(Math.floor(sampleRate * 0.25), Math.floor(length / 4));
-	const buffer = ctx.createBuffer(2, length, sampleRate);
-
-	for (let ch = 0; ch < 2; ch++) {
-		const data = buffer.getChannelData(ch);
-		const total = length + fadeSamples;
-		const raw = new Float32Array(total);
-		let last = 0;
-		let peak = 0.001;
-		for (let i = 0; i < total; i++) {
-			const white = Math.random() * 2 - 1;
-			last = (last + 0.02 * white) / 1.02;
-			raw[i] = last;
-			const abs = Math.abs(last);
-			if (abs > peak) peak = abs;
-		}
-		const scale = 0.65 / peak;
-		for (let i = 0; i < length; i++) {
-			data[i] = raw[i] * scale;
-		}
-		for (let i = 0; i < fadeSamples; i++) {
-			const t = i / fadeSamples;
-			const fadeIn = Math.sin(t * Math.PI * 0.5);
-			const fadeOut = Math.cos(t * Math.PI * 0.5);
-			data[i] = data[i] * fadeIn + raw[length + i] * scale * fadeOut;
-		}
-	}
-	return buffer;
 }
 
 /**
@@ -156,15 +115,15 @@ function estimatePeakHzFromSpectrum(dbSpectrum, sampleRate, fftSize, minHz = 60,
 }
 
 /**
- * Research-grade procedural Web Audio synthesizer for binaural beats,
- * isochronic tones, and a soft brown-noise bedside bed.
+ * Research-grade procedural Web Audio synthesizer for binaural beats and
+ * isochronic tones.
  *
  * Key acoustic guarantees:
  * 1. Pure discrete stereo L/R isolation in Binaural mode (no stereo-linked
  *    compressor, no harmonic distortion, explicit 2-channel discrete routing).
  * 2. True 100%-depth, 50%-duty-cycle isochronic pulses with raised-cosine
  *    (Hann) rise/fall ramps driven by an audio-rate triangle LFO + shaper.
- * 3. Live dual-channel AnalyserNode taps on the pure wave bus (pre-noise)
+ * 3. Live dual-channel AnalyserNode taps on the pure stereo wave bus
  *    so the UI can inspect and verify the actual generated L/R frequencies.
  */
 export class WaveEngine {
@@ -203,8 +162,6 @@ export class WaveEngine {
 		this._oscLfo = null;
 		/** @type {WaveShaperNode | null} */
 		this._isoShaper = null;
-		/** @type {AudioBufferSourceNode | null} */
-		this._noiseSource = null;
 
 		/** @type {GainNode | null} */
 		this._binauralGain = null;
@@ -212,8 +169,6 @@ export class WaveEngine {
 		this._isoGain = null;
 		/** @type {GainNode | null} */
 		this._waveBusGain = null;
-		/** @type {GainNode | null} */
-		this._noiseGain = null;
 		/** @type {GainNode | null} */
 		this._masterGain = null;
 		/** @type {GainNode | null} */
@@ -229,8 +184,7 @@ export class WaveEngine {
 			mode: 'binaural',
 			beatHz: 3.0,
 			carrierHz: 250,
-			volume: 0.55,
-			noiseLevel: 0.14
+			volume: 0.55
 		};
 	}
 
@@ -254,8 +208,7 @@ export class WaveEngine {
 			mode: config.mode ?? this._config.mode,
 			beatHz: clampBeatHz(config.beatHz ?? this._config.beatHz),
 			carrierHz: clampCarrierHz(config.carrierHz ?? this._config.carrierHz),
-			volume: clamp(config.volume ?? this._config.volume, 0, 1),
-			noiseLevel: clamp(config.noiseLevel ?? this._config.noiseLevel, 0, 1)
+			volume: clamp(config.volume ?? this._config.volume, 0, 1)
 		};
 
 		if (this._stopTimer !== null) {
@@ -349,7 +302,6 @@ export class WaveEngine {
 		if (patch.beatHz !== undefined) this._config.beatHz = clampBeatHz(patch.beatHz);
 		if (patch.carrierHz !== undefined) this._config.carrierHz = clampCarrierHz(patch.carrierHz);
 		if (patch.volume !== undefined) this._config.volume = clamp(patch.volume, 0, 1);
-		if (patch.noiseLevel !== undefined) this._config.noiseLevel = clamp(patch.noiseLevel, 0, 1);
 
 		if (this._ctx && this._oscLeft) {
 			if (beatChanged && this._isoShaper) {
@@ -503,48 +455,22 @@ export class WaveEngine {
 		isoMerger.connect(isoGain);
 		isoGain.connect(waveBusGain);
 
-		// --- Branch 3: Soft Brown Noise Bedside Floor (independent of pure wave bus) ---
-		const noiseSource = ctx.createBufferSource();
-		noiseSource.buffer = createBrownNoiseBuffer(ctx, 6);
-		noiseSource.loop = true;
-
-		const noiseFilter = ctx.createBiquadFilter();
-		noiseFilter.type = 'lowpass';
-		noiseFilter.frequency.setValueAtTime(340, now);
-		noiseFilter.Q.setValueAtTime(0.5, now);
-
-		const noiseGain = ctx.createGain();
-		noiseGain.gain.setValueAtTime(this._noiseToGain(this._config.noiseLevel), now);
-
-		noiseSource.connect(noiseFilter);
-		noiseFilter.connect(noiseGain);
-		noiseGain.connect(masterGain);
-
 		// Start all sources synchronized.
 		oscLeft.start(now);
 		oscRight.start(now);
 		oscIsoMain.start(now);
 		oscLfo.start(now);
-		noiseSource.start(now);
 
 		this._oscLeft = oscLeft;
 		this._oscRight = oscRight;
 		this._oscIsoMain = oscIsoMain;
 		this._oscLfo = oscLfo;
 		this._isoShaper = isoShaper;
-		this._noiseSource = noiseSource;
 		this._binauralGain = binauralGain;
 		this._isoGain = isoGain;
 		this._waveBusGain = waveBusGain;
-		this._noiseGain = noiseGain;
 		this._masterGain = masterGain;
 		this._envelopeGain = envelopeGain;
-	}
-
-	/** @param {number} level */
-	_noiseToGain(level) {
-		const clamped = clamp(level, 0, 1);
-		return Math.pow(clamped, 1.5) * 0.6;
 	}
 
 	/** @param {number} timeConstant */
@@ -563,21 +489,10 @@ export class WaveEngine {
 		this._isoGain?.gain.setTargetAtTime(isBinaural ? 0 : 0.9, now, 0.12);
 
 		this._masterGain?.gain.setTargetAtTime(volumeToGain(this._config.volume), now, timeConstant);
-		this._noiseGain?.gain.setTargetAtTime(
-			this._noiseToGain(this._config.noiseLevel),
-			now,
-			timeConstant
-		);
 	}
 
 	_teardownNodes() {
-		const sources = [
-			this._oscLeft,
-			this._oscRight,
-			this._oscIsoMain,
-			this._oscLfo,
-			this._noiseSource
-		];
+		const sources = [this._oscLeft, this._oscRight, this._oscIsoMain, this._oscLfo];
 		for (const node of sources) {
 			if (!node) continue;
 			try {
@@ -597,7 +512,6 @@ export class WaveEngine {
 			this._binauralGain,
 			this._isoGain,
 			this._waveBusGain,
-			this._noiseGain,
 			this._masterGain,
 			this._envelopeGain,
 			this._leftAnalyser,
@@ -616,11 +530,9 @@ export class WaveEngine {
 		this._oscIsoMain = null;
 		this._oscLfo = null;
 		this._isoShaper = null;
-		this._noiseSource = null;
 		this._binauralGain = null;
 		this._isoGain = null;
 		this._waveBusGain = null;
-		this._noiseGain = null;
 		this._masterGain = null;
 		this._envelopeGain = null;
 		this._leftAnalyser = null;

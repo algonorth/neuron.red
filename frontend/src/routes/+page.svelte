@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>neuron.red · Sleep Waves</title>
+	<title>neuron.red · Achieve better sleep</title>
 </svelte:head>
 
 <SleepStudio />

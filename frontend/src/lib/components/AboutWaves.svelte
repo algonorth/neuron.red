@@ -73,8 +73,8 @@
 								<span class="font-medium text-ink-200">Accidental frequency doubling:</span>
 								Applying
 								<span class="font-mono text-ink-300">±beatHz</span> to each ear instead of
-								<span class="font-mono text-ink-300">±beatHz / 2</span>—or full-wave rectifying an
-								LFO (<span class="font-mono text-ink-300">|sin|</span>)—produces
+								<span class="font-mono text-ink-300">±beatHz / 2</span>, or full-wave rectifying an
+								LFO (<span class="font-mono text-ink-300">|sin|</span>), produces
 								<span class="text-ink-200">2× the advertised frequency</span>, turning a 2 Hz Delta
 								wave into 4 Hz Theta.
 							</li>
@@ -91,7 +91,7 @@
 									Harmonic distortion on sub-100 Hz carriers:
 								</span>
 								Small earbud and phone speakers struggle below 100 Hz and distort fundamentals into 2nd
-								harmonics—which beat at twice the target frequency.
+								harmonics, which beat at twice the target frequency.
 							</li>
 							<li>
 								<span class="font-medium text-ink-200">Jittery or harsh isochronic pulses:</span>
@@ -114,7 +114,7 @@
 								<p class="mt-1 text-xs leading-relaxed text-ink-400">
 									<em>Oster (1973, Scientific American)</em>, <em>Licklider et al. (1950)</em>, and
 									<em>Perrott &amp; Nelson (1969)</em> showed that binaural beats depend on
-									phase-locking in the brainstem's superior olivary complex—peaking between
+									phase-locking in the brainstem's superior olivary complex, peaking between
 									<span class="text-ink-200">200–500 Hz</span> and fading sharply above 1,000 Hz.
 								</p>
 							</div>
@@ -169,12 +169,12 @@
 									Audio-rate raised-cosine isochronic shaping:
 								</span>
 								In Isochronic mode, an audio-rate triangle LFO drives a 2048-point odd-symmetric Hann
-								shaper (<span class="tabular-nums">4×</span> oversampled)—locking in exact 50.0% duty
+								shaper (<span class="tabular-nums">4×</span> oversampled), locking in exact 50.0% duty
 								cycle, 100% silence-to-peak depth, and click-free ramps across 0.1–30.0 Hz.
 							</li>
 							<li>
 								<span class="font-medium text-ink-200">Real-time signal verification:</span>
-								Built-in oscilloscope and FFT analysis tap directly off the pre-noise stereo bus to measure
+								Built-in oscilloscope and FFT analysis tap directly off the pure stereo bus to measure
 								Left/Right carrier frequencies, beat difference (<span
 									class="font-mono text-ink-300"
 								>
@@ -202,7 +202,7 @@
 									class="font-mono text-ink-300"
 								>
 									#cf303a
-								</span>) instead of bright blue or high-luminance gold—keeping green subpixel output
+								</span>) instead of bright blue or high-luminance gold, keeping green subpixel output
 								near
 								<span class="text-ink-200">3% linear emission</span> while preserving crisp contrast.
 							</li>
@@ -210,8 +210,8 @@
 								<span class="font-medium text-ink-200">
 									True zero-blue Red-Shift (<span class="font-mono text-ink-300">B = 00</span>):
 								</span>
-								Red-Shift switches every theme token—text, controls, borders, status alerts, the breathing
-								orb canvas, and the live oscilloscope—to strict
+								Red-Shift switches every theme token (text, controls, borders, status alerts, the breathing
+								orb canvas, and the live oscilloscope) to strict
 								<span class="font-mono text-ink-300">B = 00</span> long-wavelength red on pure
 								<span class="font-mono text-ink-300">#000000</span> OLED black, cutting blue subpixel
 								emission to zero and using dark zero-light labels on filled buttons.

@@ -2,7 +2,7 @@
 
 **Most sleep wave apps out there aren't generating the waves correctly.**
 
-`neuron.red` is a brainwave sleep studio that synthesizes pure, research-grade **binaural beats** and **isochronic tones** live in the Web Audio API—with zero lossy MP3 compression, zero stereo crosstalk, an automated acoustic DSP verification suite, a live real-time FFT oscilloscope, and a zero-blue-light **Red-Shift** bedroom interface.
+`neuron.red` is a brainwave sleep studio that synthesizes pure, research-grade **binaural beats** and **isochronic tones** live in the Web Audio API, with zero lossy MP3 compression, zero stereo crosstalk, an automated acoustic DSP verification suite, a live real-time FFT oscilloscope, and a zero-blue-light **Red-Shift** bedroom interface.
 
 ---
 
@@ -10,8 +10,8 @@
 
 - **Pure Binaural Beats (Headphones):** Symmetrical stereo synthesis (`carrier - beat/2` left, `carrier + beat/2` right) routed through an explicit 2-channel discrete stereo bus (`channelInterpretation = 'discrete'`) with no shared stereo compressor or reverb to introduce cross-channel AM pumping.
 - **Study-Grade Isochronic Tones (Speakers & Headphones):** Audio-rate triangle LFO driving a 2048-point odd-symmetric raised-cosine (Hann) `WaveShaperNode` (`4×` oversampled), locking in **100% modulation depth** (true silence to peak), an exact **50% duty cycle**, and smooth **10–30 ms click-free ramps**.
-- **All Four Brainwave Bands + Curated Presets:** Delta (`0.5–4.0 Hz`, plus manual sub-delta down to `0.1 Hz`), Theta (`4.0–8.0 Hz`), Alpha (`8.0–13.0 Hz`), and Beta (`13.0–30.0 Hz`) with live sliders for beat frequency (`0.1–30.0 Hz`), carrier pitch (`100–500 Hz`, highlighting the 200–500 Hz optimal binaural window), perceptual master volume, and an optional seamless brown-noise floor.
-- **Live Signal Verification & Oscilloscope:** Expandable real-time inspector tapped directly off the pre-noise stereo wave bus via dual 16384-point `AnalyserNode`s, displaying live L/R waveforms, measured FFT carrier frequencies, exact beat difference (`Δf`), wave period (`T` in ms), and study notes.
+- **All Four Brainwave Bands + Curated Presets:** Delta (`0.5–4.0 Hz`, plus manual sub-delta down to `0.1 Hz`), Theta (`4.0–8.0 Hz`), Alpha (`8.0–13.0 Hz`), and Beta (`13.0–30.0 Hz`) with live sliders for beat frequency (`0.1–30.0 Hz`), carrier pitch (`100–500 Hz`, highlighting the 200–500 Hz optimal binaural window), and perceptual master volume.
+- **Live Signal Verification & Oscilloscope:** Expandable real-time inspector tapped directly off the pure stereo wave bus via dual 16384-point `AnalyserNode`s, displaying live L/R waveforms, measured FFT carrier frequencies, exact beat difference (`Δf`), wave period (`T` in ms), and study notes.
 - **Bedroom-First UX:**
   - **Red-Shift Night Mode:** Off by default (Midnight Crimson), with a one-tap toggle into true zero-blue (`B = 00`) long-wavelength red on pure `#000000` OLED black (`data-night-shift="red"`, remembered in `localStorage` and restored pre-paint before hydration) to protect melatonin in a dark bedroom.
   - **Breathing Orb Visualizer:** Soft concentric rings paced to a band-tuned inhale/exhale cycle.
@@ -40,8 +40,8 @@ Automated PCM acoustic verification lives in `frontend/src/lib/audio/verificatio
 
 ## Stack
 
-- **`frontend/`** — SvelteKit 3 / Svelte 5 (runes) SPA built with `adapter-static`, wrapped in Capacitor (`red.neuron.app`) for Android & iOS. Tailwind CSS 4, Web Audio API.
-- **`backend/`** — Laravel 13 (PHP 8.5) JSON API with Sanctum + Fortify actions and Postgres, running via Laravel Sail (Docker) in dev and the included Docker stack in production.
+- **`frontend/`**: SvelteKit 3 / Svelte 5 (runes) SPA built with `adapter-static`, wrapped in Capacitor (`red.neuron.app`) for Android & iOS. Tailwind CSS 4, Web Audio API.
+- **`backend/`**: Laravel 13 (PHP 8.5) JSON API with Sanctum + Fortify actions and Postgres, running via Laravel Sail (Docker) in dev and the included Docker stack in production.
 
 ---
 
@@ -49,7 +49,7 @@ Automated PCM acoustic verification lives in `frontend/src/lib/audio/verificatio
 
 Requirements: **Node 22+** (see `frontend/.nvmrc`). Docker is only needed if you want to run the Laravel backend for accounts/auth.
 
-### Quick start (sleep studio only — no Docker required)
+### Quick start (sleep studio only, no Docker required)
 
 ```sh
 cd frontend
@@ -60,7 +60,7 @@ npm run dev       # SPA at http://localhost:5180
 ### Full stack (with accounts & API backend)
 
 ```sh
-# Backend — first run
+# Backend (first run)
 cd backend
 composer setup                    # .env, key, migrations, storage link
 ./vendor/bin/sail up -d           # API at http://localhost:8180, Postgres at :5480
@@ -114,4 +114,4 @@ Replace the source icons and splash screens in `frontend/assets/` and run `npm r
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

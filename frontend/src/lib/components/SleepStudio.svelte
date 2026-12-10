@@ -3,13 +3,14 @@
 	import { fade, fly } from 'svelte/transition';
 	import { WAVE_PRESETS, formatChannelHz, getBinauralFrequencies } from '#lib/audio/presets.js';
 	import {
+		DEFAULT_SLEEP_SETTINGS,
 		applyPreset,
+		resetSleepSettings,
 		selectBand,
 		setBeatHz,
 		setCarrierHz,
 		setEntrainmentMode,
 		setNightShift,
-		setNoiseLevel,
 		setTimerMinutes,
 		setVolume,
 		sleepState,
@@ -32,6 +33,14 @@
 	import ThemePicker from '#lib/components/ThemePicker.svelte';
 
 	let activePreset = $derived(WAVE_PRESETS.find((p) => p.id === sleepState.activePresetId) ?? null);
+	let isDefaultSettings = $derived(
+		sleepState.mode === DEFAULT_SLEEP_SETTINGS.mode &&
+			Math.abs(sleepState.beatHz - DEFAULT_SLEEP_SETTINGS.beatHz) < 1e-4 &&
+			sleepState.carrierHz === DEFAULT_SLEEP_SETTINGS.carrierHz &&
+			Math.abs(sleepState.volume - DEFAULT_SLEEP_SETTINGS.volume) < 1e-4 &&
+			sleepState.timerMinutes === DEFAULT_SLEEP_SETTINGS.timerMinutes &&
+			sleepState.activePresetId === DEFAULT_SLEEP_SETTINGS.activePresetId
+	);
 	let stereo = $derived(getBinauralFrequencies(sleepState.carrierHz, sleepState.beatHz));
 
 	/** @type {'dusk' | 'paper' | 'red'} */
@@ -428,13 +437,11 @@
 				</div>
 			</fieldset>
 
-			<!-- Everyday mix & timer controls -->
+			<!-- Everyday volume & timer controls -->
 			<MixControls
 				volume={sleepState.volume}
-				noiseLevel={sleepState.noiseLevel}
 				timerMinutes={sleepState.timerMinutes}
 				onVolume={setVolume}
-				onNoiseLevel={setNoiseLevel}
 				onTimerMinutes={setTimerMinutes}
 			/>
 		</div>
@@ -462,21 +469,33 @@
 
 			<AboutWaves bind:open={aboutOpen} />
 
-			<!-- Gentle listening safety note + footer About link -->
+			<!-- Gentle listening safety note + footer utility links -->
 			<footer class="px-2 pt-1 text-center text-2xs leading-relaxed text-ink-400">
 				<p>
 					Keep volume comfortable and low for sleep. Use headphones for binaural stereo beats, or
 					switch to isochronic tones for bedside speakers.
 				</p>
-				{#if !aboutOpen}
+				<div class="mt-1.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+					{#if !aboutOpen}
+						<button
+							type="button"
+							onclick={openAboutSection}
+							class="cursor-pointer text-2xs font-medium text-link transition-colors hover:text-link-hover"
+						>
+							About the science &amp; Red-Shift
+						</button>
+						<span class="text-ink-600" aria-hidden="true">·</span>
+					{/if}
 					<button
 						type="button"
-						onclick={openAboutSection}
-						class="mt-1.5 cursor-pointer text-2xs font-medium text-link transition-colors hover:text-link-hover"
+						onclick={resetSleepSettings}
+						disabled={isDefaultSettings}
+						title="Restore Clinical Delta, Binaural, 55% volume, and 30 min timer"
+						class="cursor-pointer text-2xs font-medium text-ink-400 transition-colors hover:text-ink-200 disabled:cursor-default disabled:opacity-45 disabled:hover:text-ink-400"
 					>
-						About the science &amp; Red-Shift
+						Reset to defaults
 					</button>
-				{/if}
+				</div>
 			</footer>
 		</div>
 	</div>

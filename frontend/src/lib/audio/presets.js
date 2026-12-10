@@ -43,7 +43,6 @@
  * @property {BrainwaveBandId} band
  * @property {number} beatHz
  * @property {number} carrierHz
- * @property {number} noiseLevel
  * @property {string} reference
  */
 
@@ -67,7 +66,7 @@ export const MAX_CARRIER_HZ = 500;
 export const OPTIMAL_CARRIER_MIN_HZ = 200;
 export const OPTIMAL_CARRIER_MAX_HZ = 500;
 
-/** Peak master gain kept below clipping with headroom for optional brown noise. */
+/** Peak master gain kept comfortably below clipping for bedside playback. */
 export const MAX_MASTER_GAIN = 0.28;
 
 /** @type {readonly BrainwaveBand[]} */
@@ -147,9 +146,8 @@ export const WAVE_PRESETS = [
 		band: 'delta',
 		beatHz: 1.0,
 		carrierHz: 200,
-		noiseLevel: 0.18,
 		reference:
-			'AASM Stage N3 Slow-Wave Sleep (0.5–2.0 Hz) — 1.0 Hz sits near the center of human frontal delta slow waves (1000 ms period).'
+			'AASM Stage N3 Slow-Wave Sleep (0.5–2.0 Hz). 1.0 Hz sits near the center of human frontal delta slow waves (1000 ms period).'
 	},
 	{
 		id: 'deep-delta-2hz',
@@ -159,7 +157,6 @@ export const WAVE_PRESETS = [
 		band: 'delta',
 		beatHz: 2.0,
 		carrierHz: 220,
-		noiseLevel: 0.16,
 		reference:
 			'AASM Stage N3 upper boundary (2.0 Hz, 500 ms period) on a 220 Hz carrier inside the optimal 200–500 Hz binaural window.'
 	},
@@ -172,9 +169,8 @@ export const WAVE_PRESETS = [
 		band: 'delta',
 		beatHz: 3.0,
 		carrierHz: 250,
-		noiseLevel: 0.14,
 		reference:
-			'Jirakittayakorn & Wongsawat (2018) — 3.0 Hz on a 250 Hz carrier (248.5 / 251.5 Hz) shortened N3 latency and lengthened slow-wave sleep.'
+			'Jirakittayakorn & Wongsawat (2018): 3.0 Hz on a 250 Hz carrier (248.5 / 251.5 Hz) shortened N3 latency and lengthened slow-wave sleep.'
 	},
 	{
 		id: 'twilight-theta',
@@ -185,35 +181,32 @@ export const WAVE_PRESETS = [
 		band: 'theta',
 		beatHz: 6.0,
 		carrierHz: 250,
-		noiseLevel: 0.12,
 		reference:
-			'AASM Stage N1 sleep onset (4–7 Hz theta) — theta replaces waking occipital alpha as you begin drifting off.'
+			'AASM Stage N1 sleep onset (4–7 Hz theta). Theta replaces waking occipital alpha as you begin drifting off.'
 	},
 	{
 		id: 'evening-unwind',
 		name: 'Alpha Unwind',
 		subtitle: 'Quiet a racing mind',
 		whenToUse:
-			'Use while winding down before lights out—or resting with eyes closed—when your mind is still spinning from the day.',
+			'Use while winding down before lights out, or resting with eyes closed, when your mind is still spinning from the day.',
 		band: 'alpha',
 		beatHz: 10.0,
 		carrierHz: 250,
-		noiseLevel: 0.1,
 		reference:
-			'AASM eyes-closed wakefulness (8–13 Hz alpha) — 10.0 Hz matches the typical posterior dominant relaxed alpha rhythm.'
+			'AASM eyes-closed wakefulness (8–13 Hz alpha). 10.0 Hz matches the typical posterior dominant relaxed alpha rhythm.'
 	},
 	{
 		id: 'calm-focus',
 		name: 'Low Beta Focus',
 		subtitle: 'Calm daytime focus',
 		whenToUse:
-			'Use during the day for reading, studying, or steady concentration—skip right before bed.',
+			'Use during the day for reading, studying, or steady concentration. Skip right before bed.',
 		band: 'beta',
 		beatHz: 15.0,
 		carrierHz: 300,
-		noiseLevel: 0,
 		reference:
-			'Low-beta band (13–30 Hz) on a 300 Hz carrier — within Oster (1973) and Perrott & Nelson (1969) peak binaural phase-locking limits.'
+			'Low-beta band (13–30 Hz) on a 300 Hz carrier, within Oster (1973) and Perrott & Nelson (1969) peak binaural phase-locking limits.'
 	}
 ];
 

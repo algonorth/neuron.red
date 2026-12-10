@@ -25,23 +25,24 @@ const FADE_OUT_WINDOW_SEC = 30;
  * @property {number} beatHz
  * @property {number} carrierHz
  * @property {number} volume
- * @property {number} noiseLevel
  * @property {number} timerMinutes
  * @property {string | null} activePresetId
  */
 
+/** @type {Readonly<PersistedSleepSettings>} */
+export const DEFAULT_SLEEP_SETTINGS = Object.freeze({
+	mode: 'binaural',
+	beatHz: 3.0,
+	carrierHz: 250,
+	volume: 0.55,
+	timerMinutes: 30,
+	activePresetId: 'clinical-delta-3hz'
+});
+
 /** @returns {PersistedSleepSettings} */
 function readStoredSettings() {
 	/** @type {PersistedSleepSettings} */
-	const defaults = {
-		mode: 'binaural',
-		beatHz: 3.0,
-		carrierHz: 250,
-		volume: 0.55,
-		noiseLevel: 0.14,
-		timerMinutes: 30,
-		activePresetId: 'clinical-delta-3hz'
-	};
+	const defaults = { ...DEFAULT_SLEEP_SETTINGS };
 	if (typeof localStorage === 'undefined') return defaults;
 	try {
 		const raw = localStorage.getItem(SLEEP_SETTINGS_KEY);
@@ -51,7 +52,6 @@ function readStoredSettings() {
 		const beatHz = clampBeatHz(Number(parsed.beatHz ?? defaults.beatHz));
 		const carrierHz = clampCarrierHz(Number(parsed.carrierHz ?? defaults.carrierHz));
 		const volume = clamp(Number(parsed.volume ?? defaults.volume), 0, 1);
-		const noiseLevel = clamp(Number(parsed.noiseLevel ?? defaults.noiseLevel), 0, 1);
 		const timerMinutes = TIMER_OPTIONS.includes(Number(parsed.timerMinutes))
 			? Number(parsed.timerMinutes)
 			: defaults.timerMinutes;
@@ -60,7 +60,7 @@ function readStoredSettings() {
 			WAVE_PRESETS.some((p) => p.id === parsed.activePresetId)
 				? parsed.activePresetId
 				: null;
-		return { mode, beatHz, carrierHz, volume, noiseLevel, timerMinutes, activePresetId };
+		return { mode, beatHz, carrierHz, volume, timerMinutes, activePresetId };
 	} catch {
 		return defaults;
 	}
@@ -85,7 +85,6 @@ export const sleepState = $state({
 	beatHz: initial.beatHz,
 	carrierHz: initial.carrierHz,
 	volume: initial.volume,
-	noiseLevel: initial.noiseLevel,
 	timerMinutes: initial.timerMinutes,
 	remainingSec: initial.timerMinutes * 60,
 	fadingOut: false,
@@ -128,7 +127,6 @@ function persistSettings() {
 				beatHz: sleepState.beatHz,
 				carrierHz: sleepState.carrierHz,
 				volume: sleepState.volume,
-				noiseLevel: sleepState.noiseLevel,
 				timerMinutes: sleepState.timerMinutes,
 				activePresetId: sleepState.activePresetId
 			})
@@ -290,8 +288,7 @@ export async function startPlayback() {
 			mode: sleepState.mode,
 			beatHz: sleepState.beatHz,
 			carrierHz: sleepState.carrierHz,
-			volume: sleepState.volume,
-			noiseLevel: sleepState.noiseLevel
+			volume: sleepState.volume
 		});
 		sleepState.playing = true;
 		startCountdownIfNeeded();
@@ -353,11 +350,9 @@ export function applyPreset(presetId) {
 	sleepState.activePresetId = preset.id;
 	sleepState.beatHz = preset.beatHz;
 	sleepState.carrierHz = preset.carrierHz;
-	sleepState.noiseLevel = preset.noiseLevel;
 	engine.update({
 		beatHz: sleepState.beatHz,
-		carrierHz: sleepState.carrierHz,
-		noiseLevel: sleepState.noiseLevel
+		carrierHz: sleepState.carrierHz
 	});
 	persistSettings();
 	if (sleepState.playing) syncMediaSession();
@@ -387,14 +382,6 @@ export function setVolume(volume) {
 	persistSettings();
 }
 
-/** @param {number} level */
-export function setNoiseLevel(level) {
-	sleepState.noiseLevel = clamp(level, 0, 1);
-	sleepState.activePresetId = null;
-	engine.update({ noiseLevel: sleepState.noiseLevel });
-	persistSettings();
-}
-
 /** @param {number} minutes */
 export function setTimerMinutes(minutes) {
 	const safe = TIMER_OPTIONS.includes(minutes) ? minutes : 0;
@@ -408,12 +395,55 @@ export function setTimerMinutes(minutes) {
 				mode: sleepState.mode,
 				beatHz: sleepState.beatHz,
 				carrierHz: sleepState.carrierHz,
-				volume: sleepState.volume,
-				noiseLevel: sleepState.noiseLevel
+				volume: sleepState.volume
 			},
 			0.35
 		);
 		startCountdownIfNeeded();
 	}
 	persistSettings();
+}
+
+/**
+ * Restore audio, preset, volume, and timer settings to their factory defaults
+ * without altering bedroom display settings (Red-Shift / Dim).
+ */
+export function resetSleepSettings() {
+	sleepState.mode = DEFAULT_SLEEP_SETTINGS.mode;
+	sleepState.beatHz = DEFAULT_SLEEP_SETTINGS.beatHz;
+	sleepState.carrierHz = DEFAULT_SLEEP_SETTINGS.carrierHz;
+	sleepState.volume = DEFAULT_SLEEP_SETTINGS.volume;
+	sleepState.timerMinutes = DEFAULT_SLEEP_SETTINGS.timerMinutes;
+	sleepState.remainingSec = DEFAULT_SLEEP_SETTINGS.timerMinutes * 60;
+	sleepState.fadingOut = false;
+	sleepState.activePresetId = DEFAULT_SLEEP_SETTINGS.activePresetId;
+
+	if (sleepState.playing) {
+		void engine.start(
+			{
+				mode: sleepState.mode,
+				beatHz: sleepState.beatHz,
+				carrierHz: sleepState.carrierHz,
+				volume: sleepState.volume
+			},
+			0.35
+		);
+		startCountdownIfNeeded();
+		syncMediaSession();
+	} else {
+		engine.update({
+			mode: sleepState.mode,
+			beatHz: sleepState.beatHz,
+			carrierHz: sleepState.carrierHz,
+			volume: sleepState.volume
+		});
+	}
+
+	if (typeof localStorage !== 'undefined') {
+		try {
+			localStorage.removeItem(SLEEP_SETTINGS_KEY);
+		} catch {
+			// Ignore storage errors.
+		}
+	}
 }

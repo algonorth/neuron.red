@@ -14,7 +14,7 @@
 		resendMessage = '';
 		try {
 			await resendVerification();
-			resendMessage = 'Verification email sent — check your inbox.';
+			resendMessage = 'Verification email sent. Check your inbox.';
 		} catch (err) {
 			const e = asApiError(err);
 			resendMessage = e.message;

@@ -619,7 +619,7 @@
 					>
 						{#each recoveryCodes as rc (rc)}<div>{rc}</div>{/each}
 					</div>
-					<p class="mb-4 text-xs text-ink-500">Save these somewhere safe — each code works once.</p>
+					<p class="mb-4 text-xs text-ink-500">Save these somewhere safe. Each code works once.</p>
 				{/if}
 
 				<input

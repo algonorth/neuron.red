@@ -24,8 +24,6 @@ function createMockAudioContext() {
 	const gains = [];
 	/** @type {any[]} */
 	const shapers = [];
-	/** @type {any[]} */
-	const bufferSources = [];
 
 	const ctx = {
 		state: 'suspended',
@@ -65,13 +63,6 @@ function createMockAudioContext() {
 			gains.push(node);
 			return node;
 		}),
-		createBiquadFilter: vi.fn(() => ({
-			type: 'lowpass',
-			frequency: createMockParam(1000),
-			Q: createMockParam(1),
-			connect: vi.fn(),
-			disconnect: vi.fn()
-		})),
 		createChannelMerger: vi.fn(() => ({
 			connect: vi.fn(),
 			disconnect: vi.fn()
@@ -98,28 +89,10 @@ function createMockAudioContext() {
 			};
 			shapers.push(node);
 			return node;
-		}),
-		createBuffer: vi.fn((channels, length) => {
-			const arrays = Array.from({ length: channels }, () => new Float32Array(length));
-			return {
-				getChannelData: (/** @type {number} */ ch) => arrays[ch]
-			};
-		}),
-		createBufferSource: vi.fn(() => {
-			const src = {
-				buffer: null,
-				loop: false,
-				connect: vi.fn(),
-				disconnect: vi.fn(),
-				start: vi.fn(),
-				stop: vi.fn()
-			};
-			bufferSources.push(src);
-			return src;
 		})
 	};
 
-	return { ctx, oscillators, gains, shapers, bufferSources };
+	return { ctx, oscillators, gains, shapers };
 }
 
 afterEach(() => {
@@ -143,15 +116,14 @@ describe('createIsochronicCurve & evaluateIsochronicShaper', () => {
 
 describe('WaveEngine', () => {
 	it('builds discrete stereo binaural and triangle-LFO isochronic branches cleanly', async () => {
-		const { ctx, oscillators, gains, shapers, bufferSources } = createMockAudioContext();
+		const { ctx, oscillators, gains, shapers } = createMockAudioContext();
 		const engine = new WaveEngine(() => /** @type {any} */ (ctx));
 
 		await engine.start({
 			mode: 'binaural',
 			beatHz: 3.0,
 			carrierHz: 250,
-			volume: 0.6,
-			noiseLevel: 0.14
+			volume: 0.6
 		});
 
 		expect(engine.isRunning).toBe(true);
@@ -171,9 +143,6 @@ describe('WaveEngine', () => {
 		expect(gains[0].channelCountMode).toBe('explicit');
 		expect(gains[3].channelInterpretation).toBe('discrete');
 
-		expect(bufferSources).toHaveLength(1);
-		expect(bufferSources[0].loop).toBe(true);
-
 		engine.dispose();
 	});
 
@@ -184,7 +153,7 @@ describe('WaveEngine', () => {
 		await engine.start({ mode: 'binaural', beatHz: 3.0, carrierHz: 250 });
 		const initialCurve = shapers[0].curve;
 
-		// gains: [0] waveBus, [1] master, [2] envelope, [3] binaural, [4] isoPulse, [5] isoGain, [6] noise
+		// gains: [0] waveBus, [1] master, [2] envelope, [3] binaural, [4] isoPulse, [5] isoGain
 		expect(gains[3].gain.value).toBe(1);
 		expect(gains[5].gain.value).toBe(0);
 
